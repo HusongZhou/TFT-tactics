@@ -1,5 +1,16 @@
 # TFT Tactics handoff
 
+## Lookup item rankings
+
+- The bundled lookup pairs Set 19 patch 19.1b guides with Data Dragon 16.23.1. The app classifies items from catalog IDs and identifies standard completed items by their matching Radiant IDs. Item ratings come from the version-matched guide snapshot. [Item classification](public/app.js) · [Rating snapshot](public/data/guides.json)
+- **Items → All** groups search results by equipment type and sorts each group by descending Tier score. Ties use name order and unrated items go at the end. The default minimum is **3+**. Select **Min. score → Any** to see all 171 items across seven groups. A group appears when at least one item matches the current filters.
+- Individual item types start with **Min. score → Any**. They remember their own sort and minimum score. The browser also restores the selected type. **Spatula & Pan** includes Spatula, Frying Pan, and Tactician's Cape, Crown, and Shield.
+
+## Verification
+
+- Start with `node server.mjs` from the repository root and open the printed local address. In Chrome, the item checks covered all 171 items, group ordering, score ties, search, minimum score, refresh behavior, and card expansion. The grouped layout fit a 360px viewport.
+- All five `node --test` tests passed. `node --check public/app.js` and `git diff --check` passed.
+
 ## How to use it
 
 - **Lookup** is the English phone reference for NA TFT. Search augments, champions, traits, items, and starter comps. The bundled guides and ranked samples show their source and patch. Use the linked stats sites for current data.

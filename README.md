@@ -21,6 +21,9 @@ Keep the server running while using the page. Use LAN mode on a trusted network.
 
 - The bundled Set 19 catalog contains the official English augment effects and unit, trait and item names. Search includes the starter comps and their units, traits and listed items.
 - Starter notes are static. Linked expert ratings show their source and version. The three ranked snapshots are PivotTFT samples for patch 19.1 across all regions and ranks. Their board counts refer to player boards. Follow the source links to check current data and filter it by region or rank.
+- Select **Items** to filter by equipment type. **All** groups matching items by type and orders each group by highest tier score. **Spatula & Pan** includes the two ingredients and Tactician's Cape, Crown and Shield. Each item type starts with **Min. score Any** and remembers its own sort and minimum score.
+- Item cards show available TFTAcademy and PivotTFT ratings. Tier score averages S (4), A (3), B (2), and C (1), and skips missing ratings and Tier X.
+- **Items → All** starts at **Min. score 3+**. Select **Any** to include every item. The browser restores the selected Lookup tab, item type, search, and item preferences after a reload.
 - Refresh the official catalog with `node scripts/sync-catalog.mjs`. The script also accepts an explicit Data Dragon version. The comp guides and ranked snapshots in `public/data/guides.json` retain their own versions and dates.
 
 ## Match review

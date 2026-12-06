@@ -85,5 +85,565 @@
       "opening": "Neeko and Lillia can carry items through the early game while low-cost K/DA copies build toward three stars.",
       "source": "kdaReroll", "editorial": { "name": "K/DA Re/Roll", "rating": "A" }
     }
-  ]
+  ],
+  "ratingSnapshot": {
+    "capturedOn": "2026-12-05",
+    "sources": {
+      "academy": {
+        "name": "TFTAcademy",
+        "patch": "19.1b",
+        "items": {
+          "url": "https://tftacademy.com/tierlist/items"
+        }
+      },
+      "pivot": {
+        "name": "PivotTFT",
+        "patch": "19.1",
+        "items": {
+          "url": "https://www.pivottft.com/items/"
+        }
+      }
+    },
+    "items": {
+      "DA_AdaptiveHelm": {
+        "academy": "S",
+        "pivot": "C"
+      },
+      "DA_AdaptiveHelm_Radiant": {
+        "academy": "B",
+        "pivot": "B"
+      },
+      "DA_Arcanist19_Emblem": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_ArchangelsStaff": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_ArchangelsStaffRadiant": {
+        "academy": "B",
+        "pivot": "B"
+      },
+      "DA_Artifact_AegisOfDawn": {
+        "academy": "B",
+        "pivot": "B"
+      },
+      "DA_Artifact_AegisOfDusk": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_Artifact_BlightingJewel": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_Artifact_CappaJuice": {
+        "academy": "A",
+        "pivot": "A"
+      },
+      "DA_Artifact_Dawncore": {
+        "academy": "B",
+        "pivot": "B"
+      },
+      "DA_Artifact_DeathsDefiance": {
+        "academy": "C",
+        "pivot": "B"
+      },
+      "DA_Artifact_EternalPact": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_Artifact_Fishbones": {
+        "academy": "S",
+        "pivot": "B"
+      },
+      "DA_Artifact_ForbiddenIdol": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_Artifact_GamblersBlade": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Artifact_GoldCollector": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_Artifact_HellfireHatchet": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Artifact_HorizonFocus": {
+        "academy": "S",
+        "pivot": "C"
+      },
+      "DA_Artifact_Hullcrusher": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_Artifact_InfinityForce": {
+        "academy": "B",
+        "pivot": "B"
+      },
+      "DA_Artifact_LichBane": {
+        "academy": "S",
+        "pivot": "B"
+      },
+      "DA_Artifact_LightshieldCrest": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_Artifact_LudensTempest": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_Artifact_Manazane": {
+        "academy": "C",
+        "pivot": "B"
+      },
+      "DA_Artifact_Mittens": {
+        "academy": "B",
+        "pivot": "B"
+      },
+      "DA_Artifact_MogulsMail": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Artifact_NavoriFlickerblade": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_Artifact_RapidFireCannon": {
+        "academy": "C",
+        "pivot": "C"
+      },
+      "DA_Artifact_SeekersArmguard": {
+        "academy": "C",
+        "pivot": "C"
+      },
+      "DA_Artifact_SilvermereDawn": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_Artifact_StatikkShiv": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Artifact_TheIndomitable": {
+        "academy": "B",
+        "pivot": "B"
+      },
+      "DA_Artifact_TitanicHydra": {
+        "academy": "S",
+        "pivot": "B"
+      },
+      "DA_Artifact_VoidGauntlet": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Artifact_WitsEnd": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Artifact_ZhonyasParadox": {
+        "academy": "C",
+        "pivot": "A"
+      },
+      "DA_Bloodthirster": {
+        "academy": "B",
+        "pivot": "A"
+      },
+      "DA_BloodthirsterRadiant": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_BlueBuff": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_BlueBuffRadiant": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_Bodyguard19_Emblem": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_BrambleVest": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_BrambleVestRadiant": {
+        "academy": "A",
+        "pivot": "A"
+      },
+      "DA_Choreographer19_Emblem": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_Component_BFSword": {
+        "pivot": "S"
+      },
+      "DA_Component_ChainVest": {
+        "pivot": "B"
+      },
+      "DA_Component_FryingPan": {
+        "pivot": "A"
+      },
+      "DA_Component_GiantsBelt": {
+        "pivot": "S"
+      },
+      "DA_Component_NeedlesslyLargeRod": {
+        "pivot": "S"
+      },
+      "DA_Component_NegatronCloak": {
+        "pivot": "B"
+      },
+      "DA_Component_RecurveBow": {
+        "pivot": "A"
+      },
+      "DA_Component_SparringGloves": {
+        "pivot": "S"
+      },
+      "DA_Component_Spatula": {
+        "pivot": "A"
+      },
+      "DA_Component_TearOfTheGoddess": {
+        "pivot": "S"
+      },
+      "DA_Crownguard": {
+        "academy": "S",
+        "pivot": "B"
+      },
+      "DA_CrownguardRadiant": {
+        "academy": "C",
+        "pivot": "C"
+      },
+      "DA_Deathblade": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_DeathbladeRadiant": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_DemonVision19_Emblem": {
+        "academy": "A",
+        "pivot": "A"
+      },
+      "DA_DragonsClaw": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_DragonsClawRadiant": {
+        "academy": "C",
+        "pivot": "C"
+      },
+      "DA_EdgeOfNight": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_EdgeOfNightRadiant": {
+        "academy": "A",
+        "pivot": "A"
+      },
+      "DA_Evenshroud": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_EvenshroudRadiant": {
+        "academy": "C",
+        "pivot": "A"
+      },
+      "DA_Frontman19_Emblem": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_GargoyleStoneplate": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_GargoyleStoneplate_Radiant": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_GiantSlayer": {
+        "academy": "S",
+        "pivot": "C"
+      },
+      "DA_GiantSlayer_Radiant": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_GuinsoosRageblade": {
+        "academy": "A",
+        "pivot": "S"
+      },
+      "DA_GuinsoosRagebladeRadiant": {
+        "academy": "A",
+        "pivot": "A"
+      },
+      "DA_HandOfJustice": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_HandOfJusticeRadiant": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_Heartsteel19_Emblem": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_HextechGunblade": {
+        "academy": "B",
+        "pivot": "B"
+      },
+      "DA_HextechGunbladeRadiant": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_Hitmaker19_Emblem": {
+        "academy": "A",
+        "pivot": "S"
+      },
+      "DA_IllBeats19_Emblem": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_InfinityEdge": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_InfinityEdgeRadiant": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_IonicSpark": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_IonicSpark19_Emblem": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_IonicSparkRadiant": {
+        "academy": "A",
+        "pivot": "A"
+      },
+      "DA_Item_Artifact_TalismanOfAscension": {
+        "academy": "S",
+        "pivot": "B"
+      },
+      "DA_Jazz19_Emblem": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_JeweledGauntlet": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_JeweledGauntletRadiant": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_Juggernaut19_Emblem": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_KDA19_Emblem": {
+        "academy": "S",
+        "pivot": "B"
+      },
+      "DA_KrakensFury": {
+        "academy": "B",
+        "pivot": "B"
+      },
+      "DA_KrakensFury_Radiant": {
+        "academy": "A",
+        "pivot": "A"
+      },
+      "DA_LastWhisper": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_LastWhisperRadiant": {
+        "academy": "S",
+        "pivot": "B"
+      },
+      "DA_Manager19_Emblem": {
+        "academy": "A",
+        "pivot": "A"
+      },
+      "DA_Morellonomicon": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_MorellonomiconRadiant": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Mosher19_Emblem": {
+        "academy": "B",
+        "pivot": "S"
+      },
+      "DA_NashorsTooth": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_NashorsToothRadiant": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Oceansong19_Emblem": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Pentakill19_Emblem": {
+        "academy": "A",
+        "pivot": "A"
+      },
+      "DA_ProtectorsVow": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_ProtectorsVowRadiant": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_Quicksilver": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_QuicksilverRadiant": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_RabadonsDeathcap": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_RabadonsDeathcap_Radiant": {
+        "academy": "A",
+        "pivot": "A"
+      },
+      "DA_RedBuff": {
+        "academy": "S",
+        "pivot": "C"
+      },
+      "DA_RedBuffRadiant": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Renegade19_Emblem": {
+        "academy": "S",
+        "pivot": "B"
+      },
+      "DA_SpearOfShojin": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_SpearOfShojinRadiant": {
+        "academy": "B",
+        "pivot": "B"
+      },
+      "DA_SpiritVisage": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_SpiritVisage_Radiant": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_SteadfastHeart": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_SteadfastHeartRadiant": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_SteraksGage": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_SteraksGageRadiant": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_StrikersFlail": {
+        "academy": "S",
+        "pivot": "B"
+      },
+      "DA_StrikersFlailRadiant": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_SunfireCape": {
+        "academy": "A",
+        "pivot": "C"
+      },
+      "DA_SunfireCape_Radiant": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_Swiftstriker19_Emblem": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_TacticiansCape": {
+        "pivot": "C"
+      },
+      "DA_TacticiansCrown": {
+        "pivot": "B"
+      },
+      "DA_TacticiansShield": {
+        "pivot": "C"
+      },
+      "DA_ThiefsGloves": {
+        "academy": "S",
+        "pivot": "B"
+      },
+      "DA_ThiefsGlovesRadiant": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_TitansResolve": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_TitansResolve_Radiant": {
+        "academy": "C",
+        "pivot": "C"
+      },
+      "DA_TrueDamage19_Emblem": {
+        "academy": "B",
+        "pivot": "C"
+      },
+      "DA_Virtuosos19_Emblem": {
+        "academy": "C",
+        "pivot": "C"
+      },
+      "DA_VoidStaff": {
+        "academy": "S",
+        "pivot": "A"
+      },
+      "DA_VoidStaffRadiant": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "DA_WarmogsArmor": {
+        "academy": "S",
+        "pivot": "S"
+      },
+      "DA_WarmogsArmorRadiant": {
+        "academy": "A",
+        "pivot": "B"
+      },
+      "TFT_Emblem_CHANGEME": {
+        "academy": "S",
+        "pivot": "A"
+      }
+    }
+  }
 }

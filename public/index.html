@@ -27,13 +27,13 @@
         <div class="lookup-header">
           <p class="version" id="catalog-version">Teamfight Tactics</p>
           <h1 id="lookup-title">TFT lookup</h1>
-          <p>Look up augments, units, traits, and comps.</p>
+          <p>Look up augments, units, traits, comps, and items.</p>
           <label class="search" for="search">
             <span class="search-icon" aria-hidden="true"></span>
             <input id="search" type="search" maxlength="120" placeholder="Try Advanced Loan or Hyperpop" autocomplete="off" aria-label="Search TFT">
             <kbd aria-hidden="true">/</kbd>
           </label>
-          <div class="filters" id="filters" aria-label="Search filters">
+          <div class="filters" id="filters" role="group" aria-label="Search filters">
             <button type="button" data-category="all" aria-pressed="true">All</button>
             <button type="button" data-category="augments" aria-pressed="false">Augments</button>
             <button type="button" data-category="champions" aria-pressed="false">Units</button>
@@ -41,8 +41,44 @@
             <button type="button" data-category="compositions" aria-pressed="false">Comps</button>
             <button type="button" data-category="items" aria-pressed="false">Items</button>
           </div>
+          <div class="filters subfilters" id="item-filters" role="group" aria-label="Item type" hidden>
+            <button type="button" data-item-type="all" aria-label="All item types" aria-pressed="true">All</button>
+            <button type="button" data-item-type="completed" aria-pressed="false">Completed</button>
+            <button type="button" data-item-type="radiant" aria-pressed="false">Radiant</button>
+            <button type="button" data-item-type="components" aria-pressed="false">Components</button>
+            <button type="button" data-item-type="emblems" aria-pressed="false">Emblems</button>
+            <button type="button" data-item-type="spatula" aria-pressed="false">Spatula &amp; Pan</button>
+            <button type="button" data-item-type="artifacts" aria-pressed="false">Artifacts</button>
+            <button type="button" data-item-type="other" aria-pressed="false">Other</button>
+          </div>
         </div>
-        <div class="results-heading"><h2 id="results-title">Quick picks</h2><span id="results-count" role="status"></span></div>
+        <div class="results-heading">
+          <h2 id="results-title">Quick picks</h2>
+          <span id="results-count" role="status"></span>
+          <div class="results-controls" id="lookup-rating-controls" hidden>
+            <label class="inline-field" for="minimum-tier-score">
+              Min. score
+              <select id="minimum-tier-score" aria-label="Minimum tier score">
+                <option value="0">Any</option>
+                <option value="1">1+</option>
+                <option value="1.5">1.5+</option>
+                <option value="2">2+</option>
+                <option value="2.5">2.5+</option>
+                <option value="3">3+</option>
+                <option value="3.5">3.5+</option>
+                <option value="4">4+</option>
+              </select>
+            </label>
+            <label class="inline-field" for="lookup-sort">
+              Sort
+              <select id="lookup-sort">
+                <option value="name">Name (A–Z)</option>
+                <option value="tier-score">Tier score</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p class="help muted" id="tier-score-note" hidden>Each source counts equally. S = 4, A = 3, B = 2, C = 1. Tier X and missing ratings are skipped.</p>
         <div id="results" class="results"><p class="muted" role="status">Loading the TFT catalog…</p></div>
         <button id="more" class="button secondary" type="button" hidden>Show more</button>
       </section>

@@ -6,6 +6,20 @@ const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
 const dateTime = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' });
 const categories = { augments: 'Augment', champions: 'Unit', traits: 'Trait', compositions: 'Comp', items: 'Item' };
 const search = $('#search');
+const itemFilters = $('#item-filters');
+const itemTypeButtons = [...itemFilters.querySelectorAll('button[data-item-type]')];
+const itemTypeLabels = Object.fromEntries(itemTypeButtons.map(button => [button.dataset.itemType, button.textContent]));
+const lookupSort = $('#lookup-sort');
+const minimumTierScore = $('#minimum-tier-score');
+const sortByScope = {};
+const minimumScores = { items: 3 };
+for (const type of Object.keys(itemTypeLabels)) {
+  if (type === 'all') continue;
+  sortByScope[`items:${type}`] = 'tier-score';
+  minimumScores[`items:${type}`] = 0;
+}
+const lookupPreferencesKey = 'tft-tactics-lookup-v1';
+const tierPoints = { S: 4, A: 3, B: 2, C: 1 };
 const forms = { review: $('#review-form'), note: $('#note-form'), economy: $('#economy-form') };
 const notesKey = 'tft-tactics-review-notes-v1';
 const defaultPageSize = 18;
@@ -15,6 +29,7 @@ let guide = {};
 let entries = [];
 let lookupReady = false;
 let category = 'all';
+let itemType = 'all';
 let visibleCount = defaultPageSize;
 let matches = [];
 let skipped = 0;
@@ -129,15 +144,40 @@ function appendComp(body, comp) {
   }
 }
 
-function buildEntry(entry) {
+function scoreRatings(ratings) {
+  const points = ratings.map(({ tier }) => tierPoints[tier]).filter(Number.isFinite);
+  if (!points.length) return;
+  return { value: points.reduce((total, point) => total + point, 0) / points.length, count: points.length };
+}
+
+function buildEntry(entry, showTierScore) {
   const details = element('details', 'entry');
   const summary = document.createElement('summary');
   const heading = element('span', 'entry-heading');
   const usage = guide.augments[entry.id];
-  const info = [categories[entry.category], usage?.tier, entry.cost ? `${entry.cost} gold` : entry.plan].filter(Boolean);
+  const { ratings, tierScore } = entry;
+  const info = [categories[entry.category], itemTypeLabels[entry.itemType], usage?.tier,
+    entry.cost ? `${entry.cost} gold` : entry.plan].filter(Boolean);
   heading.append(element('strong', '', entry.name), element('span', '', info.join(' / ')));
   summary.append(icon(entry, entry.category === 'compositions' ? '▦' : undefined), heading);
-  if (entry.stats) {
+  if (showTierScore || ratings.length) {
+    const ratingStack = element('span', 'entry-rating-stack');
+    if (showTierScore) {
+      const score = element('span', 'entry-score');
+      const label = tierScore ? `Tier score · ${tierScore.count} ${tierScore.count === 1 ? 'source' : 'sources'}` : 'Tier score';
+      score.append(element('strong', '', tierScore ? `${tierScore.value.toFixed(2)} / 4` : '—'), element('span', '', label));
+      ratingStack.append(score);
+    }
+    for (const { name, tier } of ratings) {
+      const rating = element('span', 'source-rating');
+      const grade = element('strong', 'source-grade', tier);
+      grade.dataset.grade = tier;
+      grade.setAttribute('aria-label', tier === 'X' ? 'Tier X, Situational' : `Tier ${tier}`);
+      rating.append(element('span', '', name), grade);
+      ratingStack.append(rating);
+    }
+    summary.append(ratingStack);
+  } else if (entry.stats) {
     const score = element('span', 'entry-score');
     score.append(element('strong', '', entry.stats.average.toFixed(2)), element('span', '', 'Avg. place'));
     summary.append(score);
@@ -174,33 +214,129 @@ function buildEntry(entry) {
     }
     if (description) addSourceLine(body, `Effect from Data Dragon ${catalog.version}`, [guide.sources.riot]);
   }
+  for (const { name, tier, patch, scope, url, title } of ratings) {
+    const tierLabel = tier === 'X' ? 'Tier X (Situational)' : `Tier ${tier}`;
+    const sourceScope = scope ? ` • ${scope}` : '';
+    const linkName = title && title !== entry.name ? `${name} · ${title}` : name;
+    addSourceLine(body, `${tierLabel} • Patch ${patch}${sourceScope} • Snapshot ${guide.ratingSnapshot.capturedOn}`, [{ name: linkName, url }]);
+  }
   details.append(body);
   return details;
 }
 
+function lookupRatingScope() {
+  return category === 'items' && itemType !== 'all' ? `items:${itemType}` : category;
+}
+
+function renderItemGroups(container, results) {
+  for (const [type, label] of Object.entries(itemTypeLabels)) {
+    const items = results.filter(entry => entry.itemType === type);
+    if (!items.length) continue;
+    const group = element('section', 'results item-group');
+    const heading = element('h3', '', label);
+    heading.id = `item-group-${type}`;
+    group.setAttribute('aria-labelledby', heading.id);
+    group.append(heading, ...items.map(entry => buildEntry(entry, true)));
+    container.append(group);
+  }
+}
+
 function renderLookup(append = false) {
   if (!lookupReady) return;
+  const scope = lookupRatingScope();
+  const groupItems = scope === 'items';
+  const sort = groupItems ? 'tier-score' : sortByScope[scope];
+  const minimum = minimumScores[scope] ?? 0;
+  lookupSort.closest('label').hidden = groupItems;
+  lookupSort.value = sort ?? 'name';
+  minimumTierScore.value = String(minimum);
+  const byTierScore = sort === 'tier-score';
+  $('#lookup-rating-controls').hidden = !sort;
+  $('#tier-score-note').hidden = !byTierScore;
+  itemFilters.hidden = category !== 'items';
+  const selectedItemType = itemFilters.hidden ? 'all' : itemType;
   const query = normalize(search.value);
   const filtered = entries.filter(entry => (category === 'all' || entry.category === category) &&
+    (selectedItemType === 'all' || entry.itemType === selectedItemType) &&
+    (entry.tierScore?.value ?? 0) >= minimum &&
     query.split(/\s+/).every(word => entry.searchText.includes(word)));
   const quick = !query && category === 'all';
   const results = quick ? filtered.filter(entry => guide.augments[entry.id] || entry.category === 'compositions') : filtered;
-  if (query) results.sort((a, b) => Number(b.searchName.startsWith(query)) - Number(a.searchName.startsWith(query)));
+  if (byTierScore) {
+    results.sort((a, b) => (b.tierScore?.value ?? 0) - (a.tierScore?.value ?? 0));
+  } else if (query && !sort) {
+    results.sort((a, b) => Number(b.searchName.startsWith(query)) - Number(a.searchName.startsWith(query)));
+  }
   $('#results-title').textContent = quick ? 'Quick picks' : 'Search results';
   $('#results-count').textContent = `${number.format(results.length)} ${results.length === 1 ? 'entry' : 'entries'}`;
   const container = $('#results');
+  const more = $('#more');
   const start = append ? container.children.length : 0;
-  if (!append) container.replaceChildren();
+  if (!append || groupItems) container.replaceChildren();
   if (!results.length) container.append(element('p', 'empty', 'No matches. Try a shorter name or a different filter.'));
-  container.append(...results.slice(start, visibleCount).map(buildEntry));
-  $('#more').hidden = results.length <= visibleCount;
+  if (groupItems) {
+    renderItemGroups(container, results);
+    more.hidden = true;
+    return;
+  }
+
+  const limit = visibleCount;
+  container.append(...results.slice(start, limit).map(entry => buildEntry(entry, byTierScore)));
+  more.hidden = results.length <= limit;
 }
 
 function setCategory(value) {
+  if (value !== category) saveLookupPreference('category', value);
   category = value;
   visibleCount = defaultPageSize;
   for (const button of $('#filters').querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.category === value));
   renderLookup();
+}
+
+function restoreLookupPreferences() {
+  try {
+    for (const type of Object.keys(sortByScope)) {
+      const sort = localStorage.getItem(`${lookupPreferencesKey}:${type}:sort`);
+      if ([...lookupSort.options].some(option => option.value === sort)) sortByScope[type] = sort;
+    }
+
+    for (const type of Object.keys(minimumScores)) {
+      const minimum = localStorage.getItem(`${lookupPreferencesKey}:${type}:minimum`);
+      if ([...minimumTierScore.options].some(option => option.value === minimum)) minimumScores[type] = Number(minimum);
+    }
+
+    const savedCategory = localStorage.getItem(`${lookupPreferencesKey}:category`);
+    if (savedCategory === 'all' || Object.hasOwn(categories, savedCategory)) category = savedCategory;
+    setItemType(localStorage.getItem(`${lookupPreferencesKey}:items:type`));
+    search.value = (localStorage.getItem(`${lookupPreferencesKey}:query`) ?? '').slice(0, search.maxLength);
+  } catch {
+    // Ignore preferences the browser could not read or parse.
+  }
+  setCategory(category);
+}
+
+function saveLookupPreference(name, value) {
+  try {
+    localStorage.setItem(`${lookupPreferencesKey}:${name}`, value);
+  } catch {
+    // Keep the current selection in memory if browser storage is unavailable.
+  }
+}
+
+function setItemType(value) {
+  itemType = Object.hasOwn(itemTypeLabels, value) ? value : 'all';
+  for (const button of itemTypeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.itemType === itemType));
+  }
+}
+
+function classifyItem(id, completedIds) {
+  if (/^DA_(?:Component_(?:Spatula|FryingPan)|Tacticians(?:Cape|Crown|Shield))$/.test(id)) return 'spatula';
+  if (id.startsWith('DA_Component_')) return 'components';
+  if (id.endsWith('_Emblem') || id.startsWith('TFT_Emblem_')) return 'emblems';
+  if (/^DA_(?:Item_)?Artifact_/.test(id)) return 'artifacts';
+  if (id.endsWith('Radiant')) return 'radiant';
+  return completedIds.has(id) ? 'completed' : 'other';
 }
 
 async function getJson(path, options) {
@@ -215,12 +351,24 @@ async function loadLookup() {
     [catalog, guide] = await Promise.all([getJson('/data/catalog.json'), getJson('/data/guides.json')]);
     const guideMatchesCatalog = catalog.version === guide.catalogVersion;
     if (!guideMatchesCatalog) guide.augments = {};
+    const snapshot = guideMatchesCatalog ? guide.ratingSnapshot : undefined;
+    // In Set 19, standard completed items have a matching Radiant item ID.
+    const completedIds = new Set(catalog.items
+      .filter(({ id }) => id.endsWith('Radiant'))
+      .map(({ id }) => id.replace(/_?Radiant$/, '')));
     for (const [type, title] of Object.entries(categories)) {
       for (const entry of (type === 'compositions' ? guide.compositions : catalog[type])) {
         const searchName = normalize(entry.name);
-        const searchText = normalize([entry.name, title, ...(entry.units ?? []), ...(entry.traits ?? []),
+        const ratings = Object.entries(snapshot?.[type]?.[entry.id] ?? {}).map(([key, value]) => {
+          const source = snapshot.sources[key];
+          const rating = typeof value === 'string' ? { tier: value } : value;
+          return { ...source[type], name: source.name, patch: source.patch, ...rating };
+        });
+        const aliases = ratings.map(rating => rating.title);
+        const searchText = normalize([entry.name, title, ...aliases, ...(entry.units ?? []), ...(entry.traits ?? []),
           ...(entry.items ?? []).flatMap(item => item.names)].join(' '));
-        entries.push({ ...entry, category: type, searchName, searchText });
+        const itemType = type === 'items' ? classifyItem(entry.id, completedIds) : undefined;
+        entries.push({ ...entry, category: type, searchName, searchText, itemType, ratings, tierScore: scoreRatings(ratings) });
       }
     }
     entries.sort((a, b) => a.name.localeCompare(b.name, 'en'));
@@ -506,7 +654,30 @@ $('#filters').addEventListener('click', event => {
   const button = event.target.closest('button[data-category]');
   if (button) setCategory(button.dataset.category);
 });
+itemFilters.addEventListener('click', event => {
+  const button = event.target.closest('button[data-item-type]');
+  if (!button) return;
+  setItemType(button.dataset.itemType);
+  saveLookupPreference('items:type', itemType);
+  visibleCount = defaultPageSize;
+  renderLookup();
+});
+lookupSort.addEventListener('change', () => {
+  const scope = lookupRatingScope();
+  sortByScope[scope] = lookupSort.value;
+  saveLookupPreference(`${scope}:sort`, lookupSort.value);
+  visibleCount = defaultPageSize;
+  renderLookup();
+});
+minimumTierScore.addEventListener('change', () => {
+  const scope = lookupRatingScope();
+  minimumScores[scope] = Number(minimumTierScore.value);
+  saveLookupPreference(`${scope}:minimum`, minimumTierScore.value);
+  visibleCount = defaultPageSize;
+  renderLookup();
+});
 search.addEventListener('input', () => {
+  saveLookupPreference('query', search.value);
   visibleCount = defaultPageSize;
   renderLookup();
 });
@@ -531,6 +702,7 @@ forms.economy.addEventListener('submit', renderEconomy);
 renderRoute();
 renderNotes();
 renderEconomy();
+restoreLookupPreferences();
 loadLookup();
 getJson('/api/status').then(({ riotReady }) => {
   $('#riot-status').textContent = riotReady ? 'Loads up to 12 recent games and shows NA standard queues.' : 'Riot import needs a server API key. Review notes are ready to use.';
