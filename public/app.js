@@ -6,13 +6,27 @@ const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
 const dateTime = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' });
 const categories = { augments: 'Augment', champions: 'Unit', traits: 'Trait', compositions: 'Comp', items: 'Item' };
 const search = $('#search');
+const lookupView = $('#lookup');
+const lookupTabBar = $('#lookup-tab-bar');
+const lookupTabs = $('#filters');
+const lookupResults = $('#results');
+const expandedLookupEntries = new Set();
+const lookupQueries = new Map();
+const lookupScrollPositions = new Map();
+const augmentFilters = $('#augment-filters');
+const augmentTierButtons = [...augmentFilters.querySelectorAll('button[data-augment-tier]')];
+const unitFilters = $('#unit-filters');
+const unitTraitFilter = $('#unit-trait-filter');
+const unitTrait = $('#unit-trait');
 const itemFilters = $('#item-filters');
 const itemTypeButtons = [...itemFilters.querySelectorAll('button[data-item-type]')];
 const itemTypeLabels = Object.fromEntries(itemTypeButtons.map(button => [button.dataset.itemType, button.textContent]));
+const lookupReturn = $('#lookup-return');
 const lookupSort = $('#lookup-sort');
 const minimumTierScore = $('#minimum-tier-score');
-const sortByScope = {};
-const minimumScores = { items: 3 };
+const averagePlaceOption = lookupSort.querySelector('[value="average-place"]');
+const sortByScope = { augments: 'tier-score', compositions: 'tier-score' };
+const minimumScores = { augments: 3, compositions: 3, items: 3 };
 for (const type of Object.keys(itemTypeLabels)) {
   if (type === 'all') continue;
   sortByScope[`items:${type}`] = 'tier-score';
@@ -29,6 +43,8 @@ let guide = {};
 let entries = [];
 let lookupReady = false;
 let category = 'all';
+let augmentTier = 'all';
+let unitCost = 'all';
 let itemType = 'all';
 let visibleCount = defaultPageSize;
 let matches = [];
@@ -94,17 +110,31 @@ function suggestedCompLinks(compIds) {
     const button = element('button', 'chip', comp.name);
     button.type = 'button';
     button.addEventListener('click', () => {
-      search.value = comp.name;
-      setCategory('compositions');
-      const card = $('#results details');
-      if (card) {
-        card.open = true;
-        card.querySelector('summary').focus();
-      }
+      const entry = entries.find(record => record.category === 'compositions' && record.id === comp.id);
+      if ((entry?.tierScore?.value ?? 0) < (minimumScores.compositions ?? 0)) delete minimumScores.compositions;
+      setCategory('compositions', { query: comp.name, entryId: comp.id, entryCategory: 'compositions' });
     });
     results.append(button);
   }
   return results;
+}
+
+function unitTraitButtons(entry, body) {
+  const buttons = element('div', 'chips');
+  for (const trait of entry.unitTraits) {
+    const button = element('button', 'chip', trait);
+    button.type = 'button';
+    button.setAttribute('aria-label', `${trait}, show matching units`);
+    button.addEventListener('click', () => {
+      const listBackButton = lookupBackButton(entry, body);
+      setUnitCost('all');
+      unitTrait.value = trait;
+      setCategory('champions', { query: '', listBackButton });
+      listBackButton.focus();
+    });
+    buttons.append(button);
+  }
+  return buttons;
 }
 
 function addSourceLine(parent, text, sources) {
@@ -113,16 +143,114 @@ function addSourceLine(parent, text, sources) {
   parent.append(line);
 }
 
+function unitStrip(units, onSelect) {
+  const strip = element('div', 'unit-strip');
+  for (const unit of units) {
+    const tile = onSelect ? element('button', 'unit-token chip') : element('span', 'unit-token');
+    tile.append(icon(unit), element('span', '', unit.name));
+    if (onSelect) {
+      tile.type = 'button';
+      tile.addEventListener('click', () => onSelect(unit));
+    }
+    strip.append(tile);
+  }
+  return strip;
+}
+
+function regularTraitTier(index) {
+  return ['bronze', 'silver'][index] ?? 'gold';
+}
+
+function traitBreakpoints(tiers) {
+  const list = element('dl', 'trait-breakpoints');
+  let regularIndex = 0;
+  for (const { requirement, effect, prismatic } of tiers) {
+    const tier = element('div');
+    const label = element('dt', '', requirement);
+    label.dataset.traitTier = prismatic ? 'prismatic' : regularTraitTier(regularIndex);
+    if (prismatic) label.append(element('span', 'prismatic-label', 'Prismatic'));
+    else regularIndex++;
+    tier.append(label, element('dd', '', effect));
+    list.append(tier);
+  }
+  return list;
+}
+
+function addTraitSources(parent, effect) {
+  addSourceLine(parent, 'Set 19 trait effects', effect.sources.map(key => guide.sources[key]));
+}
+
+function renderTraitThresholds(container, tiers) {
+  const regular = tiers.filter(tier => !tier.prismatic).map(tier => tier.requirement);
+  const prismatic = tiers.filter(tier => tier.prismatic).map(tier => tier.requirement);
+  const units = regular.length && regular.every(requirement => /^\d+ units?$/.test(requirement));
+  const stars = regular.length && regular.every(requirement => /^\d+ total stars$/.test(requirement));
+  container.replaceChildren();
+  if (regular.length) {
+    const summary = element('span', 'regular-thresholds');
+    for (const [index, requirement] of regular.entries()) {
+      if (index > 0) summary.append(units || stars ? '/' : ' · ');
+      const threshold = element('span', '', units || stars ? requirement.split(' ')[0] : requirement);
+      threshold.dataset.traitTier = regularTraitTier(index);
+      summary.append(threshold);
+    }
+    if (stars) summary.append(' total stars');
+    container.append(summary);
+  }
+  for (const requirement of prismatic) {
+    container.append(element('span', 'prismatic-threshold', `Prismatic · ${requirement}`));
+  }
+}
+
+function renderUnitTraitDetails(name) {
+  const panel = $('#unit-trait-details');
+  const trait = name && catalog.traits.find(entry => entry.name === name);
+  const effect = trait && guide.traitEffects?.[trait.id];
+  panel.hidden = !effect;
+  if (panel.dataset.trait === name) return;
+  panel.dataset.trait = name;
+
+  const content = $('#unit-trait-content');
+  content.replaceChildren();
+  $('#unit-trait-title').textContent = effect ? trait.name : '';
+  renderTraitThresholds($('#unit-trait-thresholds'), effect?.tiers ?? []);
+  if (!effect) return;
+
+  panel.open = true;
+  if (effect.summary) content.append(element('p', '', effect.summary));
+  content.append(traitBreakpoints(effect.tiers));
+  addTraitSources(content, effect);
+}
+
+function lookupBackButton(entry, body) {
+  const origin = {
+    category, query: search.value, visibleCount, unitCost, trait: unitTrait.value,
+    entryId: entry.id, entryCategory: entry.category,
+    backButton: body?.querySelector('.lookup-back'),
+    listBackButton: lookupReturn.firstElementChild,
+  };
+  const button = element('button', 'button secondary lookup-back', `Back to ${entry.name}`);
+  button.type = 'button';
+  button.addEventListener('click', () => {
+    setUnitCost(origin.unitCost);
+    unitTrait.value = origin.trait;
+    setCategory(origin.category, origin);
+  });
+  return button;
+}
+
+function openUnitFromTrait(unit, trait) {
+  const backButton = lookupBackButton(trait);
+  setUnitCost('all');
+  unitTrait.value = '';
+  setCategory('champions', { query: unit.name, entryId: unit.id, entryCategory: 'champions', backButton });
+}
+
 function appendComp(body, comp) {
   if (comp.opening) body.append(row('When it fits', comp.opening));
-  const champs = element('div', 'unit-strip');
-  for (const name of comp.units) {
-    const champ = catalog.champions?.find(entry => entry.name === name);
-    const tile = element('span', 'unit-token');
-    tile.append(icon(champ ?? { name }), element('span', '', name));
-    champs.append(tile);
-  }
-  body.append(row('Core units', champs));
+  const units = comp.units.map(name => catalog.champions?.find(entry => entry.name === name) ?? { name });
+  const boardSource = guide.ratingSnapshot?.sources[comp.boardSource];
+  body.append(row(boardSource ? `Core units from ${boardSource.name}` : 'Core units', unitStrip(units)));
   if (comp.traits.length) body.append(row('Traits', comp.traits.join(', ')));
   if (comp.items?.length) {
     const list = element('ul', 'plain-list');
@@ -130,17 +258,23 @@ function appendComp(body, comp) {
     body.append(row('Core items', list));
   }
 
-  const source = guide.sources[comp.source];
-  const author = comp.editorial ? `Guide rating ${comp.editorial.rating} by ${source.name}` : 'Comp guide';
-  const guideName = comp.editorial?.name && comp.editorial.name !== comp.name ? ` (${comp.editorial.name})` : '';
-  addSourceLine(body, `${author}${guideName} • Patch ${comp.patch ?? guide.patch}`, [source]);
+  if (comp.source) {
+    const source = guide.sources[comp.source];
+    const hasSnapshot = guide.ratingSnapshot?.compositions?.[comp.id];
+    const editorial = !hasSnapshot && comp.editorial;
+    const author = editorial ? `Guide rating ${editorial.rating} by ${source.name}` : 'Starter guide';
+    const guideName = editorial?.name && editorial.name !== comp.name ? ` (${editorial.name})` : '';
+    addSourceLine(body, `${author}${guideName} • Patch ${comp.patch ?? guide.patch}`, [source]);
+  }
   if (comp.stats) {
     const { stats } = comp;
     const sample = guide.statistics;
     const metrics = element('div', 'metrics');
     metrics.append(metric('Avg. place', stats.average.toFixed(2)), metric('Top 4', `${stats.top4}%`), metric('Win', `${stats.win}%`));
-    body.append(row('Ranked snapshot', metrics));
-    addSourceLine(body, `Patch ${sample.patch} • ${sample.region} • ${sample.rank} • ${number.format(stats.boards)} boards • ${sample.window} • Source updated ${dateTime.format(new Date(sample.updatedAt))}`, [guide.sources[sample.source]]);
+    const source = guide.sources[sample.source];
+    const dataTier = stats.dataTier ? `Data tier ${stats.dataTier} • ` : '';
+    body.append(row(`${source.name} ranked snapshot`, metrics));
+    addSourceLine(body, `${dataTier}Patch ${sample.patch} • ${sample.region} • ${sample.rank} • ${number.format(stats.boards)} boards • ${sample.window} • Source updated ${dateTime.format(new Date(sample.updatedAt))}`, [source]);
   }
 }
 
@@ -150,24 +284,46 @@ function scoreRatings(ratings) {
   return { value: points.reduce((total, point) => total + point, 0) / points.length, count: points.length };
 }
 
+function lookupEntryKey(entry) {
+  return `${entry.category}:${entry.id}`;
+}
+
 function buildEntry(entry, showTierScore) {
   const details = element('details', 'entry');
+  details.dataset.entryKey = lookupEntryKey(entry);
+  details.open = expandedLookupEntries.has(details.dataset.entryKey);
   const summary = document.createElement('summary');
   const heading = element('span', 'entry-heading');
   const usage = guide.augments[entry.id];
+  const traitEffect = entry.category === 'traits' ? guide.traitEffects?.[entry.id] : undefined;
   const { ratings, tierScore } = entry;
-  const info = [categories[entry.category], itemTypeLabels[entry.itemType], usage?.tier,
+  const info = [categories[entry.category], itemTypeLabels[entry.itemType], entry.augmentTier ?? usage?.tier,
     entry.cost ? `${entry.cost} gold` : entry.plan].filter(Boolean);
-  heading.append(element('strong', '', entry.name), element('span', '', info.join(' / ')));
+  const title = element('strong', '', entry.name);
+  if (traitEffect) {
+    const traitTitle = element('span', 'trait-title');
+    const thresholds = element('span', 'trait-thresholds');
+    renderTraitThresholds(thresholds, traitEffect.tiers);
+    traitTitle.append(title, thresholds);
+    heading.append(traitTitle);
+  } else {
+    heading.append(title);
+  }
+  heading.append(element('span', '', info.join(' / ')));
   summary.append(icon(entry, entry.category === 'compositions' ? '▦' : undefined), heading);
-  if (showTierScore || ratings.length) {
+  if (showTierScore || entry.stats || usage?.rating || ratings.length) {
     const ratingStack = element('span', 'entry-rating-stack');
-    if (showTierScore) {
+    if (showTierScore || entry.stats) {
       const score = element('span', 'entry-score');
-      const label = tierScore ? `Tier score · ${tierScore.count} ${tierScore.count === 1 ? 'source' : 'sources'}` : 'Tier score';
-      score.append(element('strong', '', tierScore ? `${tierScore.value.toFixed(2)} / 4` : '—'), element('span', '', label));
+      if (showTierScore) {
+        const label = tierScore ? `Tier score · ${tierScore.count} ${tierScore.count === 1 ? 'source' : 'sources'}` : 'Tier score';
+        score.append(element('strong', '', tierScore ? `${tierScore.value.toFixed(2)} / 4` : '—'), element('span', '', label));
+      } else {
+        score.append(element('strong', '', entry.stats.average.toFixed(2)), element('span', '', 'Avg. place'));
+      }
       ratingStack.append(score);
     }
+    if (usage?.rating) ratingStack.append(element('span', 'entry-rating', usage.rating));
     for (const { name, tier } of ratings) {
       const rating = element('span', 'source-rating');
       const grade = element('strong', 'source-grade', tier);
@@ -177,22 +333,26 @@ function buildEntry(entry, showTierScore) {
       ratingStack.append(rating);
     }
     summary.append(ratingStack);
-  } else if (entry.stats) {
-    const score = element('span', 'entry-score');
-    score.append(element('strong', '', entry.stats.average.toFixed(2)), element('span', '', 'Avg. place'));
-    summary.append(score);
-  } else if (usage?.rating) {
-    summary.append(element('span', 'entry-rating', usage.rating));
   }
   summary.append(element('span', 'chevron', '⌄'));
   details.append(summary);
 
   const body = element('div', 'entry-body');
+  const description = plainDescription(entry.description);
   if (entry.category === 'compositions') {
     appendComp(body, entry);
   } else {
-    const description = plainDescription(entry.description);
+    const traitMembers = entry.category === 'traits' && guide.unitTraits
+      ? catalog.champions.filter(unit => guide.unitTraits[unit.id]?.includes(entry.name))
+      : undefined;
     if (description) body.append(row('Effect', description));
+    if (entry.unitTraits?.length) body.append(row('Traits', unitTraitButtons(entry, body)));
+    if (traitMembers) {
+      const roster = traitMembers.length ? unitStrip(traitMembers, unit => openUnitFromTrait(unit, entry)) : 'No units listed in this catalog.';
+      body.append(row('Units', roster));
+    }
+    if (!description && traitEffect?.summary) body.append(row('Effect', traitEffect.summary));
+    if (traitEffect) body.append(row('Breakpoints', traitBreakpoints(traitEffect.tiers)));
     if (usage) {
       body.append(row('When it fits', usage.conditions));
       if (usage.comps.length) body.append(row('Common pairings', suggestedCompLinks(usage.comps)));
@@ -209,23 +369,30 @@ function buildEntry(entry, showTierScore) {
     } else {
       const compIds = guide.compositions.filter(comp => comp.units.includes(entry.name) || comp.traits.includes(entry.name) ||
         comp.items?.some(item => item.names.includes(entry.name))).map(comp => comp.id);
-      if (compIds.length) body.append(row('In these starter comps', suggestedCompLinks(compIds)));
-      addSourceLine(body, `Data Dragon ${catalog.version}`, [guide.sources.riot, guide.sources.tacticsTools]);
+      if (compIds.length) body.append(row('Related comps', suggestedCompLinks(compIds)));
+      const sources = [guide.sources.riot, guide.sources.tacticsTools];
+      if (entry.unitTraits?.length || traitMembers) sources.push(guide.sources.unitReference);
+      addSourceLine(body, `Data Dragon ${catalog.version}`, sources);
+      if (traitEffect) addTraitSources(body, traitEffect);
     }
-    if (description) addSourceLine(body, `Effect from Data Dragon ${catalog.version}`, [guide.sources.riot]);
   }
-  for (const { name, tier, patch, scope, url, title } of ratings) {
+  for (const { name, tier, patch, scope, url, title, capturedOn } of ratings) {
     const tierLabel = tier === 'X' ? 'Tier X (Situational)' : `Tier ${tier}`;
     const sourceScope = scope ? ` • ${scope}` : '';
     const linkName = title && title !== entry.name ? `${name} · ${title}` : name;
-    addSourceLine(body, `${tierLabel} • Patch ${patch}${sourceScope} • Snapshot ${guide.ratingSnapshot.capturedOn}`, [{ name: linkName, url }]);
+    addSourceLine(body, `${tierLabel} • Patch ${patch}${sourceScope} • Snapshot ${capturedOn ?? guide.ratingSnapshot.capturedOn}`, [{ name: linkName, url }]);
   }
+  if (description) addSourceLine(body, `Effect from Data Dragon ${catalog.version}`, [guide.sources.riot]);
   details.append(body);
   return details;
 }
 
 function lookupRatingScope() {
   return category === 'items' && itemType !== 'all' ? `items:${itemType}` : category;
+}
+
+function lookupBrowsingScope() {
+  return category === 'augments' ? `augments:${augmentTier}` : category;
 }
 
 function renderItemGroups(container, results) {
@@ -241,35 +408,50 @@ function renderItemGroups(container, results) {
   }
 }
 
-function renderLookup(append = false) {
+function renderLookup(append = false, navigation) {
   if (!lookupReady) return;
+  const showComps = category === 'compositions';
   const scope = lookupRatingScope();
   const groupItems = scope === 'items';
+  if (!append || groupItems) syncExpandedLookupEntries(lookupResults.querySelectorAll('details[data-entry-key]'));
   const sort = groupItems ? 'tier-score' : sortByScope[scope];
   const minimum = minimumScores[scope] ?? 0;
   lookupSort.closest('label').hidden = groupItems;
   lookupSort.value = sort ?? 'name';
   minimumTierScore.value = String(minimum);
   const byTierScore = sort === 'tier-score';
+  const byAveragePlace = showComps && sort === 'average-place';
   $('#lookup-rating-controls').hidden = !sort;
   $('#tier-score-note').hidden = !byTierScore;
+  $('#average-place-note').hidden = !byAveragePlace;
+  augmentFilters.hidden = category !== 'augments' || !guide.augmentTiers;
+  const rarity = augmentFilters.hidden ? 'all' : augmentTier;
+  unitFilters.hidden = category !== 'champions';
+  unitTraitFilter.hidden = unitFilters.hidden || unitTrait.options.length < 2;
   itemFilters.hidden = category !== 'items';
   const selectedItemType = itemFilters.hidden ? 'all' : itemType;
+  const trait = unitTraitFilter.hidden ? '' : unitTrait.value;
+  if (!append) renderUnitTraitDetails(trait);
   const query = normalize(search.value);
   const filtered = entries.filter(entry => (category === 'all' || entry.category === category) &&
+    (rarity === 'all' || entry.augmentTier === rarity) &&
     (selectedItemType === 'all' || entry.itemType === selectedItemType) &&
+    (category !== 'champions' || unitCost === 'all' || String(entry.cost) === unitCost) &&
+    (!trait || entry.unitTraits?.includes(trait)) &&
     (entry.tierScore?.value ?? 0) >= minimum &&
     query.split(/\s+/).every(word => entry.searchText.includes(word)));
   const quick = !query && category === 'all';
-  const results = quick ? filtered.filter(entry => guide.augments[entry.id] || entry.category === 'compositions') : filtered;
+  const results = quick ? filtered.filter(entry => guide.augments[entry.id] || (entry.category === 'compositions' && entry.source)) : filtered;
   if (byTierScore) {
     results.sort((a, b) => (b.tierScore?.value ?? 0) - (a.tierScore?.value ?? 0));
+  } else if (byAveragePlace) {
+    results.sort((a, b) => (a.stats?.average ?? Number.MAX_VALUE) - (b.stats?.average ?? Number.MAX_VALUE));
   } else if (query && !sort) {
     results.sort((a, b) => Number(b.searchName.startsWith(query)) - Number(a.searchName.startsWith(query)));
   }
   $('#results-title').textContent = quick ? 'Quick picks' : 'Search results';
   $('#results-count').textContent = `${number.format(results.length)} ${results.length === 1 ? 'entry' : 'entries'}`;
-  const container = $('#results');
+  const container = lookupResults;
   const more = $('#more');
   const start = append ? container.children.length : 0;
   if (!append || groupItems) container.replaceChildren();
@@ -280,24 +462,55 @@ function renderLookup(append = false) {
     return;
   }
 
-  const limit = visibleCount;
+  const openIndex = navigation?.entryId
+    ? results.findIndex(entry => entry.id === navigation.entryId && entry.category === navigation.entryCategory)
+    : -1;
+  const lastExpandedIndex = results.findLastIndex(entry => expandedLookupEntries.has(lookupEntryKey(entry)));
+  if (lastExpandedIndex >= visibleCount) visibleCount = Math.ceil((lastExpandedIndex + 1) / defaultPageSize) * defaultPageSize;
+  if (openIndex >= visibleCount) visibleCount = openIndex + 1;
+  const limit = showComps ? results.length : visibleCount;
   container.append(...results.slice(start, limit).map(entry => buildEntry(entry, byTierScore)));
   more.hidden = results.length <= limit;
+  const card = container.children[openIndex];
+  if (card) {
+    if (navigation.backButton) card.querySelector('.entry-body').prepend(navigation.backButton);
+    card.open = true;
+    card.querySelector('summary').focus();
+  }
 }
 
-function setCategory(value) {
-  if (value !== category) saveLookupPreference('category', value);
+function setCategory(value, navigation) {
+  const switched = value !== category;
+  const restoreScroll = switched && !navigation && lookupReady && !lookupView.hidden;
+  if (switched) {
+    saveLookupScrollPosition();
+    saveLookupPreference('category', value);
+  }
   category = value;
-  visibleCount = defaultPageSize;
-  for (const button of $('#filters').querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.category === value));
-  renderLookup();
+  if (typeof navigation?.query === 'string') {
+    search.value = navigation.query;
+    saveLookupQuery();
+  } else if (switched) {
+    search.value = lookupQueries.get(lookupBrowsingScope()) ?? '';
+  }
+  visibleCount = navigation?.visibleCount ?? defaultPageSize;
+  const listBackButton = navigation?.listBackButton;
+  lookupReturn.replaceChildren(...(listBackButton ? [listBackButton] : []));
+  lookupReturn.hidden = !listBackButton;
+  if (value === 'compositions') lookupSort.append(averagePlaceOption);
+  else averagePlaceOption.remove();
+  for (const button of lookupTabs.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.category === value));
+  if (restoreScroll) renderLookupAtSavedPosition();
+  else renderLookup(false, navigation);
 }
 
 function restoreLookupPreferences() {
   try {
     for (const type of Object.keys(sortByScope)) {
       const sort = localStorage.getItem(`${lookupPreferencesKey}:${type}:sort`);
-      if ([...lookupSort.options].some(option => option.value === sort)) sortByScope[type] = sort;
+      const validSort = [...lookupSort.options].some(option => option.value === sort &&
+        (option !== averagePlaceOption || type === 'compositions'));
+      if (validSort) sortByScope[type] = sort;
     }
 
     for (const type of Object.keys(minimumScores)) {
@@ -307,11 +520,17 @@ function restoreLookupPreferences() {
 
     const savedCategory = localStorage.getItem(`${lookupPreferencesKey}:category`);
     if (savedCategory === 'all' || Object.hasOwn(categories, savedCategory)) category = savedCategory;
+    setAugmentTier(localStorage.getItem(`${lookupPreferencesKey}:augments:rarity`));
     setItemType(localStorage.getItem(`${lookupPreferencesKey}:items:type`));
-    search.value = (localStorage.getItem(`${lookupPreferencesKey}:query`) ?? '').slice(0, search.maxLength);
+    const savedExpandedEntries = JSON.parse(localStorage.getItem(`${lookupPreferencesKey}:expanded-entries`) ?? '[]');
+    if (Array.isArray(savedExpandedEntries)) {
+      for (const key of savedExpandedEntries) if (typeof key === 'string') expandedLookupEntries.add(key);
+    }
   } catch {
     // Ignore preferences the browser could not read or parse.
   }
+  migrateLookupBrowsingPreferences();
+  restoreLookupQueries();
   setCategory(category);
 }
 
@@ -321,6 +540,136 @@ function saveLookupPreference(name, value) {
   } catch {
     // Keep the current selection in memory if browser storage is unavailable.
   }
+}
+
+function syncExpandedLookupEntries(cards) {
+  let changed = false;
+  for (const card of cards) {
+    const key = card.dataset.entryKey;
+    if (!key || card.open === expandedLookupEntries.has(key)) continue;
+    if (card.open) expandedLookupEntries.add(key);
+    else expandedLookupEntries.delete(key);
+    changed = true;
+  }
+  if (changed) saveLookupPreference('expanded-entries', JSON.stringify([...expandedLookupEntries]));
+}
+
+function saveLookupScrollPosition() {
+  if (!lookupReady || lookupView.hidden) return;
+  const scope = lookupBrowsingScope();
+  const position = { category, scope, query: search.value, top: Math.max(0, window.scrollY), visibleCount };
+  const tabsBounds = lookupTabBar.getBoundingClientRect();
+  const readingTop = tabsBounds.top <= 0 ? Math.max(0, tabsBounds.bottom) : 0;
+  for (const card of lookupResults.querySelectorAll('details[data-entry-key]')) {
+    const bounds = card.getBoundingClientRect();
+    if (bounds.top > readingTop || bounds.bottom <= readingTop) continue;
+    position.anchor = { key: card.dataset.entryKey, offset: readingTop - bounds.top, belowTabs: readingTop > 0 };
+    break;
+  }
+  lookupScrollPositions.set(scope, position);
+  saveLookupPreference(`${scope}:scroll-position`, JSON.stringify(position));
+}
+
+function readLookupScrollPosition() {
+  const scope = lookupBrowsingScope();
+  if (lookupScrollPositions.has(scope)) return lookupScrollPositions.get(scope);
+  try {
+    const saved = localStorage.getItem(`${lookupPreferencesKey}:${scope}:scroll-position`) ??
+      (category !== 'augments' ? localStorage.getItem(`${lookupPreferencesKey}:scroll-position`) : null);
+    const position = JSON.parse(saved ?? 'null');
+    if (position?.category === category) lookupScrollPositions.set(scope, position);
+    return position;
+  } catch {
+    return null;
+  }
+}
+
+function canRestoreLookupScroll(position) {
+  return !lookupView.hidden && Number.isFinite(position?.top) && position.top >= 0 &&
+    position.category === category && (!position.scope || position.scope === lookupBrowsingScope()) &&
+    position.query === search.value;
+}
+
+function restoreLookupResultCount(position) {
+  if (canRestoreLookupScroll(position) && Number.isSafeInteger(position.visibleCount)) {
+    visibleCount = Math.max(visibleCount, Math.min(position.visibleCount, entries.length));
+  }
+}
+
+function restoreLookupScrollPosition(position) {
+  if (!canRestoreLookupScroll(position)) return;
+  const { anchor } = position;
+  let top = position.top;
+  if (typeof anchor?.key === 'string' && Number.isFinite(anchor.offset) && anchor.offset >= 0) {
+    const card = [...lookupResults.querySelectorAll('details[data-entry-key]')]
+      .find(card => card.dataset.entryKey === anchor.key);
+    if (card) {
+      const bounds = card.getBoundingClientRect();
+      const readingTop = anchor.belowTabs ? lookupTabBar.getBoundingClientRect().height : 0;
+      top = window.scrollY + bounds.top + Math.min(anchor.offset, Math.max(0, bounds.height - 1)) - readingTop;
+    }
+  }
+  window.scrollTo(0, top);
+}
+
+function renderLookupAtSavedPosition() {
+  const position = readLookupScrollPosition();
+  restoreLookupResultCount(position);
+  renderLookup();
+  if (canRestoreLookupScroll(position)) restoreLookupScrollPosition(position);
+  else window.scrollTo(0, 0);
+}
+
+function moveLookupPreference(from, to) {
+  const oldKey = `${lookupPreferencesKey}:${from}`;
+  const value = localStorage.getItem(oldKey);
+  if (value === null) return;
+  const key = `${lookupPreferencesKey}:${to}`;
+  if (localStorage.getItem(key) === null) localStorage.setItem(key, value);
+  localStorage.removeItem(oldKey);
+}
+
+function migrateLookupBrowsingPreferences() {
+  try {
+    const augmentScope = `augments:${augmentTier}`;
+    moveLookupPreference('augments:query', `${augmentScope}:query`);
+    moveLookupPreference('augments:scroll-position', `${augmentScope}:scroll-position`);
+    moveLookupPreference('query', `${lookupBrowsingScope()}:query`);
+    const oldPosition = JSON.parse(localStorage.getItem(`${lookupPreferencesKey}:scroll-position`) ?? 'null');
+    if (oldPosition?.category === 'augments') moveLookupPreference('scroll-position', `${augmentScope}:scroll-position`);
+  } catch {
+    // Keep older preferences if they could not be migrated.
+  }
+}
+
+function restoreLookupQueries() {
+  try {
+    const scopes = ['all', ...Object.keys(categories).filter(type => type !== 'augments'),
+      ...augmentTierButtons.map(button => `augments:${button.dataset.augmentTier}`)];
+    for (const scope of scopes) {
+      const query = localStorage.getItem(`${lookupPreferencesKey}:${scope}:query`);
+      if (query !== null) lookupQueries.set(scope, query.slice(0, search.maxLength));
+    }
+  } catch {
+    // Keep any queries already restored if browser storage is unavailable.
+  }
+  search.value = lookupQueries.get(lookupBrowsingScope()) ?? '';
+}
+
+function saveLookupQuery() {
+  const scope = lookupBrowsingScope();
+  lookupQueries.set(scope, search.value);
+  saveLookupPreference(`${scope}:query`, search.value);
+}
+
+function setAugmentTier(value) {
+  augmentTier = augmentTierButtons.some(button => button.dataset.augmentTier === value) ? value : 'all';
+  for (const button of augmentTierButtons) button.setAttribute('aria-pressed', String(button.dataset.augmentTier === augmentTier));
+}
+
+function setUnitCost(value) {
+  unitCost = value;
+  for (const button of unitFilters.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.unitCost === value));
 }
 
 function setItemType(value) {
@@ -347,11 +696,19 @@ async function getJson(path, options) {
 }
 
 async function loadLookup() {
+  const position = readLookupScrollPosition();
   try {
     [catalog, guide] = await Promise.all([getJson('/data/catalog.json'), getJson('/data/guides.json')]);
     const guideMatchesCatalog = catalog.version === guide.catalogVersion;
-    if (!guideMatchesCatalog) guide.augments = {};
-    const snapshot = guideMatchesCatalog ? guide.ratingSnapshot : undefined;
+    if (!guideMatchesCatalog) {
+      guide.augments = {};
+      delete guide.augmentTiers;
+      delete guide.unitTraits;
+      delete guide.traitEffects;
+      delete guide.ratingSnapshot?.augments;
+      delete guide.ratingSnapshot?.items;
+    }
+    const snapshot = guide.ratingSnapshot;
     // In Set 19, standard completed items have a matching Radiant item ID.
     const completedIds = new Set(catalog.items
       .filter(({ id }) => id.endsWith('Radiant'))
@@ -362,16 +719,21 @@ async function loadLookup() {
         const ratings = Object.entries(snapshot?.[type]?.[entry.id] ?? {}).map(([key, value]) => {
           const source = snapshot.sources[key];
           const rating = typeof value === 'string' ? { tier: value } : value;
-          return { ...source[type], name: source.name, patch: source.patch, ...rating };
+          return { name: source.name, patch: source.patch, ...source[type], ...rating };
         });
         const aliases = ratings.map(rating => rating.title);
         const searchText = normalize([entry.name, title, ...aliases, ...(entry.units ?? []), ...(entry.traits ?? []),
           ...(entry.items ?? []).flatMap(item => item.names)].join(' '));
+        const tier = type === 'augments' ? guide.augmentTiers?.[entry.id] : undefined;
+        const unitTraits = type === 'champions' ? guide.unitTraits?.[entry.id] : undefined;
         const itemType = type === 'items' ? classifyItem(entry.id, completedIds) : undefined;
-        entries.push({ ...entry, category: type, searchName, searchText, itemType, ratings, tierScore: scoreRatings(ratings) });
+        entries.push({ ...entry, category: type, searchName, searchText, augmentTier: tier, unitTraits, itemType,
+          ratings, tierScore: scoreRatings(ratings) });
       }
     }
     entries.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    const traits = [...new Set(entries.flatMap(entry => entry.unitTraits ?? []))].sort((a, b) => a.localeCompare(b, 'en'));
+    for (const trait of traits) unitTrait.add(new Option(trait, trait));
     $('#catalog-version').textContent = guideMatchesCatalog ? `Set ${guide.set} / Patch ${guide.patch}` : `Data Dragon ${catalog.version}`;
     const sources = $('#sources');
     for (const key of ['riot', 'tacticsTools', 'academy', 'dataTft', 'metaTft', 'pivot']) {
@@ -382,7 +744,9 @@ async function loadLookup() {
     }
     $('#source-note').textContent = `Catalog ${catalog.version}, synced ${date.format(new Date(catalog.fetchedAt))}. Guide patches and sample scopes appear on each card.`;
     lookupReady = true;
+    restoreLookupResultCount(position);
     renderLookup();
+    if (canRestoreLookupScroll(position)) requestAnimationFrame(() => restoreLookupScrollPosition(position));
   } catch {
     $('#results').replaceChildren(element('p', 'empty', 'The catalog could not load. Reload this page or rebuild the Data Dragon snapshot.'));
   }
@@ -650,9 +1014,30 @@ function renderEconomy(event) {
   }
 }
 
-$('#filters').addEventListener('click', event => {
+lookupTabs.addEventListener('click', event => {
   const button = event.target.closest('button[data-category]');
   if (button) setCategory(button.dataset.category);
+});
+augmentFilters.addEventListener('click', event => {
+  const button = event.target.closest('button[data-augment-tier]');
+  if (!button || button.dataset.augmentTier === augmentTier) return;
+  saveLookupScrollPosition();
+  setAugmentTier(button.dataset.augmentTier);
+  saveLookupPreference('augments:rarity', augmentTier);
+  search.value = lookupQueries.get(lookupBrowsingScope()) ?? '';
+  visibleCount = defaultPageSize;
+  renderLookupAtSavedPosition();
+});
+unitFilters.addEventListener('click', event => {
+  const button = event.target.closest('button[data-unit-cost]');
+  if (!button) return;
+  setUnitCost(button.dataset.unitCost);
+  visibleCount = defaultPageSize;
+  renderLookup();
+});
+unitTrait.addEventListener('change', () => {
+  visibleCount = defaultPageSize;
+  renderLookup();
 });
 itemFilters.addEventListener('click', event => {
   const button = event.target.closest('button[data-item-type]');
@@ -677,13 +1062,18 @@ minimumTierScore.addEventListener('change', () => {
   renderLookup();
 });
 search.addEventListener('input', () => {
-  saveLookupPreference('query', search.value);
+  saveLookupQuery();
   visibleCount = defaultPageSize;
   renderLookup();
 });
 $('#more').addEventListener('click', () => {
   visibleCount += defaultPageSize;
   renderLookup(true);
+});
+lookupResults.addEventListener('toggle', event => syncExpandedLookupEntries([event.target]), true);
+window.addEventListener('pagehide', () => {
+  syncExpandedLookupEntries(lookupResults.querySelectorAll('details[data-entry-key]'));
+  saveLookupScrollPosition();
 });
 window.addEventListener('hashchange', renderRoute);
 document.addEventListener('keydown', event => {

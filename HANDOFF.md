@@ -1,5 +1,12 @@
 # TFT Tactics handoff
 
+## Lookup session handoff
+
+- Set 19 lookup uses the bundled Data Dragon `16.23.1` catalog and version-matched guide data. Augment rarity covers all 345 entries. The bundled ratings include 345 augments, 138 items and 53 comps. Comp cards link to the available TFTAcademy, PivotTFT and Mobalytics ratings. Ranked board snapshots use patch 19.1 across all regions and ranks. [Guide data](public/data/guides.json)
+- **Units** combines name search, 1–5 gold and trait filters. **All** includes the four 7-cost units. Trait membership is keyed by champion ID for all 94 units, including both Akali variants. **Traits** cards show the roster, effects and 116 activation requirements across all 50 traits. [Lookup code](public/app.js)
+- Portraits in trait rosters open the exact unit card. Trait buttons in unit cards open the filtered list. **Back to** in either direction restores the previous search, filters and expanded card. The trait panel above filtered units starts open and can be collapsed on mobile. Its compact labels and the expanded trait rows share the same positional colors, with bronze, silver and gold for ordinary thresholds and purple for the five Prismatic quest tiers.
+- Lookup tabs are sticky. The browser restores the selected tab, per-tab search and scroll positions, expanded cards, rating sort and minimum score, augment rarity and item type. Comps, Augments and **Items → All** start at **Min. score 3+**. Individual item groups start at **Any**. [Lookup documentation](README.md#lookup-and-sources)
+
 ## Lookup item rankings
 
 - The bundled lookup pairs Set 19 patch 19.1b guides with Data Dragon 16.23.1. The app classifies items from catalog IDs and identifies standard completed items by their matching Radiant IDs. Item ratings come from the version-matched guide snapshot. [Item classification](public/app.js) · [Rating snapshot](public/data/guides.json)
@@ -8,6 +15,7 @@
 
 ## Verification
 
+- The session's Lookup checks covered the versioned data, unit cost and trait filtering, both Akali variants, two-way navigation, restored filters, and the expanded and collapsed display of all 116 breakpoints. The owner checked the augment filters on phone and desktop and confirmed the unit cost filter.
 - Start with `node server.mjs` from the repository root and open the printed local address. In Chrome, the item checks covered all 171 items, group ordering, score ties, search, minimum score, refresh behavior, and card expansion. The grouped layout fit a 360px viewport.
 - All five `node --test` tests passed. `node --check public/app.js` and `git diff --check` passed.
 
