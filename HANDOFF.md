@@ -22,13 +22,15 @@
 
 ## GitHub Pages
 
-- The Pages workflow publishes `public/` after a push to `main` or a manual workflow run. Lookup, Economy and browser-local review notes run on the hosted site. Automatic Riot match import uses the local Node server and a `RIOT_API_KEY`. [Pages workflow](.github/workflows/pages.yml) · [Local setup](README.md#open-the-app)
+- The public site serves Lookup, Economy and browser-local review notes. Automatic Riot match import uses the local Node server and a `RIOT_API_KEY`. Notes and preferences are specific to the browser and site origin. [Live site](https://husongzhou.github.io/TFT-tactics/) · [Local setup](README.md#open-the-app)
+- The Pages workflow publishes `public/` on a push to `main` or a manual workflow run. A local catalog or rating refresh reaches the public site after it is committed, pushed and deployed. Check the workflow run for the pushed commit to confirm publication. [Pages workflow](.github/workflows/pages.yml)
 
 ## Verification
 
 - The session's Lookup checks covered the versioned data, unit cost and trait filtering, both Akali variants, two-way navigation, restored filters, and the expanded and collapsed display of all 116 breakpoints. The owner checked the augment filters on phone and desktop and confirmed the unit cost filter.
 - Start with `node server.mjs` from the repository root and open the printed local address. In Chrome, the item checks covered all 171 items, group ordering, score ties, search, minimum score, refresh behavior, and card expansion. The grouped layout fit a 360px viewport.
 - Chrome verified independent search and scroll positions in **Completed**, **Artifacts** and **All**, refresh restoration, migration from shared Items preferences, and clickable item type controls at 320px and 390px. The Augments rarity checks also passed at both widths.
+- The hosted site returned HTTP 200 for the page and all six local assets. At 390px in Chrome, the live site passed unit cost filtering, all four Economy outcomes and review note persistence across reload. The hosted status endpoint disables match import. Both local status routes responded with the server's API key status.
 - All five `node --test` tests passed. `node --check public/app.js` and `git diff --check` passed.
 
 ## How to use it
