@@ -51,7 +51,7 @@ async function readReviewRequest(request) {
 createServer(async (request, response) => {
   const path = request.url?.split('?')[0];
   try {
-    if (path === '/api/status' && request.method === 'GET') {
+    if ((path === '/api/status' || path === '/api/status.json') && request.method === 'GET') {
       json(response, 200, { riotReady: Boolean(process.env.RIOT_API_KEY) });
       return;
     }

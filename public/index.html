@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151e30">
   <title>TFT Tactics | North America</title>
-  <link rel="stylesheet" href="/style.css">
-  <script type="module" src="/app.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -120,7 +120,7 @@
         <h1 id="review-title">Match review</h1>
         <p class="lede">Review the final board, then write down a decision to revisit.</p>
         <form id="review-form" class="panel">
-          <fieldset>
+          <fieldset id="riot-import" disabled>
             <legend>Import NA match history</legend>
             <label for="riot-id">Riot ID</label>
             <div class="input-row"><input id="riot-id" type="text" placeholder="Game Name#NA1" maxlength="73" required autocomplete="off" spellcheck="false"><button class="button" type="submit">Import matches</button></div>
