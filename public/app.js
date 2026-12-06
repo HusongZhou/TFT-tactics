@@ -403,29 +403,70 @@ function syncEconomyInputs() {
   const cost = levelCosts[fields.level.value];
   $('#xp-cap').textContent = `/ ${cost}`;
   fields.xp.max = cost - 1;
-  fields.streak.disabled = fields.outcome.value === 'none';
+  fields.streakLength.disabled = fields.streakOutcome.value === 'none';
+  $('#streak-length').hidden = fields.streakLength.disabled;
+
+  const count = fields.rounds.valueAsNumber;
+  if (!Number.isInteger(count) || count < 1 || count > 8) return;
+  const rows = $('#fight-outcomes');
+  while (rows.rows.length > count) rows.deleteRow(-1);
+  for (let index = rows.rows.length; index < count; index++) {
+    const fight = rows.insertRow();
+    const label = element('th', '', index + 1);
+    label.scope = 'row';
+    fight.append(label);
+    for (const plan of ['Level now', 'Wait']) {
+      const choice = document.createElement('select');
+      choice.setAttribute('aria-label', `${plan}, fight ${index + 1}`);
+      for (const [value, text] of Object.entries(outcomeLabels)) choice.add(new Option(text, value));
+      fight.insertCell().append(choice);
+    }
+  }
+}
+
+const outcomeLabels = { win: 'Win', loss: 'Loss', none: 'No bonus' };
+
+function renderTwoFightSummary(input) {
+  const section = $('#two-fight-summary');
+  section.hidden = input.nowOutcomes.length !== 2;
+  if (section.hidden) return;
+  const sequences = [['win', 'win'], ['win', 'loss'], ['loss', 'win'], ['loss', 'loss']];
+  $('#two-fight-rows').replaceChildren(...sequences.map(sequence => {
+    const row = element('tr');
+    const label = element('th', '', sequence.map(outcome => outcomeLabels[outcome]).join(' → '));
+    label.scope = 'row';
+    const plans = comparePlans({ ...input, nowOutcomes: sequence, waitOutcomes: sequence });
+    row.append(label, ...plans.map(plan => element('td', '', plan.affordable ? `${plan.balance}g` : 'Unaffordable')));
+    return row;
+  }));
 }
 
 function renderEconomy(event) {
   event?.preventDefault();
+  syncEconomyInputs();
+  if (!forms.economy.checkValidity()) return;
   const fields = forms.economy.elements;
   const message = $('#economy-message');
   const plans = $('#plans');
   try {
-    const level = Number(fields.level.value);
-    const comparison = comparePlans({
-      level,
+    const choices = [...$('#fight-outcomes').rows].map(row => row.querySelectorAll('select'));
+    const input = {
+      level: Number(fields.level.value),
       gold: fields.gold.valueAsNumber,
       xp: fields.xp.valueAsNumber,
-      rounds: fields.rounds.valueAsNumber,
-      outcome: fields.outcome.value,
-      streak: fields.streak.disabled ? 0 : fields.streak.valueAsNumber,
+      nowOutcomes: choices.map(([now]) => now.value),
+      waitOutcomes: choices.map(([, wait]) => wait.value),
+      streak: {
+        outcome: fields.streakOutcome.value,
+        length: fields.streakLength.disabled ? 0 : fields.streakLength.valueAsNumber,
+      },
       reserve: fields.reserve.valueAsNumber,
-    });
+    };
+    const comparison = comparePlans(input);
     message.hidden = true;
-    plans.replaceChildren(...comparison.map(result => {
+    plans.replaceChildren(...comparison.map((result, index) => {
       const card = element('article', 'panel plan');
-      const name = result.wait ? `Wait ${result.wait} ${result.wait === 1 ? 'fight' : 'fights'}` : `Level to ${level + 1} now`;
+      const name = result.wait ? `Wait ${result.wait} ${result.wait === 1 ? 'fight' : 'fights'}` : `Level to ${input.level + 1} now`;
       card.append(element('h2', '', name));
       if (!result.affordable) {
         card.append(element('p', 'muted', `Needs ${result.xpGold} gold for XP. Available at purchase: ${result.balance}.`));
@@ -435,15 +476,27 @@ function renderEconomy(event) {
       values.append(metric('XP cost', `${result.xpGold}g`), metric('Interest', `+${result.interest}g`), metric('Gold left', `${result.balance}g`));
       card.append(values, element('p', 'refresh-count', `${result.refreshes} paid ${result.refreshes === 1 ? 'refresh' : 'refreshes'} in budget`));
       const timeline = element('details', 'timeline');
+      timeline.open = Boolean(plans.children[index]?.querySelector('.timeline')?.open);
       timeline.append(element('summary', '', 'Fight-by-fight income'));
       const list = element('ol', 'plain-list');
-      for (const fight of result.timeline) list.append(element('li', '', `Fight ${fight.fight}: ${fight.balance}g held, +${fight.interest}g interest, +${fight.streakGold}g streak`));
+      for (const fight of result.timeline) {
+        const payout = [`${fight.startingGold}g`];
+        if (fight.winGold) payout.push(`${fight.winGold}g win`);
+        payout.push(`${fight.baseGold}g base`, `${fight.interest}g interest`);
+        if (fight.streakGold) payout.push(`${fight.streakGold}g streak`);
+        const item = element('li');
+        item.append(element('strong', '', `${outcomeLabels[fight.outcome]} · ${fight.balance}g held`),
+          element('span', '', payout.join(' + ')));
+        list.append(item);
+      }
       timeline.append(list);
       card.append(timeline);
       return card;
     }));
+    renderTwoFightSummary(input);
   } catch (error) {
     plans.replaceChildren();
+    $('#two-fight-summary').hidden = true;
     message.textContent = error.message;
     message.hidden = false;
   }
@@ -472,12 +525,11 @@ document.addEventListener('keydown', event => {
 forms.review.addEventListener('submit', importMatches);
 forms.note.addEventListener('submit', saveNote);
 $('#queue').addEventListener('change', renderMatches);
-forms.economy.addEventListener('change', syncEconomyInputs);
+forms.economy.addEventListener('change', renderEconomy);
 forms.economy.addEventListener('submit', renderEconomy);
 
 renderRoute();
 renderNotes();
-syncEconomyInputs();
 renderEconomy();
 loadLookup();
 getJson('/api/status').then(({ riotReady }) => {

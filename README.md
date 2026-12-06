@@ -43,4 +43,4 @@ Match history includes final boards, placements and available end-of-game detail
 
 ## Economy practice
 
-Compare both plans under identical assumptions about starting gold, XP, outcome, streak and gold reserved for units. Gold after the simulated fights is reported alongside XP cost, interest and paid refresh budget. The calculator uses the standard Set 19 XP and income rules.
+Compare buying XP now with waiting under the same starting gold, XP, streak and unit budget. Set the fight outcomes independently for each plan. For two fights, the summary also shows all four win/loss sequences under matched outcomes. The round breakdown shows how base income, the win reward, interest and streak gold contribute to the result.

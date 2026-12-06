@@ -136,12 +136,21 @@ textarea { resize: vertical; }
 .form-grid { margin-bottom: 15px; }
 .form-grid label { display: grid; align-content: start; gap: 4px; color: var(--muted); font-size: .86rem; }
 .form-grid input, .form-grid select { font-size: 1rem; width: 100%; }
-.form-grid input:disabled { opacity: .55; }
+.economy-table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.economy-table caption { caption-side: top; text-align: left; padding: 5px 0 8px; color: var(--muted); }
+.economy-table th, .economy-table td { padding: 7px 5px; border-bottom: 1px solid var(--line); font-weight: 550; text-align: left; }
+.economy-table thead th { color: var(--blue); }
+.economy-table th:first-child { padding-left: 0; }
+.outcome-table { margin-bottom: 12px; }
+.outcome-table select { width: 100%; font-size: 1rem; }
 .plan { display: grid; align-content: start; gap: 10px; }
 .refresh-count { color: var(--gold); font-weight: 650; font-variant-numeric: tabular-nums; }
 .timeline { color: var(--muted); font-size: .85rem; }
 .timeline summary { cursor: pointer; }
 .timeline ol { margin-top: 5px; }
+.timeline li + li { margin-top: 5px; }
+.timeline li strong { color: var(--text); font-weight: 620; }
+.timeline li span { display: block; }
 
 @media (max-width: 785px) {
   .layout { grid-template-columns: minmax(0, 1fr); padding-top: 24px; gap: 30px; }

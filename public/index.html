@@ -90,16 +90,31 @@
               <label>Current level<select name="level"><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option></select></label>
               <label><span>Current XP <small id="xp-cap"></small></span><input name="xp" type="number" min="0" value="32" required inputmode="numeric"></label>
               <label>Fights to wait<input name="rounds" type="number" min="1" max="8" value="2" required inputmode="numeric"></label>
-              <label>Assumed outcomes<select name="outcome"><option value="none">Base income only</option><option value="win">Win each fight</option><option value="loss">Lose each fight</option></select></label>
-              <label>Current streak<input name="streak" type="number" min="0" max="50" value="0" required inputmode="numeric" disabled></label>
               <label>Gold to keep for units<input name="reserve" type="number" min="0" max="999" value="10" required inputmode="numeric"></label>
+              <label>Current streak<select name="streakOutcome"><option value="none">None</option><option value="win">Win streak</option><option value="loss">Loss streak</option></select></label>
+              <label hidden id="streak-length">Current streak length<input name="streakLength" type="number" min="1" max="50" value="1" required inputmode="numeric" disabled></label>
             </div>
+          </fieldset>
+          <fieldset>
+            <legend>Expected fight outcomes</legend>
+            <table class="economy-table outcome-table">
+              <thead><tr><th scope="col">Fight</th><th scope="col">Level now</th><th scope="col">Wait</th></tr></thead>
+              <tbody id="fight-outcomes"></tbody>
+            </table>
             <button type="submit" class="button">Compare plans</button>
           </fieldset>
         </form>
         <p id="economy-message" role="status" hidden></p>
         <div id="plans" class="plans" aria-live="polite"></div>
-        <p class="help">Standard Set 19 rules. Each simulated fight grants 2 XP and 5 base gold. The selected outcome continues a streak of that type. Both plans hold fight outcomes fixed and exclude special income, free refreshes, and unit sales. <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noreferrer">Patch 19.1 rules</a></p>
+        <section id="two-fight-summary" class="panel" aria-labelledby="two-fight-title" hidden>
+          <h2 id="two-fight-title">All two-fight outcomes</h2>
+          <table class="economy-table">
+            <caption>Gold left after buying XP, using the same outcomes in both plans.</caption>
+            <thead><tr><th scope="col">Outcomes</th><th scope="col">Level now</th><th scope="col">Wait</th></tr></thead>
+            <tbody id="two-fight-rows"></tbody>
+          </table>
+        </section>
+        <p class="help">Each simulated fight grants 2 XP and 5 base gold. The 1g win reward counts toward interest. Two consecutive wins or losses pay 1g in streak gold. “No bonus” keeps base income and interest and clears the streak. Special income, free refreshes, and unit sales are outside this model. <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noreferrer">Patch 19.1 rules</a></p>
       </section>
     </div>
 
