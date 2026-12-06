@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151e30">
+  <title>TFT Tactics | North America</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#lookup" aria-label="TFT Tactics home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>TFT Tactics</a>
+      <span class="region">North America</span>
+      <nav aria-label="Tools">
+        <a href="#lookup" aria-current="page">Lookup</a>
+        <a href="#review">Review</a>
+        <a href="#economy">Economy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell layout">
+    <div class="workspace">
+      <section id="lookup" class="view" aria-labelledby="lookup-title">
+        <div class="lookup-header">
+          <p class="version" id="catalog-version">Teamfight Tactics</p>
+          <h1 id="lookup-title">TFT lookup</h1>
+          <p>Look up augments, units, traits, and comps.</p>
+          <label class="search" for="search">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="search" type="search" maxlength="120" placeholder="Try Advanced Loan or Hyperpop" autocomplete="off" aria-label="Search TFT">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <div class="filters" id="filters" aria-label="Search filters">
+            <button type="button" data-category="all" aria-pressed="true">All</button>
+            <button type="button" data-category="augments" aria-pressed="false">Augments</button>
+            <button type="button" data-category="champions" aria-pressed="false">Units</button>
+            <button type="button" data-category="traits" aria-pressed="false">Traits</button>
+            <button type="button" data-category="compositions" aria-pressed="false">Comps</button>
+            <button type="button" data-category="items" aria-pressed="false">Items</button>
+          </div>
+        </div>
+        <div class="results-heading"><h2 id="results-title">Quick picks</h2><span id="results-count" role="status"></span></div>
+        <div id="results" class="results"><p class="muted" role="status">Loading the TFT catalog…</p></div>
+        <button id="more" class="button secondary" type="button" hidden>Show more</button>
+      </section>
+
+      <section id="review" class="view" aria-labelledby="review-title" hidden>
+        <h1 id="review-title">Match review</h1>
+        <p class="lede">Review the final board, then write down a decision to revisit.</p>
+        <form id="review-form" class="panel">
+          <fieldset>
+            <legend>Import NA match history</legend>
+            <label for="riot-id">Riot ID</label>
+            <div class="input-row"><input id="riot-id" type="text" placeholder="Game Name#NA1" maxlength="73" required autocomplete="off" spellcheck="false"><button class="button" type="submit">Import matches</button></div>
+            <p class="help" id="riot-status" role="status"></p>
+            <p id="review-message" role="status" hidden></p>
+          </fieldset>
+        </form>
+        <div id="match-review" hidden>
+          <div class="results-heading"><h2>Recent games</h2><label class="inline-field" for="queue">Queue<select id="queue"><option>Ranked</option><option>Normal</option></select></label></div>
+          <div id="review-stats" class="metrics"></div>
+          <div id="matches" class="results"></div>
+        </div>
+        <form id="note-form" class="panel">
+          <fieldset>
+            <legend>Review notes</legend>
+            <p class="help">Saved in this browser. You can take notes with or without an import.</p>
+            <label for="note-match">Attach to a match</label>
+            <select id="note-match"><option value="">General note</option></select>
+            <label for="note">What would you test next game?</label>
+            <textarea id="note" placeholder="4-2: What did I gain by rolling at level 7?" maxlength="1600" rows="3" required></textarea>
+            <button class="button" type="submit">Save note</button>
+            <span id="note-status" role="status"></span>
+          </fieldset>
+        </form>
+        <div id="notes" class="results"></div>
+      </section>
+
+      <section id="economy" class="view" aria-labelledby="economy-title" hidden>
+        <h1 id="economy-title">Economy practice</h1>
+        <p class="lede">Compare buying XP now with saving for a few fights in a practice scenario.</p>
+        <form id="economy-form" class="panel">
+          <fieldset>
+            <legend>Starting position</legend>
+            <div class="form-grid">
+              <label>Starting gold<input name="gold" type="number" min="0" max="999" value="50" required inputmode="numeric"></label>
+              <label>Current level<select name="level"><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option></select></label>
+              <label><span>Current XP <small id="xp-cap"></small></span><input name="xp" type="number" min="0" value="32" required inputmode="numeric"></label>
+              <label>Fights to wait<input name="rounds" type="number" min="1" max="8" value="2" required inputmode="numeric"></label>
+              <label>Assumed outcomes<select name="outcome"><option value="none">Base income only</option><option value="win">Win each fight</option><option value="loss">Lose each fight</option></select></label>
+              <label>Current streak<input name="streak" type="number" min="0" max="50" value="0" required inputmode="numeric" disabled></label>
+              <label>Gold to keep for units<input name="reserve" type="number" min="0" max="999" value="10" required inputmode="numeric"></label>
+            </div>
+            <button type="submit" class="button">Compare plans</button>
+          </fieldset>
+        </form>
+        <p id="economy-message" role="status" hidden></p>
+        <div id="plans" class="plans" aria-live="polite"></div>
+        <p class="help">Standard Set 19 rules. Each simulated fight grants 2 XP and 5 base gold. The selected outcome continues a streak of that type. Both plans hold fight outcomes fixed and exclude special income, free refreshes, and unit sales. <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noreferrer">Patch 19.1 rules</a></p>
+      </section>
+    </div>
+
+    <aside class="sidebar" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <ul id="sources" class="source-list"></ul>
+      <p class="help" id="source-note"></p>
+    </aside>
+  </main>
+  <footer class="shell footer">TFT Tactics is a fan tool and is unaffiliated with Riot Games.</footer>
+</body>
+</html>

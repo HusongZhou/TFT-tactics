@@ -1,0 +1,89 @@
+{
+  "set": 19,
+  "patch": "19.1b",
+  "catalogVersion": "16.23.1",
+  "sources": {
+    "academy": { "name": "TFTAcademy", "url": "https://tftacademy.com/tierlist/augments" },
+    "dataTft": { "name": "DataTFT", "url": "https://www.datatft.com/?lang=en-US" },
+    "tacticsTools": { "name": "Tactics.tools", "url": "https://tactics.tools/team-compositions" },
+    "metaTft": { "name": "MetaTFT", "url": "https://www.metatft.com/comps" },
+    "riot": { "name": "Riot Data Dragon", "url": "https://developer.riotgames.com/docs/tft#data-dragon" },
+    "setReference": { "name": "TFTAcademy Set 19 reference", "url": "https://tftacademy.com/learn/new-set/augments" },
+    "mobalytics": { "name": "Mobalytics", "url": "https://mobalytics.gg/tft/guides/best-tft-comps" },
+    "augmentRatings": { "name": "Mobalytics", "url": "https://mobalytics.gg/tft/tier-list/augments" },
+    "kdaReroll": { "name": "TFTAcademy", "url": "https://tftacademy.com/tierlist/comps/set-19-kda-reroll" },
+    "pivot": { "name": "PivotTFT", "url": "https://www.pivottft.com/stats/" }
+  },
+  "statistics": {
+    "patch": "19.1",
+    "region": "All regions",
+    "rank": "All ranks",
+    "window": "Dec 1–5, 2026",
+    "updatedAt": "2026-12-05T12:08:00Z",
+    "source": "pivot"
+  },
+  "augments": {
+    "DA_AdvancedLoan": { "tier": "Gold", "rating": "Situational", "conditions": "Useful when the upfront gold reaches a meaningful level or interest breakpoint. Consider the value of a lower-tier next augment.", "comps": ["classical-jhin", "juggernaut-vayne"] },
+    "DA_TradeSector": { "tier": "Gold", "rating": "Reroll-friendly", "conditions": "The free refreshes are most useful when you have many rounds left and can convert them into copies of a low-cost carry.", "comps": ["hyperpop-ziggs", "punch-line", "bite-marks"] },
+    "DA_PrismaticTicket": { "tier": "Prismatic", "rating": "Reroll-friendly", "conditions": "Fits lines that plan to refresh repeatedly. Extra refreshes have less value if the plan uses most of its gold on XP.", "comps": ["kda-reroll", "hyperpop-ziggs", "punch-line", "bite-marks"] },
+    "DA_Jazz19_DigOnThis": { "rating": "Trait-specific", "conditions": "Look for a board that already fields Jazz comfortably. The extra Lucian and Galio help you start the trait package.", "comps": ["jazz-fusion"] },
+    "DA_DemonVision19_RockAllNite": { "tier": "Gold", "rating": "Trait-specific", "conditions": "Fits a committed Rock line with enough frontline to keep the Infernal Idol alive. The scaling needs time within each fight.", "comps": ["rock"] },
+    "DA_BoxingLessons": { "tier": "Silver", "rating": "Frontline-dependent", "conditions": "Works better with multiple naturally front-row units. Keep ranged carries in positions where they can keep attacking.", "comps": [], "editorial": { "rating": "S", "source": "augmentRatings", "version": "Set 19" } },
+    "DA_Sett19_HeroAugment": { "rating": "Build-around", "conditions": "Pairs with an early Sett reroll plan and physical melee items. Look at the linked guide for how the Heartsteel units fill out the board.", "comps": ["punch-line"] },
+    "DA_Elise19_HeroAugment": { "tier": "Silver", "rating": "Build-around", "conditions": "Fits an Elise reroll opening that can protect a melee magic carry. Its value hinges on reaching Elise upgrades.", "comps": ["bite-marks"] }
+  },
+  "compositions": [
+    {
+      "id": "classical-jhin", "name": "Classical Jhin", "plan": "Fast 8", "traits": ["Classical"],
+      "units": ["Jhin", "Vladimir", "Thresh", "Smeech"],
+      "opening": "Use an upgraded early frontline and a physical item holder while building toward Jhin.",
+      "source": "mobalytics", "editorial": { "name": "Classical Carnage", "rating": "S" },
+      "stats": { "boards": 1031494, "average": 3.79, "top4": 63, "win": 21 }
+    },
+    {
+      "id": "juggernaut-vayne", "name": "Juggernaut Vayne", "plan": "Fast 8", "traits": ["Juggernaut"],
+      "units": ["Vayne", "Zac", "Graves", "Yorick"],
+      "items": [{ "unit": "Vayne", "names": ["Last Whisper", "Guinsoo's Rageblade", "Infinity Edge"] }, { "unit": "Zac", "names": ["Evenshroud", "Spirit Visage", "Sunfire Cape"] }],
+      "opening": "The final board pairs a durable frontline with Vayne. Hold her physical items on an early ranged carry until you can move them.",
+      "source": "tacticsTools", "patch": "19.1",
+      "stats": { "boards": 615280, "average": 3.84, "top4": 64, "win": 15 }
+    },
+    {
+      "id": "hyperpop-ziggs", "name": "Hyperpop Ziggs Reroll", "plan": "Low-cost reroll", "traits": ["Hyperpop"],
+      "units": ["Ziggs", "Kobuko", "Lulu", "Tristana", "Teemo"],
+      "opening": "An early Hyperpop opener with extra Ziggs copies can keep the carry and frontline on the same reroll plan.",
+      "source": "dataTft", "patch": "19.1",
+      "stats": { "boards": 1004319, "average": 3.96, "top4": 59, "win": 20 }
+    },
+    {
+      "id": "punch-line", "name": "Punch Line", "plan": "Level 5 slow roll", "traits": ["Heartsteel"],
+      "units": ["Sett", "Kayn", "Aphelios", "Leona"],
+      "opening": "This line uses the Punch Line augment to turn Sett into its main carry. Early Sett copies support the level 5 reroll plan.",
+      "source": "mobalytics", "editorial": { "name": "Punch Line", "rating": "A" }
+    },
+    {
+      "id": "bite-marks", "name": "Bite Marks Elise", "plan": "Level 5 slow roll", "traits": [],
+      "units": ["Elise", "Sett", "Gwen"],
+      "opening": "This line needs the Bite Marks augment. It builds around early Elise copies and a frontline that gives her time to finish fights.",
+      "source": "mobalytics", "editorial": { "name": "Bite Marks", "rating": "B" }
+    },
+    {
+      "id": "jazz-fusion", "name": "Jazz Fusion", "plan": "Fast 9", "traits": ["Jazz"],
+      "units": ["Jinx", "Mel", "Shyvana", "Smeech"],
+      "opening": "A stable early board helps fund the climb to level 9. Jazz is a route into the comp and the final board also uses flexible late-game units.",
+      "source": "mobalytics", "editorial": { "name": "Jazz Fusion", "rating": "A" }
+    },
+    {
+      "id": "rock", "name": "We Will Rock You", "plan": "Fast 8", "traits": ["Rock"],
+      "units": ["Pyke", "Vayne", "Swain"],
+      "opening": "Develop the Rock frontline early. Swain helps give the backline time to deal damage while the comp fills out at level 8.",
+      "source": "mobalytics", "editorial": { "name": "We Will Rock You", "rating": "B" }
+    },
+    {
+      "id": "kda-reroll", "name": "K/DA Reroll", "plan": "Level 5 slow roll", "traits": ["K/DA"],
+      "units": ["Neeko", "Lillia", "Seraphine", "Evelynn", "Akali"],
+      "opening": "Neeko and Lillia can carry items through the early game while low-cost K/DA copies build toward three stars.",
+      "source": "kdaReroll", "editorial": { "name": "K/DA Re/Roll", "rating": "A" }
+    }
+  ]
+}

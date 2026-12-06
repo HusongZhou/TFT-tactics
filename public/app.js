@@ -1,0 +1,487 @@
+import { comparePlans, levelCosts } from './economy.js';
+
+const $ = selector => document.querySelector(selector);
+const number = new Intl.NumberFormat('en-US');
+const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
+const dateTime = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+const categories = { augments: 'Augment', champions: 'Unit', traits: 'Trait', compositions: 'Comp', items: 'Item' };
+const search = $('#search');
+const forms = { review: $('#review-form'), note: $('#note-form'), economy: $('#economy-form') };
+const notesKey = 'tft-tactics-review-notes-v1';
+const defaultPageSize = 18;
+
+let catalog = {};
+let guide = {};
+let entries = [];
+let lookupReady = false;
+let category = 'all';
+let visibleCount = defaultPageSize;
+let matches = [];
+let skipped = 0;
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function link(name, url) {
+  const anchor = element('a', 'external', name);
+  anchor.href = url;
+  anchor.target = '_blank';
+  anchor.rel = 'noreferrer';
+  return anchor;
+}
+
+function metric(label, value) {
+  const cell = element('div', 'metric');
+  cell.append(element('span', '', label), element('strong', '', value));
+  return cell;
+}
+
+function row(label, content) {
+  const field = element('div', 'detail-row');
+  field.append(element('h3', '', label), typeof content === 'string' ? element('p', '', content) : content);
+  return field;
+}
+
+function plainDescription(text) {
+  return text?.replace(/<br\s*\/?>(\s*)/gi, '\n').replace(/<[^>]*>/g, '').replace(/\r/g, '').trim();
+}
+
+function normalize(text) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[’']/g, '')
+    .replace(/(?<=\p{L})\/(?=\p{L})/gu, '').trim();
+}
+
+function shortName(id) {
+  return id?.replace(/^(?:TFT(?:Set)?\d+_|DA_(?:19_)?)/i, '').replace(/19$/, '').replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' ') || 'Unknown';
+}
+
+function icon(entry, fallback) {
+  const box = element('span', `entry-icon icon-${entry.category ?? 'champions'}`, fallback ?? entry.name.slice(0, 2));
+  box.setAttribute('aria-hidden', 'true');
+  if (entry.icon) {
+    const image = document.createElement('img');
+    image.alt = '';
+    image.loading = 'lazy';
+    image.addEventListener('error', () => image.remove(), { once: true });
+    image.src = entry.icon;
+    box.append(image);
+  }
+  return box;
+}
+
+function suggestedCompLinks(compIds) {
+  const results = element('div', 'chips');
+  for (const comp of guide.compositions.filter(record => compIds.includes(record.id))) {
+    const button = element('button', 'chip', comp.name);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      search.value = comp.name;
+      setCategory('compositions');
+      const card = $('#results details');
+      if (card) {
+        card.open = true;
+        card.querySelector('summary').focus();
+      }
+    });
+    results.append(button);
+  }
+  return results;
+}
+
+function addSourceLine(parent, text, sources) {
+  const line = element('p', 'provenance', text);
+  for (const source of sources) line.append(link(source.name, source.url));
+  parent.append(line);
+}
+
+function appendComp(body, comp) {
+  if (comp.opening) body.append(row('When it fits', comp.opening));
+  const champs = element('div', 'unit-strip');
+  for (const name of comp.units) {
+    const champ = catalog.champions?.find(entry => entry.name === name);
+    const tile = element('span', 'unit-token');
+    tile.append(icon(champ ?? { name }), element('span', '', name));
+    champs.append(tile);
+  }
+  body.append(row('Core units', champs));
+  if (comp.traits.length) body.append(row('Traits', comp.traits.join(', ')));
+  if (comp.items?.length) {
+    const list = element('ul', 'plain-list');
+    for (const item of comp.items) list.append(element('li', '', `${item.unit}: ${item.names.join(', ')}`));
+    body.append(row('Core items', list));
+  }
+
+  const source = guide.sources[comp.source];
+  const author = comp.editorial ? `Guide rating ${comp.editorial.rating} by ${source.name}` : 'Comp guide';
+  const guideName = comp.editorial?.name && comp.editorial.name !== comp.name ? ` (${comp.editorial.name})` : '';
+  addSourceLine(body, `${author}${guideName} • Patch ${comp.patch ?? guide.patch}`, [source]);
+  if (comp.stats) {
+    const { stats } = comp;
+    const sample = guide.statistics;
+    const metrics = element('div', 'metrics');
+    metrics.append(metric('Avg. place', stats.average.toFixed(2)), metric('Top 4', `${stats.top4}%`), metric('Win', `${stats.win}%`));
+    body.append(row('Ranked snapshot', metrics));
+    addSourceLine(body, `Patch ${sample.patch} • ${sample.region} • ${sample.rank} • ${number.format(stats.boards)} boards • ${sample.window} • Source updated ${dateTime.format(new Date(sample.updatedAt))}`, [guide.sources[sample.source]]);
+  }
+}
+
+function buildEntry(entry) {
+  const details = element('details', 'entry');
+  const summary = document.createElement('summary');
+  const heading = element('span', 'entry-heading');
+  const usage = guide.augments[entry.id];
+  const info = [categories[entry.category], usage?.tier, entry.cost ? `${entry.cost} gold` : entry.plan].filter(Boolean);
+  heading.append(element('strong', '', entry.name), element('span', '', info.join(' / ')));
+  summary.append(icon(entry, entry.category === 'compositions' ? '▦' : undefined), heading);
+  if (entry.stats) {
+    const score = element('span', 'entry-score');
+    score.append(element('strong', '', entry.stats.average.toFixed(2)), element('span', '', 'Avg. place'));
+    summary.append(score);
+  } else if (usage?.rating) {
+    summary.append(element('span', 'entry-rating', usage.rating));
+  }
+  summary.append(element('span', 'chevron', '⌄'));
+  details.append(summary);
+
+  const body = element('div', 'entry-body');
+  if (entry.category === 'compositions') {
+    appendComp(body, entry);
+  } else {
+    const description = plainDescription(entry.description);
+    if (description) body.append(row('Effect', description));
+    if (usage) {
+      body.append(row('When it fits', usage.conditions));
+      if (usage.comps.length) body.append(row('Common pairings', suggestedCompLinks(usage.comps)));
+      addSourceLine(body, `Usage assessment by TFT Tactics • Patch ${guide.patch}`, [
+        guide.sources.setReference,
+        guide.sources.academy,
+      ]);
+      if (usage.editorial) {
+        const source = guide.sources[usage.editorial.source];
+        addSourceLine(body, `Guide rating ${usage.editorial.rating} by ${source.name} • ${usage.editorial.version}`, [source]);
+      }
+    } else if (entry.category === 'augments') {
+      addSourceLine(body, 'See the current expert tier list and comp guides for context.', [guide.sources.academy, guide.sources.dataTft]);
+    } else {
+      const compIds = guide.compositions.filter(comp => comp.units.includes(entry.name) || comp.traits.includes(entry.name) ||
+        comp.items?.some(item => item.names.includes(entry.name))).map(comp => comp.id);
+      if (compIds.length) body.append(row('In these starter comps', suggestedCompLinks(compIds)));
+      addSourceLine(body, `Data Dragon ${catalog.version}`, [guide.sources.riot, guide.sources.tacticsTools]);
+    }
+    if (description) addSourceLine(body, `Effect from Data Dragon ${catalog.version}`, [guide.sources.riot]);
+  }
+  details.append(body);
+  return details;
+}
+
+function renderLookup(append = false) {
+  if (!lookupReady) return;
+  const query = normalize(search.value);
+  const filtered = entries.filter(entry => (category === 'all' || entry.category === category) &&
+    query.split(/\s+/).every(word => entry.searchText.includes(word)));
+  const quick = !query && category === 'all';
+  const results = quick ? filtered.filter(entry => guide.augments[entry.id] || entry.category === 'compositions') : filtered;
+  if (query) results.sort((a, b) => Number(b.searchName.startsWith(query)) - Number(a.searchName.startsWith(query)));
+  $('#results-title').textContent = quick ? 'Quick picks' : 'Search results';
+  $('#results-count').textContent = `${number.format(results.length)} ${results.length === 1 ? 'entry' : 'entries'}`;
+  const container = $('#results');
+  const start = append ? container.children.length : 0;
+  if (!append) container.replaceChildren();
+  if (!results.length) container.append(element('p', 'empty', 'No matches. Try a shorter name or a different filter.'));
+  container.append(...results.slice(start, visibleCount).map(buildEntry));
+  $('#more').hidden = results.length <= visibleCount;
+}
+
+function setCategory(value) {
+  category = value;
+  visibleCount = defaultPageSize;
+  for (const button of $('#filters').querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.category === value));
+  renderLookup();
+}
+
+async function getJson(path, options) {
+  const response = await fetch(path, options);
+  const body = await response.json();
+  if (!response.ok) throw new Error(body?.error ?? 'The request could not be completed.');
+  return body;
+}
+
+async function loadLookup() {
+  try {
+    [catalog, guide] = await Promise.all([getJson('/data/catalog.json'), getJson('/data/guides.json')]);
+    const guideMatchesCatalog = catalog.version === guide.catalogVersion;
+    if (!guideMatchesCatalog) guide.augments = {};
+    for (const [type, title] of Object.entries(categories)) {
+      for (const entry of (type === 'compositions' ? guide.compositions : catalog[type])) {
+        const searchName = normalize(entry.name);
+        const searchText = normalize([entry.name, title, ...(entry.units ?? []), ...(entry.traits ?? []),
+          ...(entry.items ?? []).flatMap(item => item.names)].join(' '));
+        entries.push({ ...entry, category: type, searchName, searchText });
+      }
+    }
+    entries.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    $('#catalog-version').textContent = guideMatchesCatalog ? `Set ${guide.set} / Patch ${guide.patch}` : `Data Dragon ${catalog.version}`;
+    const sources = $('#sources');
+    for (const key of ['riot', 'tacticsTools', 'academy', 'dataTft', 'metaTft', 'pivot']) {
+      const source = guide.sources[key];
+      const item = element('li');
+      item.append(link(source.name, source.url));
+      sources.append(item);
+    }
+    $('#source-note').textContent = `Catalog ${catalog.version}, synced ${date.format(new Date(catalog.fetchedAt))}. Guide patches and sample scopes appear on each card.`;
+    lookupReady = true;
+    renderLookup();
+  } catch {
+    $('#results').replaceChildren(element('p', 'empty', 'The catalog could not load. Reload this page or rebuild the Data Dragon snapshot.'));
+  }
+}
+
+function renderRoute() {
+  const route = ['lookup', 'review', 'economy'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'lookup';
+  for (const view of document.querySelectorAll('.view')) view.hidden = view.id !== route;
+  for (const anchor of document.querySelectorAll('nav a')) {
+    if (anchor.hash === `#${route}`) anchor.setAttribute('aria-current', 'page');
+    else anchor.removeAttribute('aria-current');
+  }
+}
+
+function catalogEntry(type, id) {
+  return catalog[type]?.find(entry => entry.id === id);
+}
+
+function formatDate(value) {
+  const timestamp = new Date(value);
+  return value && Number.isFinite(timestamp.getTime()) ? date.format(timestamp) : 'Unknown date';
+}
+
+function matchCard(match) {
+  const details = element('details', 'entry');
+  const summary = document.createElement('summary');
+  const placement = element('span', match.placement <= 4 ? 'entry-icon finish top-four' : 'entry-icon finish', `#${match.placement}`);
+  const heading = element('span', 'entry-heading');
+  const withItems = match.units.filter(unit => unit.items.length);
+  const anchors = (withItems.length ? withItems : match.units).slice(0, 3);
+  const names = anchors.map(unit => catalogEntry('champions', unit.id)?.name || unit.name || shortName(unit.id));
+  heading.append(element('strong', '', names.join(' / ') || 'Final board'), element('span', '', `${formatDate(match.playedAt)} / ${match.queue}`));
+  summary.append(placement, heading, element('span', 'chevron', '⌄'));
+  details.append(summary);
+  const body = element('div', 'entry-body');
+  const stats = element('div', 'metrics');
+  stats.append(metric('Final level', match.level ?? '—'), metric('Gold left', match.gold ?? '—'), metric('Last round', match.round ?? '—'));
+  body.append(stats);
+  const units = element('ul', 'plain-list match-units');
+  for (const unit of match.units) {
+    const champion = catalogEntry('champions', unit.id) ?? { name: unit.name || shortName(unit.id) };
+    const line = element('li');
+    const loadout = element('div');
+    loadout.append(element('strong', '', `${champion.name}${unit.stars ? ` (${unit.stars}★)` : ''}`));
+    const items = unit.items.map(id => catalogEntry('items', id)?.name || shortName(id));
+    if (items.length) loadout.append(element('p', '', items.join(', ')));
+    line.append(icon(champion), loadout);
+    units.append(line);
+  }
+  if (match.units.length) body.append(row('Final board', units));
+  if (match.traits.length) body.append(row('Active traits', match.traits.map(trait => `${catalogEntry('traits', trait.id)?.name ?? shortName(trait.id)} ${trait.units}`).join(', ')));
+  if (match.augments.length) body.append(row('Augments', match.augments.map(id => catalogEntry('augments', id)?.name ?? shortName(id)).join(', ')));
+  const set = match.set ? ` / Set ${match.set}` : '';
+  addSourceLine(body, `NA / ${match.queue}${set} / ${match.version ?? 'Version unavailable'}`, [
+    { name: 'Riot match history', url: 'https://developer.riotgames.com/apis#tft-match-v1' },
+  ]);
+  const writeNote = element('button', 'button secondary', 'Add review note');
+  writeNote.type = 'button';
+  writeNote.addEventListener('click', () => {
+    $('#note-match').value = match.id;
+    $('#note').focus();
+  });
+  body.append(writeNote);
+  details.append(body);
+  return details;
+}
+
+function renderMatches() {
+  const queue = $('#queue').value;
+  const selected = matches.filter(match => match.queue === queue);
+  const stats = $('#review-stats');
+  const average = selected.reduce((total, match) => total + match.placement, 0) / selected.length;
+  const top4 = selected.filter(match => match.placement <= 4).length / selected.length;
+  stats.replaceChildren(metric('NA sample', selected.length), metric('Avg. place', selected.length ? average.toFixed(2) : '—'),
+    metric('Top 4', selected.length ? `${Math.round(top4 * 100)}%` : '—'));
+  $('#matches').replaceChildren(...(selected.length ? selected.map(matchCard) : [element('p', 'empty', `No ${queue.toLowerCase()} games in this import.`)]));
+  const message = $('#review-message');
+  message.textContent = skipped ? `${skipped} games had incomplete results.` : '';
+  message.hidden = skipped === 0;
+}
+
+async function importMatches(event) {
+  event.preventDefault();
+  const button = forms.review.querySelector('button[type=submit]');
+  const message = $('#review-message');
+  button.disabled = true;
+  message.hidden = false;
+  message.textContent = 'Importing recent matches from Riot…';
+  try {
+    const review = await getJson('/api/review', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ riotId: $('#riot-id').value }),
+    });
+    matches = review.matches;
+    skipped = review.skipped;
+    const select = $('#note-match');
+    select.options.length = 1;
+    for (const match of matches) select.add(new Option(`${formatDate(match.playedAt)} / #${match.placement} / ${match.queue}`, match.id));
+    $('#queue').value = matches.length && !matches.some(match => match.queue === 'Ranked') ? 'Normal' : 'Ranked';
+    $('#match-review').hidden = false;
+    renderMatches();
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function readNotes() {
+  try {
+    const records = JSON.parse(localStorage.getItem(notesKey) ?? '[]');
+    return Array.isArray(records) ? records.filter(note => note && typeof note.text === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveNotes(records) {
+  try {
+    localStorage.setItem(notesKey, JSON.stringify(records));
+    renderNotes();
+    return true;
+  } catch {
+    $('#note-status').textContent = 'This browser could not save the note.';
+    return false;
+  }
+}
+
+function renderNotes() {
+  $('#notes').replaceChildren(...readNotes().map((note, index) => {
+    const card = element('article', 'panel note-card');
+    card.append(element('p', 'provenance', note.match ?? formatDate(note.createdAt)), element('p', 'note-text', note.text));
+    const remove = element('button', 'quiet-button', 'Delete note');
+    remove.type = 'button';
+    remove.addEventListener('click', () => {
+      const notes = readNotes();
+      const current = notes.findIndex(record => record.createdAt === note.createdAt && record.text === note.text);
+      if (current >= 0) notes.splice(current, 1);
+      if (saveNotes(notes)) $('#note-status').textContent = 'Note deleted.';
+    });
+    remove.setAttribute('aria-label', `Delete note ${index + 1}`);
+    card.append(remove);
+    return card;
+  }));
+}
+
+function saveNote(event) {
+  event.preventDefault();
+  const input = $('#note');
+  const text = input.value.trim();
+  if (!text) {
+    $('#note-status').textContent = 'Write a note before saving.';
+    return;
+  }
+  const select = $('#note-match');
+  const match = select.value ? select.selectedOptions[0].textContent : undefined;
+  if (saveNotes([{ text, match, createdAt: new Date().toISOString() }, ...readNotes()])) {
+    input.value = '';
+    $('#note-status').textContent = 'Note saved.';
+  }
+}
+
+function syncEconomyInputs() {
+  const fields = forms.economy.elements;
+  const cost = levelCosts[fields.level.value];
+  $('#xp-cap').textContent = `/ ${cost}`;
+  fields.xp.max = cost - 1;
+  fields.streak.disabled = fields.outcome.value === 'none';
+}
+
+function renderEconomy(event) {
+  event?.preventDefault();
+  const fields = forms.economy.elements;
+  const message = $('#economy-message');
+  const plans = $('#plans');
+  try {
+    const level = Number(fields.level.value);
+    const comparison = comparePlans({
+      level,
+      gold: fields.gold.valueAsNumber,
+      xp: fields.xp.valueAsNumber,
+      rounds: fields.rounds.valueAsNumber,
+      outcome: fields.outcome.value,
+      streak: fields.streak.disabled ? 0 : fields.streak.valueAsNumber,
+      reserve: fields.reserve.valueAsNumber,
+    });
+    message.hidden = true;
+    plans.replaceChildren(...comparison.map(result => {
+      const card = element('article', 'panel plan');
+      const name = result.wait ? `Wait ${result.wait} ${result.wait === 1 ? 'fight' : 'fights'}` : `Level to ${level + 1} now`;
+      card.append(element('h2', '', name));
+      if (!result.affordable) {
+        card.append(element('p', 'muted', `Needs ${result.xpGold} gold for XP. Available at purchase: ${result.balance}.`));
+        return card;
+      }
+      const values = element('div', 'metrics');
+      values.append(metric('XP cost', `${result.xpGold}g`), metric('Interest', `+${result.interest}g`), metric('Gold left', `${result.balance}g`));
+      card.append(values, element('p', 'refresh-count', `${result.refreshes} paid ${result.refreshes === 1 ? 'refresh' : 'refreshes'} in budget`));
+      const timeline = element('details', 'timeline');
+      timeline.append(element('summary', '', 'Fight-by-fight income'));
+      const list = element('ol', 'plain-list');
+      for (const fight of result.timeline) list.append(element('li', '', `Fight ${fight.fight}: ${fight.balance}g held, +${fight.interest}g interest, +${fight.streakGold}g streak`));
+      timeline.append(list);
+      card.append(timeline);
+      return card;
+    }));
+  } catch (error) {
+    plans.replaceChildren();
+    message.textContent = error.message;
+    message.hidden = false;
+  }
+}
+
+$('#filters').addEventListener('click', event => {
+  const button = event.target.closest('button[data-category]');
+  if (button) setCategory(button.dataset.category);
+});
+search.addEventListener('input', () => {
+  visibleCount = defaultPageSize;
+  renderLookup();
+});
+$('#more').addEventListener('click', () => {
+  visibleCount += defaultPageSize;
+  renderLookup(true);
+});
+window.addEventListener('hashchange', renderRoute);
+document.addEventListener('keydown', event => {
+  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey &&
+      !event.target.closest?.('input, textarea, select, [contenteditable]') && !$('#lookup').hidden) {
+    event.preventDefault();
+    search.focus();
+  }
+});
+forms.review.addEventListener('submit', importMatches);
+forms.note.addEventListener('submit', saveNote);
+$('#queue').addEventListener('change', renderMatches);
+forms.economy.addEventListener('change', syncEconomyInputs);
+forms.economy.addEventListener('submit', renderEconomy);
+
+renderRoute();
+renderNotes();
+syncEconomyInputs();
+renderEconomy();
+loadLookup();
+getJson('/api/status').then(({ riotReady }) => {
+  $('#riot-status').textContent = riotReady ? 'Loads up to 12 recent games and shows NA standard queues.' : 'Riot import needs a server API key. Review notes are ready to use.';
+}).catch(() => {
+  $('#riot-status').textContent = 'Could not check Riot access.';
+});
