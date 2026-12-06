@@ -1,5 +1,12 @@
 # TFT Tactics handoff
 
+## Scheduled item rating refresh
+
+- The Codex task **TFT 装备评级每三天更新** runs in the project chat every three days at 9:00 a.m. Pacific time. It compares the two item tier lists with the bundled snapshot by Data Dragon item ID and writes confirmed changes. [TFTAcademy](https://tftacademy.com/tierlist/items) · [PivotTFT](https://www.pivottft.com/items/)
+- Item ratings live in `ratingSnapshot.items`. Store each refreshed source's patch and capture date under `ratingSnapshot.sources.<source>.items`. The page recalculates scores, ordering, and minimum-score filters on reload. When Data Dragon changes versions, verify the new lookup data and publish the matching catalog and guide data together. [Rating snapshot](public/data/guides.json) · [Lookup code](public/app.js)
+- The December 6, 2026 manual replay matched 125 TFTAcademy ratings on patch 19.1b and 138 PivotTFT ratings on patch 19.1. All matched tiers agreed with the bundled snapshot. Both sites listed Hyperpop Emblem at B tier, and the bundled catalog had no corresponding entry. A temporary copy of `guides.json` verified that two stale ratings and their source metadata were corrected and that a second pass made no writes.
+- The first scheduler-triggered run is pending verification. To trigger it from Codex desktop, open **Scheduled**, select **TFT 装备评级每三天更新**, and choose **Run now**. Inspect the resulting run for both source results and any changes to `public/data/guides.json`.
+
 ## Lookup session handoff
 
 - Set 19 lookup uses the bundled Data Dragon `16.23.1` catalog and version-matched guide data. Augment rarity covers all 345 entries. The bundled ratings include 345 augments, 138 items and 53 comps. Comp cards link to the available TFTAcademy, PivotTFT and Mobalytics ratings. Ranked board snapshots use patch 19.1 across all regions and ranks. [Guide data](public/data/guides.json)
