@@ -698,7 +698,7 @@ async function getJson(path, options) {
 async function loadLookup() {
   const position = readLookupScrollPosition();
   try {
-    [catalog, guide] = await Promise.all([getJson('/data/catalog.json'), getJson('/data/guides.json')]);
+    [catalog, guide] = await Promise.all([getJson('./data/catalog.json'), getJson('./data/guides.json')]);
     const guideMatchesCatalog = catalog.version === guide.catalogVersion;
     if (!guideMatchesCatalog) {
       guide.augments = {};
@@ -1094,8 +1094,16 @@ renderNotes();
 renderEconomy();
 restoreLookupPreferences();
 loadLookup();
-getJson('/api/status').then(({ riotReady }) => {
-  $('#riot-status').textContent = riotReady ? 'Loads up to 12 recent games and shows NA standard queues.' : 'Riot import needs a server API key. Review notes are ready to use.';
+getJson('./api/status.json').then(({ riotReady, staticSite }) => {
+  $('#riot-import').disabled = !riotReady;
+  const status = $('#riot-status');
+  if (staticSite) {
+    status.textContent = 'Match import is available in the local app. You can save review notes here.';
+  } else if (riotReady) {
+    status.textContent = 'Loads up to 12 recent games and shows NA standard queues.';
+  } else {
+    status.textContent = 'Riot import needs a server API key. Review notes are ready to use.';
+  }
 }).catch(() => {
   $('#riot-status').textContent = 'Could not check Riot access.';
 });

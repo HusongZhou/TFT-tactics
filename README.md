@@ -1,6 +1,8 @@
 # TFT Tactics
 
-An English phone companion for Teamfight Tactics on North America. Requires Node.js 22 or later and runs without installed dependencies.
+An English phone companion for Teamfight Tactics on North America. The local app requires Node.js 22 or later and runs without installed dependencies.
+
+Open [TFT Tactics online](https://husongzhou.github.io/TFT-tactics/) for Lookup, Economy and browser-local review notes. Automatic match import uses the local Node server and a Riot API key. GitHub Pages redeploys the online app after pushes to `main`.
 
 ## Open the app
 
