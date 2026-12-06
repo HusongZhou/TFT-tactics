@@ -392,7 +392,9 @@ function lookupRatingScope() {
 }
 
 function lookupBrowsingScope() {
-  return category === 'augments' ? `augments:${augmentTier}` : category;
+  if (category === 'augments') return `augments:${augmentTier}`;
+  if (category === 'items') return `items:${itemType}`;
+  return category;
 }
 
 function renderItemGroups(container, results) {
@@ -575,7 +577,7 @@ function readLookupScrollPosition() {
   if (lookupScrollPositions.has(scope)) return lookupScrollPositions.get(scope);
   try {
     const saved = localStorage.getItem(`${lookupPreferencesKey}:${scope}:scroll-position`) ??
-      (category !== 'augments' ? localStorage.getItem(`${lookupPreferencesKey}:scroll-position`) : null);
+      (scope === category ? localStorage.getItem(`${lookupPreferencesKey}:scroll-position`) : null);
     const position = JSON.parse(saved ?? 'null');
     if (position?.category === category) lookupScrollPositions.set(scope, position);
     return position;
@@ -586,7 +588,8 @@ function readLookupScrollPosition() {
 
 function canRestoreLookupScroll(position) {
   return !lookupView.hidden && Number.isFinite(position?.top) && position.top >= 0 &&
-    position.category === category && (!position.scope || position.scope === lookupBrowsingScope()) &&
+    position.category === category &&
+    (!position.scope || position.scope === category || position.scope === lookupBrowsingScope()) &&
     position.query === search.value;
 }
 
@@ -631,12 +634,16 @@ function moveLookupPreference(from, to) {
 
 function migrateLookupBrowsingPreferences() {
   try {
-    const augmentScope = `augments:${augmentTier}`;
-    moveLookupPreference('augments:query', `${augmentScope}:query`);
-    moveLookupPreference('augments:scroll-position', `${augmentScope}:scroll-position`);
+    const scopes = { augments: `augments:${augmentTier}`, items: `items:${itemType}` };
+    for (const [type, scope] of Object.entries(scopes)) {
+      moveLookupPreference(`${type}:query`, `${scope}:query`);
+      moveLookupPreference(`${type}:scroll-position`, `${scope}:scroll-position`);
+    }
     moveLookupPreference('query', `${lookupBrowsingScope()}:query`);
     const oldPosition = JSON.parse(localStorage.getItem(`${lookupPreferencesKey}:scroll-position`) ?? 'null');
-    if (oldPosition?.category === 'augments') moveLookupPreference('scroll-position', `${augmentScope}:scroll-position`);
+    if (Object.hasOwn(scopes, oldPosition?.category)) {
+      moveLookupPreference('scroll-position', `${scopes[oldPosition.category]}:scroll-position`);
+    }
   } catch {
     // Keep older preferences if they could not be migrated.
   }
@@ -644,8 +651,9 @@ function migrateLookupBrowsingPreferences() {
 
 function restoreLookupQueries() {
   try {
-    const scopes = ['all', ...Object.keys(categories).filter(type => type !== 'augments'),
-      ...augmentTierButtons.map(button => `augments:${button.dataset.augmentTier}`)];
+    const scopes = ['all', ...Object.keys(categories).filter(type => type !== 'augments' && type !== 'items'),
+      ...augmentTierButtons.map(button => `augments:${button.dataset.augmentTier}`),
+      ...Object.keys(itemTypeLabels).map(type => `items:${type}`)];
     for (const scope of scopes) {
       const query = localStorage.getItem(`${lookupPreferencesKey}:${scope}:query`);
       if (query !== null) lookupQueries.set(scope, query.slice(0, search.maxLength));
@@ -1041,11 +1049,13 @@ unitTrait.addEventListener('change', () => {
 });
 itemFilters.addEventListener('click', event => {
   const button = event.target.closest('button[data-item-type]');
-  if (!button) return;
+  if (!button || button.dataset.itemType === itemType) return;
+  saveLookupScrollPosition();
   setItemType(button.dataset.itemType);
   saveLookupPreference('items:type', itemType);
+  search.value = lookupQueries.get(lookupBrowsingScope()) ?? '';
   visibleCount = defaultPageSize;
-  renderLookup();
+  renderLookupAtSavedPosition();
 });
 lookupSort.addEventListener('change', () => {
   const scope = lookupRatingScope();

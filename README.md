@@ -31,7 +31,7 @@ Keep the server running while using the page. Use LAN mode on a trusted network.
 - Comps, individual item types and augments default to highest tier score first. Use Sort to switch to name order or, for comps, Avg. place with lower placements first. Tier score is the equal-weight mean of the available S (4), A (3), B (2) and C (1) ratings. Missing ratings and Tier X are skipped. Both numeric sorts put missing values last and break ties by name.
 - Comps, Augments and Items with **All** selected default to **Min. score 3+**. Pick **Any** to remove the minimum and include entries without a score.
 - The browser reopens the last Lookup tab with the previous search query, expanded result cards and scroll position after a reload. It restores **Sort** and **Min. score** separately for Comps, Items and Augments, along with the rarity filter for Augments.
-- Lookup tabs and Augment rarity buttons stay at the top while you scroll. Each tab and Augment rarity view keeps its own search query and scroll position.
+- Lookup tabs, Augment rarity buttons and item type buttons stay at the top while you scroll. Each tab, Augment rarity view and item type view keeps its own search query and scroll position.
 - PivotTFT ranked snapshots use patch 19.1 across all regions and ranks. Each board count refers to player boards. Follow the source links to check current data and filter it by region or rank.
 - Refresh the official catalog with `node scripts/sync-catalog.mjs`. The script also accepts an explicit Data Dragon version. The comp guides and ranked snapshots in `public/data/guides.json` retain their own versions and dates.
 

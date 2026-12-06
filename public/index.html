@@ -49,6 +49,16 @@
             <button type="button" data-augment-tier="Gold" aria-pressed="false">Gold</button>
             <button type="button" data-augment-tier="Prismatic" aria-pressed="false">Prismatic</button>
           </div>
+          <div class="filters subfilters" id="item-filters" role="group" aria-label="Item type" hidden>
+            <button type="button" data-item-type="all" aria-label="All item types" aria-pressed="true">All</button>
+            <button type="button" data-item-type="completed" aria-pressed="false">Completed</button>
+            <button type="button" data-item-type="radiant" aria-pressed="false">Radiant</button>
+            <button type="button" data-item-type="components" aria-pressed="false">Components</button>
+            <button type="button" data-item-type="emblems" aria-pressed="false">Emblems</button>
+            <button type="button" data-item-type="spatula" aria-pressed="false">Spatula &amp; Pan</button>
+            <button type="button" data-item-type="artifacts" aria-pressed="false">Artifacts</button>
+            <button type="button" data-item-type="other" aria-pressed="false">Other</button>
+          </div>
         </div>
         <div class="filters subfilters" id="unit-filters" role="group" aria-label="Unit cost" hidden>
           <button type="button" data-unit-cost="all" aria-label="All costs" aria-pressed="true">All</button>
@@ -62,16 +72,6 @@
           Trait
           <select id="unit-trait"><option value="">All traits</option></select>
         </label>
-        <div class="filters subfilters" id="item-filters" role="group" aria-label="Item type" hidden>
-          <button type="button" data-item-type="all" aria-label="All item types" aria-pressed="true">All</button>
-          <button type="button" data-item-type="completed" aria-pressed="false">Completed</button>
-          <button type="button" data-item-type="radiant" aria-pressed="false">Radiant</button>
-          <button type="button" data-item-type="components" aria-pressed="false">Components</button>
-          <button type="button" data-item-type="emblems" aria-pressed="false">Emblems</button>
-          <button type="button" data-item-type="spatula" aria-pressed="false">Spatula &amp; Pan</button>
-          <button type="button" data-item-type="artifacts" aria-pressed="false">Artifacts</button>
-          <button type="button" data-item-type="other" aria-pressed="false">Other</button>
-        </div>
         <div id="lookup-return" hidden></div>
         <details id="unit-trait-details" class="entry trait-preview" open hidden>
           <summary>
