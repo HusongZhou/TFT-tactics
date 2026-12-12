@@ -1393,7 +1393,9 @@
           "scope": "All stages"
         },
         "items": {
-          "url": "https://tftacademy.com/tierlist/items"
+          "url": "https://tftacademy.com/tierlist/items",
+          "patch": "19.1c",
+          "capturedOn": "2026-12-12"
         },
         "compositions": {
           "url": "https://tftacademy.com/tierlist/comps"
@@ -1406,7 +1408,9 @@
           "url": "https://www.pivottft.com/augments/"
         },
         "items": {
-          "url": "https://www.pivottft.com/items/"
+          "url": "https://www.pivottft.com/items/",
+          "patch": "19.1",
+          "capturedOn": "2026-12-12"
         },
         "compositions": {
           "url": "https://www.pivottft.com/comps/"
