@@ -6,6 +6,14 @@ Open [TFT Tactics online](https://husongzhou.github.io/TFT-tactics/) for Lookup,
 
 ## Open the app
 
+### macOS
+
+Double-click [Start TFT Tactics.command](Start%20TFT%20Tactics.command) in Finder to start the server and open [TFT Tactics](http://localhost:4173). Keep the Terminal window open while playing. Press Control-C there to stop the server.
+
+You can also run `node server.mjs` in Terminal from the project folder. For phone access on a trusted Wi-Fi network, run `HOST=0.0.0.0 node server.mjs` instead and open the printed **Phone** address.
+
+### Windows
+
 ```powershell
 node server.mjs
 ```
@@ -39,7 +47,18 @@ Keep the server running while using the page. Use LAN mode on a trusted network.
 
 Sign in to the [Riot Developer Portal](https://developer.riotgames.com/) with your Riot account. The dashboard provides a Development API Key that expires after 24 hours. For sustained private use, you can register the project and apply for a Personal API Key. [Riot API key documentation](https://developer.riotgames.com/docs/portal#web-apis)
 
-In PowerShell on the computer running the server, enter the key at a hidden prompt. Use a separate port if the lookup preview is already running on 4173.
+On macOS, stop the launcher first. Run the following from the project folder in Terminal (zsh). The prompt hides the key, and the subshell discards it when the server stops. Open [Review](http://localhost:4173/#review) in your usual browser.
+
+```zsh
+(
+  read -rs 'RIOT_API_KEY?Riot API Key: ' || exit 1
+  echo
+  export RIOT_API_KEY
+  node server.mjs
+)
+```
+
+On Windows, enter the key at a hidden prompt in PowerShell. Use a separate port if the lookup preview is already running on 4173.
 
 ```powershell
 cd E:\dev\TFT-tactics
@@ -49,9 +68,15 @@ $env:PORT = '4174'
 node server.mjs
 ```
 
-Open the printed `Phone` address for port 4174, select **Review**, and enter your own Riot ID. The key stays in the server environment. The import reads up to 12 recent IDs from the Americas route and displays supported NA ranked and normal matches.
+For the Windows example, open the printed `Phone` address for port 4174. Select **Review** and enter your own Riot ID. The key stays in the server environment. The import reads up to 12 recent IDs from the Americas route and displays supported NA ranked and normal matches.
 
 Match history includes final boards, placements and available end-of-game details. Review notes are saved in your current browser and work without a Riot key.
+
+### Moving between computers
+
+The repository includes the catalog and guide snapshots. Each browser profile stores notes and lookup settings separately for each site address. Keep using the same address, including the port. GitHub Pages, `localhost`, `127.0.0.1` and a phone's LAN address each have their own storage.
+
+If you still have the old browser, open the address you used there. In its developer tools, look under **Application → Local Storage** for `tft-tactics-review-notes-v1` and keys starting with `tft-tactics-lookup-v1:`. Save those keys and values privately before retiring the old device. Keep personal backups outside this public repository.
 
 ## Economy practice
 
