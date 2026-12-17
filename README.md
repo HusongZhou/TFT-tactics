@@ -1,8 +1,16 @@
 # TFT Tactics
 
-An English phone companion for Teamfight Tactics on North America. The local app requires Node.js 22 or later and runs without installed dependencies.
+A phone companion for Teamfight Tactics in English and Simplified Chinese. The local app requires Node.js 22 or later and runs without installed dependencies.
 
 Open [TFT Tactics online](https://husongzhou.github.io/TFT-tactics/) for Lookup, Economy and browser-local review notes. Automatic match import uses the local Node server and a Riot API key. GitHub Pages redeploys the online app after pushes to `main`.
+
+## 简体中文速查
+
+打开或分享 [TFT Tactics](https://husongzhou.github.io/TFT-tactics/) 即可。中英文共用一个网页，点页面顶部的「简体中文」或「English」切换。浏览器会记住上次选择的语言。两种语言分别保存查询和筛选偏好，同一浏览器和网址下的笔记共用。
+
+- 搜「舞者」或「Slayer」可查羁绊，切到「弈子」后可以按羁绊筛选。搜「滑板少女」可定位 K/DA 阿卡丽，搜「羊刀」可查鬼索的狂暴之刃和合成配方。
+- 游戏名称和强化说明采用拳头 [Data Dragon 简体中文数据](https://developer.riotgames.com/docs/tft#data-dragon)。技能和装备资料取自腾讯[云顶之弈官网](https://lol.qq.com/tft/)的[弈子数据](https://game.gtimg.cn/images/lol/act/img/tft/js/chess.js)和[装备数据](https://game.gtimg.cn/images/lol/act/img/tft/js/equip.js)。
+- 阵容中文名、玩法建议和羁绊分档由本站整理。评分和对局统计来自原有海外攻略站，不能代表国服数据。战绩自动导入仍只支持北美服，手动笔记和经济模拟无需密钥。
 
 ## Open the app
 
@@ -37,11 +45,11 @@ Keep the server running while using the page. Use LAN mode on a trusted network.
 - Select **Items** to filter by equipment type. **All** groups matching items by type and orders each group by highest tier score. **Spatula & Pan** includes the two ingredients and Tactician's Cape, Crown and Shield. Each item type starts with **Min. score Any** and remembers its own sort and minimum score.
 - Select **Comps** to browse the complete bundled list without entering a name. Cards show the available TFTAcademy, PivotTFT and Mobalytics ratings. Search accepts alternate names from those sources. Expand a card for core units, source links and ranked statistics where available. Tier X indicates a situational comp.
 - Comps, individual item types and augments default to highest tier score first. Use Sort to switch to name order or, for comps, Avg. place with lower placements first. Tier score is the equal-weight mean of the available S (4), A (3), B (2) and C (1) ratings. Missing ratings and Tier X are skipped. Both numeric sorts put missing values last and break ties by name.
-- Comps, Augments and Items with **All** selected default to **Min. score 3+**. Pick **Any** to remove the minimum and include entries without a score.
+- In English, Comps, Augments and Items with **All** selected default to **Min. score 3+**. Pick **Any** to include entries without a score. Chinese defaults to **不限** so new and unrated entries are searchable immediately.
 - The browser reopens the last Lookup tab with the previous search query, expanded result cards and scroll position after a reload. It restores **Sort** and **Min. score** separately for Comps, Items and Augments, along with the rarity filter for Augments.
 - Lookup tabs, Augment rarity buttons and item type buttons stay at the top while you scroll. Each tab, Augment rarity view and item type view keeps its own search query and scroll position.
 - PivotTFT ranked snapshots use patch 19.1 across all regions and ranks. Each board count refers to player boards. Follow the source links to check current data and filter it by region or rank.
-- Refresh the official catalog with `node scripts/sync-catalog.mjs`. The script also accepts an explicit Data Dragon version. The comp guides and ranked snapshots in `public/data/guides.json` retain their own versions and dates.
+- Refresh the official catalog with `node scripts/sync-catalog.mjs`. The script also accepts an explicit Data Dragon version. Update the guide for the matching catalog, then run `node scripts/sync-zh.mjs` and `node --test`. Check the Chinese comp names, trait notes and patch guard in `public/zh.js` before publishing a new patch. The ranked snapshots retain each source's version and date.
 
 ## Match review
 

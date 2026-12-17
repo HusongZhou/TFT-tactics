@@ -1,10 +1,13 @@
 import { comparePlans, levelCosts } from './economy.js';
+import { zh, locale, tr, requirementLabel, setLanguageLink, gold, queueName } from './language.js';
 
 const $ = selector => document.querySelector(selector);
-const number = new Intl.NumberFormat('en-US');
-const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
-const dateTime = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' });
-const categories = { augments: 'Augment', champions: 'Unit', traits: 'Trait', compositions: 'Comp', items: 'Item' };
+const number = new Intl.NumberFormat(locale);
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+const dateTime = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
+const categories = zh
+  ? { augments: '强化符文', champions: '弈子', traits: '羁绊', compositions: '阵容', items: '装备' }
+  : { augments: 'Augment', champions: 'Unit', traits: 'Trait', compositions: 'Comp', items: 'Item' };
 const search = $('#search');
 const lookupView = $('#lookup');
 const lookupTabBar = $('#lookup-tab-bar');
@@ -26,13 +29,14 @@ const lookupSort = $('#lookup-sort');
 const minimumTierScore = $('#minimum-tier-score');
 const averagePlaceOption = lookupSort.querySelector('[value="average-place"]');
 const sortByScope = { augments: 'tier-score', compositions: 'tier-score' };
-const minimumScores = { augments: 3, compositions: 3, items: 3 };
+const defaultMinimum = zh ? 0 : 3;
+const minimumScores = { augments: defaultMinimum, compositions: defaultMinimum, items: defaultMinimum };
 for (const type of Object.keys(itemTypeLabels)) {
   if (type === 'all') continue;
   sortByScope[`items:${type}`] = 'tier-score';
   minimumScores[`items:${type}`] = 0;
 }
-const lookupPreferencesKey = 'tft-tactics-lookup-v1';
+const lookupPreferencesKey = zh ? 'tft-tactics-lookup-v1:zh-CN' : 'tft-tactics-lookup-v1';
 const tierPoints = { S: 4, A: 3, B: 2, C: 1 };
 const forms = { review: $('#review-form'), note: $('#note-form'), economy: $('#economy-form') };
 const notesKey = 'tft-tactics-review-notes-v1';
@@ -87,7 +91,7 @@ function normalize(text) {
 }
 
 function shortName(id) {
-  return id?.replace(/^(?:TFT(?:Set)?\d+_|DA_(?:19_)?)/i, '').replace(/19$/, '').replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' ') || 'Unknown';
+  return id?.replace(/^(?:TFT(?:Set)?\d+_|DA_(?:19_)?)/i, '').replace(/19$/, '').replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' ') || tr('Unknown', '未知');
 }
 
 function icon(entry, fallback) {
@@ -124,7 +128,7 @@ function unitTraitButtons(entry, body) {
   for (const trait of entry.unitTraits) {
     const button = element('button', 'chip', trait);
     button.type = 'button';
-    button.setAttribute('aria-label', `${trait}, show matching units`);
+    button.setAttribute('aria-label', tr(`${trait}, show matching units`, `查看所有${trait}弈子`));
     button.addEventListener('click', () => {
       const listBackButton = lookupBackButton(entry, body);
       setUnitCost('all');
@@ -166,9 +170,9 @@ function traitBreakpoints(tiers) {
   let regularIndex = 0;
   for (const { requirement, effect, prismatic } of tiers) {
     const tier = element('div');
-    const label = element('dt', '', requirement);
+    const label = element('dt', '', requirementLabel(requirement));
     label.dataset.traitTier = prismatic ? 'prismatic' : regularTraitTier(regularIndex);
-    if (prismatic) label.append(element('span', 'prismatic-label', 'Prismatic'));
+    if (prismatic) label.append(element('span', 'prismatic-label', tr('Prismatic', '棱彩')));
     else regularIndex++;
     tier.append(label, element('dd', '', effect));
     list.append(tier);
@@ -177,7 +181,7 @@ function traitBreakpoints(tiers) {
 }
 
 function addTraitSources(parent, effect) {
-  addSourceLine(parent, 'Set 19 trait effects', effect.sources.map(key => guide.sources[key]));
+  addSourceLine(parent, tr('Set 19 trait effects', '第 19 赛季羁绊资料'), effect.sources.map(key => guide.sources[key]));
 }
 
 function renderTraitThresholds(container, tiers) {
@@ -190,15 +194,15 @@ function renderTraitThresholds(container, tiers) {
     const summary = element('span', 'regular-thresholds');
     for (const [index, requirement] of regular.entries()) {
       if (index > 0) summary.append(units || stars ? '/' : ' · ');
-      const threshold = element('span', '', units || stars ? requirement.split(' ')[0] : requirement);
+      const threshold = element('span', '', units || stars ? requirement.split(' ')[0] : requirementLabel(requirement));
       threshold.dataset.traitTier = regularTraitTier(index);
       summary.append(threshold);
     }
-    if (stars) summary.append(' total stars');
+    if (stars) summary.append(tr(' total stars', ' 总星级'));
     container.append(summary);
   }
   for (const requirement of prismatic) {
-    container.append(element('span', 'prismatic-threshold', `Prismatic · ${requirement}`));
+    container.append(element('span', 'prismatic-threshold', tr(`Prismatic · ${requirement}`, `棱彩 · ${requirementLabel(requirement)}`)));
   }
 }
 
@@ -229,7 +233,7 @@ function lookupBackButton(entry, body) {
     backButton: body?.querySelector('.lookup-back'),
     listBackButton: lookupReturn.firstElementChild,
   };
-  const button = element('button', 'button secondary lookup-back', `Back to ${entry.name}`);
+  const button = element('button', 'button secondary lookup-back', tr(`Back to ${entry.name}`, `返回「${entry.name}」`));
   button.type = 'button';
   button.addEventListener('click', () => {
     setUnitCost(origin.unitCost);
@@ -247,34 +251,37 @@ function openUnitFromTrait(unit, trait) {
 }
 
 function appendComp(body, comp) {
-  if (comp.opening) body.append(row('When it fits', comp.opening));
+  if (comp.opening) body.append(row(tr('When it fits', '适用时机'), comp.opening));
   const units = comp.units.map(name => catalog.champions?.find(entry => entry.name === name) ?? { name });
   const boardSource = guide.ratingSnapshot?.sources[comp.boardSource];
-  body.append(row(boardSource ? `Core units from ${boardSource.name}` : 'Core units', unitStrip(units)));
-  if (comp.traits.length) body.append(row('Traits', comp.traits.join(', ')));
+  body.append(row(boardSource ? tr(`Core units from ${boardSource.name}`, `核心弈子 · ${boardSource.name}`) : tr('Core units', '核心弈子'), unitStrip(units)));
+  if (comp.traits.length) body.append(row(tr('Traits', '羁绊'), comp.traits.join(tr(', ', '、'))));
   if (comp.items?.length) {
     const list = element('ul', 'plain-list');
-    for (const item of comp.items) list.append(element('li', '', `${item.unit}: ${item.names.join(', ')}`));
-    body.append(row('Core items', list));
+    for (const item of comp.items) list.append(element('li', '', tr(`${item.unit}: ${item.names.join(', ')}`, `${item.unit}：${item.names.join('、')}`)));
+    body.append(row(tr('Core items', '核心装备'), list));
   }
 
   if (comp.source) {
     const source = guide.sources[comp.source];
     const hasSnapshot = guide.ratingSnapshot?.compositions?.[comp.id];
     const editorial = !hasSnapshot && comp.editorial;
-    const author = editorial ? `Guide rating ${editorial.rating} by ${source.name}` : 'Starter guide';
+    const author = editorial ? `Guide rating ${editorial.rating} by ${source.name}` : tr('Starter guide', '入门攻略');
     const guideName = editorial?.name && editorial.name !== comp.name ? ` (${editorial.name})` : '';
-    addSourceLine(body, `${author}${guideName} • Patch ${comp.patch ?? guide.patch}`, [source]);
+    addSourceLine(body, `${author}${guideName} · ${tr('Patch', '版本')} ${comp.patch ?? guide.patch}`, [source]);
   }
   if (comp.stats) {
     const { stats } = comp;
     const sample = guide.statistics;
     const metrics = element('div', 'metrics');
-    metrics.append(metric('Avg. place', stats.average.toFixed(2)), metric('Top 4', `${stats.top4}%`), metric('Win', `${stats.win}%`));
+    metrics.append(metric(tr('Avg. place', '平均名次'), stats.average.toFixed(2)), metric(tr('Top 4', '前四率'), `${stats.top4}%`), metric(tr('Win', '登顶率'), `${stats.win}%`));
     const source = guide.sources[sample.source];
     const dataTier = stats.dataTier ? `Data tier ${stats.dataTier} • ` : '';
-    body.append(row(`${source.name} ranked snapshot`, metrics));
-    addSourceLine(body, `${dataTier}Patch ${sample.patch} • ${sample.region} • ${sample.rank} • ${number.format(stats.boards)} boards • ${sample.window} • Source updated ${dateTime.format(new Date(sample.updatedAt))}`, [source]);
+    body.append(row(tr(`${source.name} ranked snapshot`, `${source.name} 排位统计`), metrics));
+    const details = zh
+      ? `${stats.dataTier ? '数据评级 ' + stats.dataTier + ' · ' : ''}版本 ${sample.patch} · 全地区 · 全段位 · ${number.format(stats.boards)} 份玩家棋盘 · ${sample.windowZh ?? sample.window} · 更新于 ${dateTime.format(new Date(sample.updatedAt))}`
+      : `${dataTier}Patch ${sample.patch} • ${sample.region} • ${sample.rank} • ${number.format(stats.boards)} boards • ${sample.window} • Source updated ${dateTime.format(new Date(sample.updatedAt))}`;
+    addSourceLine(body, details, [source]);
   }
 }
 
@@ -298,8 +305,10 @@ function buildEntry(entry, showTierScore) {
   const disabledSource = guide.sources[guide.disabledAugments?.[entry.id]];
   const traitEffect = entry.category === 'traits' ? guide.traitEffects?.[entry.id] : undefined;
   const { ratings, tierScore } = entry;
-  const info = [categories[entry.category], itemTypeLabels[entry.itemType], entry.augmentTier ?? usage?.tier,
-    entry.cost ? `${entry.cost} gold` : entry.plan, disabledSource && 'Temporarily disabled'].filter(Boolean);
+  const rarity = entry.augmentTier ?? usage?.tier;
+  const info = [categories[entry.category], itemTypeLabels[entry.itemType],
+    zh ? { Silver: '银色', Gold: '金色', Prismatic: '棱彩' }[rarity] : rarity,
+    entry.cost ? tr(`${entry.cost} gold`, `${entry.cost}费`) : entry.plan, entry.role, disabledSource && tr('Temporarily disabled', '暂时停用')].filter(Boolean);
   const title = element('strong', '', entry.name);
   if (traitEffect) {
     const traitTitle = element('span', 'trait-title');
@@ -310,6 +319,9 @@ function buildEntry(entry, showTierScore) {
   } else {
     heading.append(title);
   }
+  if (entry.english && entry.english !== entry.name) {
+    heading.append(element('span', 'original-name', entry.english));
+  }
   heading.append(element('span', '', info.join(' / ')));
   summary.append(icon(entry, entry.category === 'compositions' ? '▦' : undefined), heading);
   if (showTierScore || entry.stats || usage?.rating || ratings.length) {
@@ -317,10 +329,11 @@ function buildEntry(entry, showTierScore) {
     if (showTierScore || entry.stats) {
       const score = element('span', 'entry-score');
       if (showTierScore) {
-        const label = tierScore ? `Tier score · ${tierScore.count} ${tierScore.count === 1 ? 'source' : 'sources'}` : 'Tier score';
+        const label = zh ? (tierScore ? `综合评分 · ${tierScore.count} 家` : '暂无评分')
+          : tierScore ? `Tier score · ${tierScore.count} ${tierScore.count === 1 ? 'source' : 'sources'}` : tr('Tier score', '综合评分');
         score.append(element('strong', '', tierScore ? `${tierScore.value.toFixed(2)} / 4` : '—'), element('span', '', label));
       } else {
-        score.append(element('strong', '', entry.stats.average.toFixed(2)), element('span', '', 'Avg. place'));
+        score.append(element('strong', '', entry.stats.average.toFixed(2)), element('span', '', tr('Avg. place', '平均名次')));
       }
       ratingStack.append(score);
     }
@@ -329,7 +342,7 @@ function buildEntry(entry, showTierScore) {
       const rating = element('span', 'source-rating');
       const grade = element('strong', 'source-grade', tier);
       grade.dataset.grade = tier;
-      grade.setAttribute('aria-label', tier === 'X' ? 'Tier X, Situational' : `Tier ${tier}`);
+      grade.setAttribute('aria-label', tier === 'X' ? tr('Tier X, Situational', 'X 级，特定条件适用') : tr(`Tier ${tier}`, `${tier} 级`));
       rating.append(element('span', '', name), grade);
       ratingStack.append(rating);
     }
@@ -346,33 +359,38 @@ function buildEntry(entry, showTierScore) {
     const traitMembers = entry.category === 'traits' && guide.unitTraits
       ? catalog.champions.filter(unit => guide.unitTraits[unit.id]?.includes(entry.name))
       : undefined;
-    if (description) body.append(row('Effect', description));
-    if (entry.unitTraits?.length) body.append(row('Traits', unitTraitButtons(entry, body)));
-    if (traitMembers) {
-      const roster = traitMembers.length ? unitStrip(traitMembers, unit => openUnitFromTrait(unit, entry)) : 'No units listed in this catalog.';
-      body.append(row('Units', roster));
+    if (entry.alias) body.append(row('腾讯资料别名', entry.alias));
+    if (entry.recipe) {
+      const parts = entry.recipe.map(id => catalogEntry('items', id));
+      body.append(row('合成配方', unitStrip(parts.map(part => ({ ...part, category: 'items' })))));
     }
-    if (!description && traitEffect?.summary) body.append(row('Effect', traitEffect.summary));
-    if (traitEffect) body.append(row('Breakpoints', traitBreakpoints(traitEffect.tiers)));
+    if (description) body.append(row(entry.skill ? `技能 · ${entry.skill}` : tr('Effect', '效果'), description));
+    if (entry.unitTraits?.length) body.append(row(tr('Traits', '羁绊'), unitTraitButtons(entry, body)));
+    if (traitMembers) {
+      const roster = traitMembers.length ? unitStrip(traitMembers, unit => openUnitFromTrait(unit, entry)) : tr('No units listed in this catalog.', '当前资料没有对应弈子。');
+      body.append(row(tr('Units', '弈子'), roster));
+    }
+    if (!description && traitEffect?.summary) body.append(row(tr('Effect', '效果'), traitEffect.summary));
+    if (traitEffect) body.append(row(tr('Breakpoints', '羁绊档位'), traitBreakpoints(traitEffect.tiers)));
     if (disabledSource) {
-      addSourceLine(body, `Unavailable on patch ${guide.patch}`, [disabledSource]);
+      addSourceLine(body, tr(`Unavailable on patch ${guide.patch}`, `${guide.patch} 版本暂时停用`), [disabledSource]);
     } else if (usage) {
-      body.append(row('When it fits', usage.conditions));
-      if (usage.comps.length) body.append(row('Common pairings', suggestedCompLinks(usage.comps)));
-      addSourceLine(body, `Usage assessment by TFT Tactics • Patch ${guide.patch}`, [
+      body.append(row(tr('When it fits', '适用时机'), usage.conditions));
+      if (usage.comps.length) body.append(row(tr('Common pairings', '常用搭配'), suggestedCompLinks(usage.comps)));
+      addSourceLine(body, tr(`Usage assessment by TFT Tactics • Patch ${guide.patch}`, `TFT Tactics 用法建议 · 版本 ${guide.patch}`), [
         guide.sources.setReference,
         guide.sources.academy,
       ]);
       if (usage.editorial) {
         const source = guide.sources[usage.editorial.source];
-        addSourceLine(body, `Guide rating ${usage.editorial.rating} by ${source.name} • ${usage.editorial.version}`, [source]);
+        addSourceLine(body, tr(`Guide rating ${usage.editorial.rating} by ${source.name} • ${usage.editorial.version}`, `${source.name} 攻略评级 ${usage.editorial.rating} · ${usage.editorial.version}`), [source]);
       }
     } else if (entry.category === 'augments') {
-      addSourceLine(body, 'See the current expert tier list and comp guides for context.', [guide.sources.academy, guide.sources.dataTft]);
+      addSourceLine(body, tr('See the current expert tier list and comp guides for context.', '可查看海外评级和阵容攻略。'), [guide.sources.academy, guide.sources.dataTft]);
     } else {
       const compIds = guide.compositions.filter(comp => comp.units.includes(entry.name) || comp.traits.includes(entry.name) ||
         comp.items?.some(item => item.names.includes(entry.name))).map(comp => comp.id);
-      if (compIds.length) body.append(row('Related comps', suggestedCompLinks(compIds)));
+      if (compIds.length) body.append(row(tr('Related comps', '相关阵容'), suggestedCompLinks(compIds)));
       const sources = [guide.sources.riot, guide.sources.tacticsTools];
       if (entry.unitTraits?.length || traitMembers) sources.push(guide.sources.unitReference);
       addSourceLine(body, `Data Dragon ${catalog.version}`, sources);
@@ -380,12 +398,18 @@ function buildEntry(entry, showTierScore) {
     }
   }
   for (const { name, tier, patch, scope, url, title, capturedOn } of ratings) {
-    const tierLabel = tier === 'X' ? 'Tier X (Situational)' : `Tier ${tier}`;
-    const sourceScope = scope ? ` • ${scope}` : '';
+    const tierLabel = tier === 'X' ? tr('Tier X (Situational)', 'X 级（特定条件）') : tr(`Tier ${tier}`, `${tier} 级`);
+    const sourceScope = scope ? ` · ${zh && scope === 'All stages' ? '全部阶段' : scope}` : '';
     const linkName = title && title !== entry.name ? `${name} · ${title}` : name;
-    addSourceLine(body, `${tierLabel} • Patch ${patch}${sourceScope} • Snapshot ${capturedOn ?? guide.ratingSnapshot.capturedOn}`, [{ name: linkName, url }]);
+    addSourceLine(body, `${tierLabel} · ${tr('Patch', '版本')} ${patch}${sourceScope} · ${tr('Snapshot', '采集于')} ${capturedOn ?? guide.ratingSnapshot.capturedOn}`, [{ name: linkName, url }]);
   }
-  if (description) addSourceLine(body, `Effect from Data Dragon ${catalog.version}`, [guide.sources.riot]);
+  if (description) {
+    if (zh && (entry.skill || entry.category === 'items')) {
+      addSourceLine(body, entry.skill ? '技能资料' : '装备资料', [guide.sources.tencent]);
+    } else {
+      addSourceLine(body, tr(`Effect from Data Dragon ${catalog.version}`, `效果来自拳头简中资料 ${catalog.version}`), [guide.sources.riot]);
+    }
+  }
   details.append(body);
   return details;
 }
@@ -452,15 +476,20 @@ function renderLookup(append = false, navigation) {
   } else if (byAveragePlace) {
     results.sort((a, b) => (a.stats?.average ?? Number.MAX_VALUE) - (b.stats?.average ?? Number.MAX_VALUE));
   } else if (query && !sort) {
-    results.sort((a, b) => Number(b.searchName.startsWith(query)) - Number(a.searchName.startsWith(query)));
+    // English aliases can also be substrings of unrelated items (Slayer vs Giant Slayer).
+    const relevance = entry => {
+      if (entry.searchName === query || entry.exactAliases?.includes(query)) return 2;
+      return Number(entry.searchName.startsWith(query) || entry.exactAliases?.some(name => name.startsWith(query)));
+    };
+    results.sort((a, b) => relevance(b) - relevance(a));
   }
-  $('#results-title').textContent = quick ? 'Quick picks' : 'Search results';
-  $('#results-count').textContent = `${number.format(results.length)} ${results.length === 1 ? 'entry' : 'entries'}`;
+  $('#results-title').textContent = quick ? tr('Quick picks', '速查推荐') : tr('Search results', '查询结果');
+  $('#results-count').textContent = zh ? `共 ${results.length} 条` : `${number.format(results.length)} ${results.length === 1 ? 'entry' : 'entries'}`;
   const container = lookupResults;
   const more = $('#more');
   const start = append ? container.children.length : 0;
   if (!append || groupItems) container.replaceChildren();
-  if (!results.length) container.append(element('p', 'empty', 'No matches. Try a shorter name or a different filter.'));
+  if (!results.length) container.append(element('p', 'empty', tr('No matches. Try a shorter name or a different filter.', '没有匹配结果。试试缩短关键词，或将最低评分改为「不限」。')));
   if (groupItems) {
     renderItemGroups(container, results);
     more.hidden = true;
@@ -702,14 +731,23 @@ function classifyItem(id, completedIds) {
 async function getJson(path, options) {
   const response = await fetch(path, options);
   const body = await response.json();
-  if (!response.ok) throw new Error(body?.error ?? 'The request could not be completed.');
+  if (!response.ok) throw new Error(body?.error ?? tr('The request could not be completed.', '请求失败，请稍后再试。'));
   return body;
 }
 
 async function loadLookup() {
   const position = readLookupScrollPosition();
   try {
-    [catalog, guide] = await Promise.all([getJson('./data/catalog.json'), getJson('./data/guides.json')]);
+    const [base, guides, local, translator] = await Promise.all([
+      getJson('./data/catalog.json'), getJson('./data/guides.json'),
+      zh && getJson('./data/catalog.zh-CN.json'), zh && import('./zh.js'),
+    ]);
+    catalog = base;
+    guide = guides;
+    if (zh) {
+      translator.localizeLookup(catalog, guide, local);
+      guide.sources.tencent = { name: '腾讯云顶之弈官网', url: 'https://lol.qq.com/tft/' };
+    }
     const guideMatchesCatalog = catalog.version === guide.catalogVersion;
     if (!guideMatchesCatalog) {
       guide.augments = {};
@@ -734,37 +772,46 @@ async function loadLookup() {
           return { name: source.name, patch: source.patch, ...source[type], ...rating };
         });
         const aliases = ratings.map(rating => rating.title);
-        const searchText = normalize([entry.name, title, ...aliases, ...(entry.units ?? []), ...(entry.traits ?? []),
-          ...(entry.items ?? []).flatMap(item => item.names)].join(' '));
         const tier = type === 'augments' ? guide.augmentTiers?.[entry.id] : undefined;
         const unitTraits = type === 'champions' ? guide.unitTraits?.[entry.id] : undefined;
+        const exactAliases = zh ? [entry.english, entry.skill, entry.alias, ...aliases, ...(entry.nicknames ?? [])]
+          .filter(Boolean).map(normalize) : undefined;
+        const searchText = normalize([entry.name, title, ...(entry.searchAliases ?? []), ...aliases,
+          ...(entry.units ?? []), ...(entry.traits ?? []), ...(zh && unitTraits ? unitTraits : []),
+          ...(entry.items ?? []).flatMap(item => item.names)].join(' '));
         const itemType = type === 'items' ? classifyItem(entry.id, completedIds) : undefined;
-        entries.push({ ...entry, category: type, searchName, searchText, augmentTier: tier, unitTraits, itemType,
+        entries.push({ ...entry, category: type, searchName, searchText, exactAliases, augmentTier: tier, unitTraits, itemType,
           ratings, tierScore: scoreRatings(ratings) });
       }
     }
-    entries.sort((a, b) => a.name.localeCompare(b.name, 'en'));
-    const traits = [...new Set(entries.flatMap(entry => entry.unitTraits ?? []))].sort((a, b) => a.localeCompare(b, 'en'));
+    entries.sort((a, b) => a.name.localeCompare(b.name, locale));
+    const traits = [...new Set(entries.flatMap(entry => entry.unitTraits ?? []))].sort((a, b) => a.localeCompare(b, locale));
     for (const trait of traits) unitTrait.add(new Option(trait, trait));
-    $('#catalog-version').textContent = guideMatchesCatalog ? `Set ${guide.set} / Patch ${guide.patch}` : `Data Dragon ${catalog.version}`;
+    $('#catalog-version').textContent = guideMatchesCatalog ? tr(`Set ${guide.set} / Patch ${guide.patch}`, `第 ${guide.set} 赛季 · 版本 ${guide.patch}`) : `Data Dragon ${catalog.version}`;
     const sources = $('#sources');
-    for (const key of ['riot', 'tacticsTools', 'academy', 'dataTft', 'metaTft', 'pivot']) {
+    const sourceKeys = ['riot', 'tacticsTools', 'academy', 'dataTft', 'metaTft', 'pivot', 'mobalytics'];
+    if (zh) sourceKeys.unshift('tencent');
+    for (const key of sourceKeys) {
       const source = guide.sources[key];
       const item = element('li');
       item.append(link(source.name, source.url));
       sources.append(item);
     }
-    $('#source-note').textContent = `Catalog ${catalog.version}, synced ${date.format(new Date(catalog.fetchedAt))}. Guide patches and sample scopes appear on each card.`;
+    $('#source-note').textContent = zh
+      ? `国服名称来自拳头简中资料 ${catalog.version}，技能与装备效果来自腾讯。阵容、羁绊档位和用法由本站整理。攻略评级沿用海外来源，不代表国服排位数据。`
+      : `Catalog ${catalog.version}, synced ${date.format(new Date(catalog.fetchedAt))}. Guide patches and sample scopes appear on each card.`;
     lookupReady = true;
     restoreLookupResultCount(position);
     renderLookup();
     if (canRestoreLookupScroll(position)) requestAnimationFrame(() => restoreLookupScrollPosition(position));
-  } catch {
-    $('#results').replaceChildren(element('p', 'empty', 'The catalog could not load. Reload this page or rebuild the Data Dragon snapshot.'));
+  } catch (error) {
+    console.error('Lookup loading failed', error);
+    $('#results').replaceChildren(element('p', 'empty', tr('The catalog could not load. Reload this page or rebuild the Data Dragon snapshot.', '国服资料加载失败或版本不匹配，请刷新页面或切换英文版。')));
   }
 }
 
 function renderRoute() {
+  setLanguageLink();
   const route = ['lookup', 'review', 'economy'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'lookup';
   for (const view of document.querySelectorAll('.view')) view.hidden = view.id !== route;
   for (const anchor of document.querySelectorAll('nav a')) {
@@ -779,7 +826,7 @@ function catalogEntry(type, id) {
 
 function formatDate(value) {
   const timestamp = new Date(value);
-  return value && Number.isFinite(timestamp.getTime()) ? date.format(timestamp) : 'Unknown date';
+  return value && Number.isFinite(timestamp.getTime()) ? date.format(timestamp) : tr('Unknown date', '日期未知');
 }
 
 function matchCard(match) {
@@ -790,12 +837,12 @@ function matchCard(match) {
   const withItems = match.units.filter(unit => unit.items.length);
   const anchors = (withItems.length ? withItems : match.units).slice(0, 3);
   const names = anchors.map(unit => catalogEntry('champions', unit.id)?.name || unit.name || shortName(unit.id));
-  heading.append(element('strong', '', names.join(' / ') || 'Final board'), element('span', '', `${formatDate(match.playedAt)} / ${match.queue}`));
+  heading.append(element('strong', '', names.join(' / ') || tr('Final board', '最终阵容')), element('span', '', `${formatDate(match.playedAt)} / ${queueName(match.queue)}`));
   summary.append(placement, heading, element('span', 'chevron', '⌄'));
   details.append(summary);
   const body = element('div', 'entry-body');
   const stats = element('div', 'metrics');
-  stats.append(metric('Final level', match.level ?? '—'), metric('Gold left', match.gold ?? '—'), metric('Last round', match.round ?? '—'));
+  stats.append(metric(tr('Final level', '最终等级'), match.level ?? '—'), metric(tr('Gold left', '剩余金币'), match.gold ?? '—'), metric(tr('Last round', '最后回合'), match.round ?? '—'));
   body.append(stats);
   const units = element('ul', 'plain-list match-units');
   for (const unit of match.units) {
@@ -808,14 +855,14 @@ function matchCard(match) {
     line.append(icon(champion), loadout);
     units.append(line);
   }
-  if (match.units.length) body.append(row('Final board', units));
-  if (match.traits.length) body.append(row('Active traits', match.traits.map(trait => `${catalogEntry('traits', trait.id)?.name ?? shortName(trait.id)} ${trait.units}`).join(', ')));
-  if (match.augments.length) body.append(row('Augments', match.augments.map(id => catalogEntry('augments', id)?.name ?? shortName(id)).join(', ')));
+  if (match.units.length) body.append(row(tr('Final board', '最终阵容'), units));
+  if (match.traits.length) body.append(row(tr('Active traits', '已激活羁绊'), match.traits.map(trait => `${catalogEntry('traits', trait.id)?.name ?? shortName(trait.id)} ${trait.units}`).join(', ')));
+  if (match.augments.length) body.append(row(tr('Augments', '强化符文'), match.augments.map(id => catalogEntry('augments', id)?.name ?? shortName(id)).join(', ')));
   const set = match.set ? ` / Set ${match.set}` : '';
-  addSourceLine(body, `NA / ${match.queue}${set} / ${match.version ?? 'Version unavailable'}`, [
-    { name: 'Riot match history', url: 'https://developer.riotgames.com/apis#tft-match-v1' },
+  addSourceLine(body, `NA / ${queueName(match.queue)}${set} / ${match.version ?? tr('Version unavailable', '版本未知')}`, [
+    { name: tr('Riot match history', '拳头对局记录'), url: 'https://developer.riotgames.com/apis#tft-match-v1' },
   ]);
-  const writeNote = element('button', 'button secondary', 'Add review note');
+  const writeNote = element('button', 'button secondary', tr('Add review note', '写复盘笔记'));
   writeNote.type = 'button';
   writeNote.addEventListener('click', () => {
     $('#note-match').value = match.id;
@@ -832,11 +879,11 @@ function renderMatches() {
   const stats = $('#review-stats');
   const average = selected.reduce((total, match) => total + match.placement, 0) / selected.length;
   const top4 = selected.filter(match => match.placement <= 4).length / selected.length;
-  stats.replaceChildren(metric('NA sample', selected.length), metric('Avg. place', selected.length ? average.toFixed(2) : '—'),
-    metric('Top 4', selected.length ? `${Math.round(top4 * 100)}%` : '—'));
-  $('#matches').replaceChildren(...(selected.length ? selected.map(matchCard) : [element('p', 'empty', `No ${queue.toLowerCase()} games in this import.`)]));
+  stats.replaceChildren(metric(tr('NA sample', '北美服样本'), selected.length), metric(tr('Avg. place', '平均名次'), selected.length ? average.toFixed(2) : '—'),
+    metric(tr('Top 4', '前四率'), selected.length ? `${Math.round(top4 * 100)}%` : '—'));
+  $('#matches').replaceChildren(...(selected.length ? selected.map(matchCard) : [element('p', 'empty', tr(`No ${queue.toLowerCase()} games in this import.`, `本次导入没有${queueName(queue)}对局。`))]));
   const message = $('#review-message');
-  message.textContent = skipped ? `${skipped} games had incomplete results.` : '';
+  message.textContent = skipped ? tr(`${skipped} games had incomplete results.`, `${skipped} 场对局数据不完整。`) : '';
   message.hidden = skipped === 0;
 }
 
@@ -846,7 +893,7 @@ async function importMatches(event) {
   const message = $('#review-message');
   button.disabled = true;
   message.hidden = false;
-  message.textContent = 'Importing recent matches from Riot…';
+  message.textContent = tr('Importing recent matches from Riot…', '正在从拳头导入近期对局…');
   try {
     const review = await getJson('/api/review', {
       method: 'POST',
@@ -857,12 +904,12 @@ async function importMatches(event) {
     skipped = review.skipped;
     const select = $('#note-match');
     select.options.length = 1;
-    for (const match of matches) select.add(new Option(`${formatDate(match.playedAt)} / #${match.placement} / ${match.queue}`, match.id));
+    for (const match of matches) select.add(new Option(`${formatDate(match.playedAt)} / #${match.placement} / ${queueName(match.queue)}`, match.id));
     $('#queue').value = matches.length && !matches.some(match => match.queue === 'Ranked') ? 'Normal' : 'Ranked';
     $('#match-review').hidden = false;
     renderMatches();
   } catch (error) {
-    message.textContent = error.message;
+    message.textContent = tr(error.message, '北美服战绩导入失败。请检查拳头账号 ID、服务器密钥和网络。');
   } finally {
     button.disabled = false;
   }
@@ -883,7 +930,7 @@ function saveNotes(records) {
     renderNotes();
     return true;
   } catch {
-    $('#note-status').textContent = 'This browser could not save the note.';
+    $('#note-status').textContent = tr('This browser could not save the note.', '当前浏览器无法保存笔记。');
     return false;
   }
 }
@@ -892,15 +939,15 @@ function renderNotes() {
   $('#notes').replaceChildren(...readNotes().map((note, index) => {
     const card = element('article', 'panel note-card');
     card.append(element('p', 'provenance', note.match ?? formatDate(note.createdAt)), element('p', 'note-text', note.text));
-    const remove = element('button', 'quiet-button', 'Delete note');
+    const remove = element('button', 'quiet-button', tr('Delete note', '删除笔记'));
     remove.type = 'button';
     remove.addEventListener('click', () => {
       const notes = readNotes();
       const current = notes.findIndex(record => record.createdAt === note.createdAt && record.text === note.text);
       if (current >= 0) notes.splice(current, 1);
-      if (saveNotes(notes)) $('#note-status').textContent = 'Note deleted.';
+      if (saveNotes(notes)) $('#note-status').textContent = tr('Note deleted.', '笔记已删除。');
     });
-    remove.setAttribute('aria-label', `Delete note ${index + 1}`);
+    remove.setAttribute('aria-label', tr(`Delete note ${index + 1}`, `删除第 ${index + 1} 条笔记`));
     card.append(remove);
     return card;
   }));
@@ -911,14 +958,14 @@ function saveNote(event) {
   const input = $('#note');
   const text = input.value.trim();
   if (!text) {
-    $('#note-status').textContent = 'Write a note before saving.';
+    $('#note-status').textContent = tr('Write a note before saving.', '请先填写笔记。');
     return;
   }
   const select = $('#note-match');
   const match = select.value ? select.selectedOptions[0].textContent : undefined;
   if (saveNotes([{ text, match, createdAt: new Date().toISOString() }, ...readNotes()])) {
     input.value = '';
-    $('#note-status').textContent = 'Note saved.';
+    $('#note-status').textContent = tr('Note saved.', '笔记已保存。');
   }
 }
 
@@ -939,16 +986,16 @@ function syncEconomyInputs() {
     const label = element('th', '', index + 1);
     label.scope = 'row';
     fight.append(label);
-    for (const plan of ['Level now', 'Wait']) {
+    for (const plan of [tr('Level now', '现在升级'), tr('Wait', '稍后升级')]) {
       const choice = document.createElement('select');
-      choice.setAttribute('aria-label', `${plan}, fight ${index + 1}`);
+      choice.setAttribute('aria-label', tr(`${plan}, fight ${index + 1}`, `${plan}，第 ${index + 1} 回合`));
       for (const [value, text] of Object.entries(outcomeLabels)) choice.add(new Option(text, value));
       fight.insertCell().append(choice);
     }
   }
 }
 
-const outcomeLabels = { win: 'Win', loss: 'Loss', none: 'No bonus' };
+const outcomeLabels = { win: tr('Win', '胜'), loss: tr('Loss', '负'), none: tr('No bonus', '无奖励') };
 
 function renderTwoFightSummary(input) {
   const section = $('#two-fight-summary');
@@ -960,7 +1007,7 @@ function renderTwoFightSummary(input) {
     const label = element('th', '', sequence.map(outcome => outcomeLabels[outcome]).join(' → '));
     label.scope = 'row';
     const plans = comparePlans({ ...input, nowOutcomes: sequence, waitOutcomes: sequence });
-    row.append(label, ...plans.map(plan => element('td', '', plan.affordable ? `${plan.balance}g` : 'Unaffordable')));
+    row.append(label, ...plans.map(plan => element('td', '', plan.affordable ? gold(plan.balance) : tr('Unaffordable', '金币不足'))));
     return row;
   }));
 }
@@ -990,26 +1037,29 @@ function renderEconomy(event) {
     message.hidden = true;
     plans.replaceChildren(...comparison.map((result, index) => {
       const card = element('article', 'panel plan');
-      const name = result.wait ? `Wait ${result.wait} ${result.wait === 1 ? 'fight' : 'fights'}` : `Level to ${input.level + 1} now`;
+      const name = zh ? (result.wait ? `等待 ${result.wait} 回合` : `现在升至 ${input.level + 1} 级`)
+        : result.wait ? `Wait ${result.wait} ${result.wait === 1 ? 'fight' : 'fights'}` : `Level to ${input.level + 1} now`;
       card.append(element('h2', '', name));
       if (!result.affordable) {
-        card.append(element('p', 'muted', `Needs ${result.xpGold} gold for XP. Available at purchase: ${result.balance}.`));
+        card.append(element('p', 'muted', tr(`Needs ${result.xpGold} gold for XP. Available at purchase: ${result.balance}.`,
+          `升级需要 ${result.xpGold} 金币，届时只有 ${result.balance} 金币。`)));
         return card;
       }
       const values = element('div', 'metrics');
-      values.append(metric('XP cost', `${result.xpGold}g`), metric('Interest', `+${result.interest}g`), metric('Gold left', `${result.balance}g`));
-      card.append(values, element('p', 'refresh-count', `${result.refreshes} paid ${result.refreshes === 1 ? 'refresh' : 'refreshes'} in budget`));
+      values.append(metric(tr('XP cost', '升级花费'), gold(result.xpGold)), metric(tr('Interest', '利息'), '+' + gold(result.interest)), metric(tr('Gold left', '剩余金币'), gold(result.balance)));
+      card.append(values, element('p', 'refresh-count', tr(`${result.refreshes} paid ${result.refreshes === 1 ? 'refresh' : 'refreshes'} in budget`,
+        `预留买牌金币后还能刷新 ${result.refreshes} 次`)));
       const timeline = element('details', 'timeline');
       timeline.open = Boolean(plans.children[index]?.querySelector('.timeline')?.open);
-      timeline.append(element('summary', '', 'Fight-by-fight income'));
+      timeline.append(element('summary', '', tr('Fight-by-fight income', '每回合收入明细')));
       const list = element('ol', 'plain-list');
       for (const fight of result.timeline) {
-        const payout = [`${fight.startingGold}g`];
-        if (fight.winGold) payout.push(`${fight.winGold}g win`);
-        payout.push(`${fight.baseGold}g base`, `${fight.interest}g interest`);
-        if (fight.streakGold) payout.push(`${fight.streakGold}g streak`);
+        const payout = [gold(fight.startingGold)];
+        if (fight.winGold) payout.push(tr(`${fight.winGold}g win`, `胜利 ${fight.winGold}`));
+        payout.push(tr(`${fight.baseGold}g base`, `基础 ${fight.baseGold}`), tr(`${fight.interest}g interest`, `利息 ${fight.interest}`));
+        if (fight.streakGold) payout.push(tr(`${fight.streakGold}g streak`, `连胜或连败 ${fight.streakGold}`));
         const item = element('li');
-        item.append(element('strong', '', `${outcomeLabels[fight.outcome]} · ${fight.balance}g held`),
+        item.append(element('strong', '', tr(`${outcomeLabels[fight.outcome]} · ${fight.balance}g held`, `${outcomeLabels[fight.outcome]} · 剩余 ${fight.balance} 金币`)),
           element('span', '', payout.join(' + ')));
         list.append(item);
       }
@@ -1021,7 +1071,7 @@ function renderEconomy(event) {
   } catch (error) {
     plans.replaceChildren();
     $('#two-fight-summary').hidden = true;
-    message.textContent = error.message;
+    message.textContent = tr(error.message, '请检查初始金币、等级、经验、买牌预算及连胜连败设置。');
     message.hidden = false;
   }
 }
@@ -1112,12 +1162,12 @@ getJson('./api/status.json').then(({ riotReady, staticSite }) => {
   $('#riot-import').disabled = !riotReady;
   const status = $('#riot-status');
   if (staticSite) {
-    status.textContent = 'Match import is available in the local app. You can save review notes here.';
+    status.textContent = tr('Match import is available in the local app. You can save review notes here.', '网页版可以保存笔记。仅本地版支持北美服战绩导入。');
   } else if (riotReady) {
-    status.textContent = 'Loads up to 12 recent games and shows NA standard queues.';
+    status.textContent = tr('Loads up to 12 recent games and shows NA standard queues.', '最多获取近期 12 场对局，仅显示北美服排位和匹配。');
   } else {
-    status.textContent = 'Riot import needs a server API key. Review notes are ready to use.';
+    status.textContent = tr('Riot import needs a server API key. Review notes are ready to use.', '导入北美服战绩需要配置 Riot API 密钥。可直接在下方记笔记。');
   }
 }).catch(() => {
-  $('#riot-status').textContent = 'Could not check Riot access.';
+  $('#riot-status').textContent = tr('Could not check Riot access.', '暂时无法检查 Riot 接口。');
 });

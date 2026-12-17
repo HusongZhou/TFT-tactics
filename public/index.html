@@ -4,19 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151e30">
-  <title>TFT Tactics | North America</title>
+  <title data-zh="云顶之弈速查 | TFT Tactics">TFT Tactics | North America</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#lookup" aria-label="TFT Tactics home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>TFT Tactics</a>
-      <span class="region">North America</span>
-      <nav aria-label="Tools">
-        <a href="#lookup" aria-current="page">Lookup</a>
-        <a href="#review">Review</a>
-        <a href="#economy">Economy</a>
+      <a class="brand" href="#lookup" aria-label="TFT Tactics home" data-zh-label="云顶之弈速查首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>TFT Tactics</a>
+      <div class="site-options">
+        <span class="region" data-zh="国服资料">North America</span>
+        <a class="language" id="language" lang="zh-CN" href="?lang=zh-CN" data-zh="English">简体中文</a>
+      </div>
+      <nav aria-label="Tools" data-zh-label="工具">
+        <a href="#lookup" aria-current="page" data-zh="速查">Lookup</a>
+        <a href="#review" data-zh="复盘">Review</a>
+        <a href="#economy" data-zh="经济">Economy</a>
       </nav>
     </div>
   </header>
@@ -25,52 +28,52 @@
     <div class="workspace">
       <section id="lookup" class="view" aria-labelledby="lookup-title">
         <div class="lookup-header">
-          <p class="version" id="catalog-version">Teamfight Tactics</p>
-          <h1 id="lookup-title">TFT lookup</h1>
-          <p>Look up augments, units, traits, comps, and items.</p>
+          <p class="version" id="catalog-version" data-zh="云顶之弈">Teamfight Tactics</p>
+          <h1 id="lookup-title" data-zh="云顶之弈速查">TFT lookup</h1>
+          <p data-zh="用国服名称、技能名或英文名查找弈子、羁绊和装备。">Look up augments, units, traits, comps, and items.</p>
           <label class="search" for="search">
             <span class="search-icon" aria-hidden="true"></span>
-            <input id="search" type="search" maxlength="120" placeholder="Try Advanced Loan or Hyperpop" autocomplete="off" aria-label="Search TFT">
+            <input id="search" type="search" maxlength="120" placeholder="Try Advanced Loan or Hyperpop" data-zh-placeholder="试试「舞者」「阿狸」或「羊刀」" autocomplete="off" aria-label="Search TFT" data-zh-label="搜索云顶之弈">
             <kbd aria-hidden="true">/</kbd>
           </label>
         </div>
         <div class="lookup-tabs" id="lookup-tab-bar">
-          <div class="filters" id="filters" role="group" aria-label="Search filters">
-            <button type="button" data-category="all" aria-pressed="true">All</button>
-            <button type="button" data-category="augments" aria-pressed="false">Augments</button>
-            <button type="button" data-category="champions" aria-pressed="false">Units</button>
-            <button type="button" data-category="traits" aria-pressed="false">Traits</button>
-            <button type="button" data-category="compositions" aria-pressed="false">Comps</button>
-            <button type="button" data-category="items" aria-pressed="false">Items</button>
+          <div class="filters" id="filters" role="group" aria-label="Search filters" data-zh-label="查询分类">
+            <button type="button" data-category="all" aria-pressed="true" data-zh="全部">All</button>
+            <button type="button" data-category="augments" aria-pressed="false" data-zh="强化符文">Augments</button>
+            <button type="button" data-category="champions" aria-pressed="false" data-zh="弈子">Units</button>
+            <button type="button" data-category="traits" aria-pressed="false" data-zh="羁绊">Traits</button>
+            <button type="button" data-category="compositions" aria-pressed="false" data-zh="阵容">Comps</button>
+            <button type="button" data-category="items" aria-pressed="false" data-zh="装备">Items</button>
           </div>
-          <div class="filters subfilters" id="augment-filters" role="group" aria-label="Augment tier" hidden>
-            <button type="button" data-augment-tier="all" aria-pressed="true">All</button>
-            <button type="button" data-augment-tier="Silver" aria-pressed="false">Silver</button>
-            <button type="button" data-augment-tier="Gold" aria-pressed="false">Gold</button>
-            <button type="button" data-augment-tier="Prismatic" aria-pressed="false">Prismatic</button>
+          <div class="filters subfilters" id="augment-filters" role="group" aria-label="Augment tier" data-zh-label="强化符文等级" hidden>
+            <button type="button" data-augment-tier="all" aria-pressed="true" data-zh="全部">All</button>
+            <button type="button" data-augment-tier="Silver" aria-pressed="false" data-zh="银色">Silver</button>
+            <button type="button" data-augment-tier="Gold" aria-pressed="false" data-zh="金色">Gold</button>
+            <button type="button" data-augment-tier="Prismatic" aria-pressed="false" data-zh="棱彩">Prismatic</button>
           </div>
-          <div class="filters subfilters" id="item-filters" role="group" aria-label="Item type" hidden>
-            <button type="button" data-item-type="all" aria-label="All item types" aria-pressed="true">All</button>
-            <button type="button" data-item-type="completed" aria-pressed="false">Completed</button>
-            <button type="button" data-item-type="radiant" aria-pressed="false">Radiant</button>
-            <button type="button" data-item-type="components" aria-pressed="false">Components</button>
-            <button type="button" data-item-type="emblems" aria-pressed="false">Emblems</button>
-            <button type="button" data-item-type="spatula" aria-pressed="false">Spatula &amp; Pan</button>
-            <button type="button" data-item-type="artifacts" aria-pressed="false">Artifacts</button>
-            <button type="button" data-item-type="other" aria-pressed="false">Other</button>
+          <div class="filters subfilters" id="item-filters" role="group" aria-label="Item type" data-zh-label="装备类型" hidden>
+            <button type="button" data-item-type="all" aria-label="All item types" data-zh-label="全部装备" aria-pressed="true" data-zh="全部">All</button>
+            <button type="button" data-item-type="completed" aria-pressed="false" data-zh="成装">Completed</button>
+            <button type="button" data-item-type="radiant" aria-pressed="false" data-zh="光明装备">Radiant</button>
+            <button type="button" data-item-type="components" aria-pressed="false" data-zh="散件">Components</button>
+            <button type="button" data-item-type="emblems" aria-pressed="false" data-zh="纹章">Emblems</button>
+            <button type="button" data-item-type="spatula" aria-pressed="false" data-zh="金铲铲与金锅锅">Spatula &amp; Pan</button>
+            <button type="button" data-item-type="artifacts" aria-pressed="false" data-zh="神器">Artifacts</button>
+            <button type="button" data-item-type="other" aria-pressed="false" data-zh="其他">Other</button>
           </div>
         </div>
-        <div class="filters subfilters" id="unit-filters" role="group" aria-label="Unit cost" hidden>
-          <button type="button" data-unit-cost="all" aria-label="All costs" aria-pressed="true">All</button>
-          <button type="button" data-unit-cost="1" aria-label="1 gold" aria-pressed="false">1g</button>
-          <button type="button" data-unit-cost="2" aria-label="2 gold" aria-pressed="false">2g</button>
-          <button type="button" data-unit-cost="3" aria-label="3 gold" aria-pressed="false">3g</button>
-          <button type="button" data-unit-cost="4" aria-label="4 gold" aria-pressed="false">4g</button>
-          <button type="button" data-unit-cost="5" aria-label="5 gold" aria-pressed="false">5g</button>
+        <div class="filters subfilters" id="unit-filters" role="group" aria-label="Unit cost" data-zh-label="弈子费用" hidden>
+          <button type="button" data-unit-cost="all" aria-label="All costs" data-zh-label="全部费用" aria-pressed="true" data-zh="全部">All</button>
+          <button type="button" data-unit-cost="1" aria-label="1 gold" data-zh-label="1费" aria-pressed="false" data-zh="1费">1g</button>
+          <button type="button" data-unit-cost="2" aria-label="2 gold" data-zh-label="2费" aria-pressed="false" data-zh="2费">2g</button>
+          <button type="button" data-unit-cost="3" aria-label="3 gold" data-zh-label="3费" aria-pressed="false" data-zh="3费">3g</button>
+          <button type="button" data-unit-cost="4" aria-label="4 gold" data-zh-label="4费" aria-pressed="false" data-zh="4费">4g</button>
+          <button type="button" data-unit-cost="5" aria-label="5 gold" data-zh-label="5费" aria-pressed="false" data-zh="5费">5g</button>
         </div>
-        <label class="inline-field" id="unit-trait-filter" for="unit-trait" hidden>
+        <label class="inline-field" id="unit-trait-filter" for="unit-trait" hidden data-zh="羁绊">
           Trait
-          <select id="unit-trait"><option value="">All traits</option></select>
+          <select id="unit-trait"><option value="" data-zh="全部羁绊">All traits</option></select>
         </label>
         <div id="lookup-return" hidden></div>
         <details id="unit-trait-details" class="entry trait-preview" open hidden>
@@ -84,13 +87,13 @@
           <div id="unit-trait-content" class="entry-body"></div>
         </details>
         <div class="results-heading">
-          <h2 id="results-title">Quick picks</h2>
+          <h2 id="results-title" data-zh="速查推荐">Quick picks</h2>
           <span id="results-count" role="status"></span>
           <div class="results-controls" id="lookup-rating-controls" hidden>
-            <label class="inline-field" for="minimum-tier-score">
+            <label class="inline-field" for="minimum-tier-score" data-zh="最低评分">
               Min. score
-              <select id="minimum-tier-score" aria-label="Minimum tier score">
-                <option value="0">Any</option>
+              <select id="minimum-tier-score" aria-label="Minimum tier score" data-zh-label="最低评分">
+                <option value="0" data-zh="不限">Any</option>
                 <option value="1">1+</option>
                 <option value="1.5">1.5+</option>
                 <option value="2">2+</option>
@@ -100,48 +103,48 @@
                 <option value="4">4+</option>
               </select>
             </label>
-            <label class="inline-field" for="lookup-sort">
+            <label class="inline-field" for="lookup-sort" data-zh="排序">
               Sort
               <select id="lookup-sort">
-                <option value="name">Name (A–Z)</option>
-                <option value="tier-score">Tier score</option>
-                <option value="average-place">Avg. place</option>
+                <option value="name" data-zh="名称（拼音）">Name (A–Z)</option>
+                <option value="tier-score" data-zh="综合评分">Tier score</option>
+                <option value="average-place" data-zh="平均名次">Avg. place</option>
               </select>
             </label>
           </div>
         </div>
-        <p class="help muted" id="tier-score-note" hidden>Each source counts equally. S = 4, A = 3, B = 2, C = 1. Tier X and missing ratings are skipped.</p>
-        <p class="help muted" id="average-place-note" hidden>Lower is better. Comps without a ranked average come last.</p>
-        <div id="results" class="results"><p class="muted" role="status">Loading the TFT catalog…</p></div>
-        <button id="more" class="button secondary" type="button" hidden>Show more</button>
+        <p class="help muted" id="tier-score-note" hidden data-zh="各站评分取平均值，S 为 4 分，A 为 3 分，B 为 2 分，C 为 1 分。X 级和未评级不计入。">Each source counts equally. S = 4, A = 3, B = 2, C = 1. Tier X and missing ratings are skipped.</p>
+        <p class="help muted" id="average-place-note" hidden data-zh="平均名次越低越好。没有排位数据的阵容排在最后。">Lower is better. Comps without a ranked average come last.</p>
+        <div id="results" class="results"><p class="muted" role="status" data-zh="正在加载国服资料…">Loading the TFT catalog…</p></div>
+        <button id="more" class="button secondary" type="button" hidden data-zh="加载更多">Show more</button>
       </section>
 
       <section id="review" class="view" aria-labelledby="review-title" hidden>
-        <h1 id="review-title">Match review</h1>
-        <p class="lede">Review the final board, then write down a decision to revisit.</p>
+        <h1 id="review-title" data-zh="对局复盘">Match review</h1>
+        <p class="lede" data-zh="记录关键回合和决策，想想下一局可以怎么调整。">Review the final board, then write down a decision to revisit.</p>
         <form id="review-form" class="panel">
           <fieldset id="riot-import" disabled>
-            <legend>Import NA match history</legend>
-            <label for="riot-id">Riot ID</label>
-            <div class="input-row"><input id="riot-id" type="text" placeholder="Game Name#NA1" maxlength="73" required autocomplete="off" spellcheck="false"><button class="button" type="submit">Import matches</button></div>
+            <legend data-zh="导入北美服战绩（不支持国服）">Import NA match history</legend>
+            <label for="riot-id" data-zh="拳头账号 ID">Riot ID</label>
+            <div class="input-row"><input id="riot-id" type="text" placeholder="Game Name#NA1" data-zh-placeholder="游戏名#NA1" maxlength="73" required autocomplete="off" spellcheck="false"><button class="button" type="submit" data-zh="导入战绩">Import matches</button></div>
             <p class="help" id="riot-status" role="status"></p>
             <p id="review-message" role="status" hidden></p>
           </fieldset>
         </form>
         <div id="match-review" hidden>
-          <div class="results-heading"><h2>Recent games</h2><label class="inline-field" for="queue">Queue<select id="queue"><option>Ranked</option><option>Normal</option></select></label></div>
+          <div class="results-heading"><h2 data-zh="近期对局">Recent games</h2><label class="inline-field" for="queue" data-zh="模式">Queue<select id="queue"><option value="Ranked" data-zh="排位">Ranked</option><option value="Normal" data-zh="匹配">Normal</option></select></label></div>
           <div id="review-stats" class="metrics"></div>
           <div id="matches" class="results"></div>
         </div>
         <form id="note-form" class="panel">
           <fieldset>
-            <legend>Review notes</legend>
-            <p class="help">Saved in this browser. You can take notes with or without an import.</p>
-            <label for="note-match">Attach to a match</label>
-            <select id="note-match"><option value="">General note</option></select>
-            <label for="note">What would you test next game?</label>
-            <textarea id="note" placeholder="4-2: What did I gain by rolling at level 7?" maxlength="1600" rows="3" required></textarea>
-            <button class="button" type="submit">Save note</button>
+            <legend data-zh="复盘笔记">Review notes</legend>
+            <p class="help" data-zh="笔记只保存在当前浏览器，无需导入战绩。">Saved in this browser. You can take notes with or without an import.</p>
+            <label for="note-match" data-zh="关联对局">Attach to a match</label>
+            <select id="note-match"><option value="" data-zh="不关联对局">General note</option></select>
+            <label for="note" data-zh="下一局想试试什么？">What would you test next game?</label>
+            <textarea id="note" placeholder="4-2: What did I gain by rolling at level 7?" data-zh-placeholder="4-2 回合在 7 级搜牌，我提升了多少战力？" maxlength="1600" rows="3" required></textarea>
+            <button class="button" type="submit" data-zh="保存笔记">Save note</button>
             <span id="note-status" role="status"></span>
           </fieldset>
         </form>
@@ -149,50 +152,50 @@
       </section>
 
       <section id="economy" class="view" aria-labelledby="economy-title" hidden>
-        <h1 id="economy-title">Economy practice</h1>
-        <p class="lede">Compare buying XP now with saving for a few fights in a practice scenario.</p>
+        <h1 id="economy-title" data-zh="经济模拟">Economy practice</h1>
+        <p class="lede" data-zh="用相同的起手经济，比较现在升级和再等几回合的收益。">Compare buying XP now with saving for a few fights in a practice scenario.</p>
         <form id="economy-form" class="panel">
           <fieldset>
-            <legend>Starting position</legend>
+            <legend data-zh="初始状态">Starting position</legend>
             <div class="form-grid">
-              <label>Starting gold<input name="gold" type="number" min="0" max="999" value="50" required inputmode="numeric"></label>
-              <label>Current level<select name="level"><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option></select></label>
-              <label><span>Current XP <small id="xp-cap"></small></span><input name="xp" type="number" min="0" value="32" required inputmode="numeric"></label>
-              <label>Fights to wait<input name="rounds" type="number" min="1" max="8" value="2" required inputmode="numeric"></label>
-              <label>Gold to keep for units<input name="reserve" type="number" min="0" max="999" value="10" required inputmode="numeric"></label>
-              <label>Current streak<select name="streakOutcome"><option value="none">None</option><option value="win">Win streak</option><option value="loss">Loss streak</option></select></label>
-              <label hidden id="streak-length">Current streak length<input name="streakLength" type="number" min="1" max="50" value="1" required inputmode="numeric" disabled></label>
+              <label data-zh="当前金币">Starting gold<input name="gold" type="number" min="0" max="999" value="50" required inputmode="numeric"></label>
+              <label data-zh="当前等级">Current level<select name="level"><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option></select></label>
+              <label><span data-zh="当前经验">Current XP <small id="xp-cap"></small></span><input name="xp" type="number" min="0" value="32" required inputmode="numeric"></label>
+              <label data-zh="等待回合数">Fights to wait<input name="rounds" type="number" min="1" max="8" value="2" required inputmode="numeric"></label>
+              <label data-zh="预留买牌金币">Gold to keep for units<input name="reserve" type="number" min="0" max="999" value="10" required inputmode="numeric"></label>
+              <label data-zh="连胜或连败">Current streak<select name="streakOutcome"><option value="none" data-zh="无">None</option><option value="win" data-zh="连胜">Win streak</option><option value="loss" data-zh="连败">Loss streak</option></select></label>
+              <label hidden id="streak-length" data-zh="已连续几回合">Current streak length<input name="streakLength" type="number" min="1" max="50" value="1" required inputmode="numeric" disabled></label>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Expected fight outcomes</legend>
+            <legend data-zh="预计每回合胜负">Expected fight outcomes</legend>
             <table class="economy-table outcome-table">
-              <thead><tr><th scope="col">Fight</th><th scope="col">Level now</th><th scope="col">Wait</th></tr></thead>
+              <thead><tr><th scope="col" data-zh="回合">Fight</th><th scope="col" data-zh="现在升级">Level now</th><th scope="col" data-zh="稍后升级">Wait</th></tr></thead>
               <tbody id="fight-outcomes"></tbody>
             </table>
-            <button type="submit" class="button">Compare plans</button>
+            <button type="submit" class="button" data-zh="比较两种方案">Compare plans</button>
           </fieldset>
         </form>
         <p id="economy-message" role="status" hidden></p>
         <div id="plans" class="plans" aria-live="polite"></div>
         <section id="two-fight-summary" class="panel" aria-labelledby="two-fight-title" hidden>
-          <h2 id="two-fight-title">All two-fight outcomes</h2>
+          <h2 id="two-fight-title" data-zh="两回合的全部胜负组合">All two-fight outcomes</h2>
           <table class="economy-table">
-            <caption>Gold left after buying XP, using the same outcomes in both plans.</caption>
-            <thead><tr><th scope="col">Outcomes</th><th scope="col">Level now</th><th scope="col">Wait</th></tr></thead>
+            <caption data-zh="相同胜负情况下，两种方案升级后的剩余金币。">Gold left after buying XP, using the same outcomes in both plans.</caption>
+            <thead><tr><th scope="col" data-zh="胜负">Outcomes</th><th scope="col" data-zh="现在升级">Level now</th><th scope="col" data-zh="稍后升级">Wait</th></tr></thead>
             <tbody id="two-fight-rows"></tbody>
           </table>
         </section>
-        <p class="help">Each simulated fight grants 2 XP and 5 base gold. The 1g win reward counts toward interest. Two consecutive wins or losses pay 1g in streak gold. “No bonus” keeps base income and interest and clears the streak. Special income, free refreshes, and unit sales are outside this model. <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noreferrer">Patch 19.1 rules</a></p>
+        <p class="help" data-zh="每回合获得 2 经验和 5 基础金币。获胜的 1 金币计入利息。两连胜或两连败奖励 1 金币。选「无奖励」只计基础收入和利息，并重置连胜连败。未计入特殊收入、免费刷新或卖牌。 ">Each simulated fight grants 2 XP and 5 base gold. The 1g win reward counts toward interest. Two consecutive wins or losses pay 1g in streak gold. “No bonus” keeps base income and interest and clears the streak. Special income, free refreshes, and unit sales are outside this model. <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noreferrer" data-zh="19.1 版本规则">Patch 19.1 rules</a></p>
       </section>
     </div>
 
     <aside class="sidebar" aria-labelledby="sources-heading">
-      <h2 id="sources-heading">Sources</h2>
+      <h2 id="sources-heading" data-zh="资料与攻略来源">Sources</h2>
       <ul id="sources" class="source-list"></ul>
       <p class="help" id="source-note"></p>
     </aside>
   </main>
-  <footer class="shell footer">TFT Tactics is a fan tool and is unaffiliated with Riot Games.</footer>
+  <footer class="shell footer" data-zh="TFT Tactics 是玩家制作的非官方工具，与拳头游戏及腾讯无关联。">TFT Tactics is a fan tool and is unaffiliated with Riot Games.</footer>
 </body>
 </html>

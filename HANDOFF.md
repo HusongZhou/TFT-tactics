@@ -1,5 +1,11 @@
 # TFT Tactics handoff
 
+## Simplified Chinese
+
+- `?lang=zh-CN` selects the Chinese lookup and `?lang=en` selects English. The preference is saved per origin. Test the two Akali variants separately and verify that Slayer resolves to 舞者 before substring matches such as Giant Slayer.
+- The [Chinese catalog](public/data/catalog.zh-CN.json) is bundled locally. [Sync](scripts/sync-zh.mjs) pairs the installed Riot patch with Tencent's live set, validates IDs and costs, and rejects mismatched versions. Run it after updating the English guide. Check any changed ID aliases against the official sources before relaxing a check.
+- [Chinese guide copy](public/zh.js) follows the patch's trait thresholds and comp IDs. Keep ratings, statistics, links and source patch labels in the shared guide. The Chinese tab defaults to no minimum score. The local server and Pages both use the same relative asset paths.
+
 ## Manual item rating refresh
 
 - Refresh item ratings when the owner asks for a check before playing. Compare the two item tier lists with the bundled snapshot by Data Dragon item ID and write confirmed changes. [TFTAcademy](https://tftacademy.com/tierlist/items) · [PivotTFT](https://www.pivottft.com/items/)

@@ -9,8 +9,11 @@ const publicFiles = new Map([
   ['/', ['index.html', 'text/html']],
   ['/style.css', ['style.css', 'text/css']],
   ['/app.js', ['app.js', 'text/javascript']],
+  ['/language.js', ['language.js', 'text/javascript']],
+  ['/zh.js', ['zh.js', 'text/javascript']],
   ['/economy.js', ['economy.js', 'text/javascript']],
   ['/data/catalog.json', ['data/catalog.json', 'application/json']],
+  ['/data/catalog.zh-CN.json', ['data/catalog.zh-CN.json', 'application/json']],
   ['/data/guides.json', ['data/guides.json', 'application/json']],
 ]);
 
