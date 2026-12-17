@@ -295,10 +295,11 @@ function buildEntry(entry, showTierScore) {
   const summary = document.createElement('summary');
   const heading = element('span', 'entry-heading');
   const usage = guide.augments[entry.id];
+  const disabledSource = guide.sources[guide.disabledAugments?.[entry.id]];
   const traitEffect = entry.category === 'traits' ? guide.traitEffects?.[entry.id] : undefined;
   const { ratings, tierScore } = entry;
   const info = [categories[entry.category], itemTypeLabels[entry.itemType], entry.augmentTier ?? usage?.tier,
-    entry.cost ? `${entry.cost} gold` : entry.plan].filter(Boolean);
+    entry.cost ? `${entry.cost} gold` : entry.plan, disabledSource && 'Temporarily disabled'].filter(Boolean);
   const title = element('strong', '', entry.name);
   if (traitEffect) {
     const traitTitle = element('span', 'trait-title');
@@ -353,7 +354,9 @@ function buildEntry(entry, showTierScore) {
     }
     if (!description && traitEffect?.summary) body.append(row('Effect', traitEffect.summary));
     if (traitEffect) body.append(row('Breakpoints', traitBreakpoints(traitEffect.tiers)));
-    if (usage) {
+    if (disabledSource) {
+      addSourceLine(body, `Unavailable on patch ${guide.patch}`, [disabledSource]);
+    } else if (usage) {
       body.append(row('When it fits', usage.conditions));
       if (usage.comps.length) body.append(row('Common pairings', suggestedCompLinks(usage.comps)));
       addSourceLine(body, `Usage assessment by TFT Tactics • Patch ${guide.patch}`, [
@@ -711,6 +714,7 @@ async function loadLookup() {
     if (!guideMatchesCatalog) {
       guide.augments = {};
       delete guide.augmentTiers;
+      delete guide.disabledAugments;
       delete guide.unitTraits;
       delete guide.traitEffects;
       delete guide.ratingSnapshot?.augments;

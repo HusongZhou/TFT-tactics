@@ -1,7 +1,7 @@
 {
   "set": 19,
-  "patch": "19.1b",
-  "catalogVersion": "16.23.1",
+  "patch": "19.2",
+  "catalogVersion": "16.24.1",
   "sources": {
     "academy": { "name": "TFTAcademy", "url": "https://tftacademy.com/tierlist/augments" },
     "dataTft": { "name": "DataTFT", "url": "https://www.datatft.com/?lang=en-US" },
@@ -21,17 +21,19 @@
     "mobalytics": { "name": "Mobalytics", "url": "https://mobalytics.gg/tft/guides/best-tft-comps" },
     "augmentRatings": { "name": "Mobalytics", "url": "https://mobalytics.gg/tft/tier-list/augments" },
     "kdaReroll": { "name": "TFTAcademy", "url": "https://tftacademy.com/tierlist/comps/set-19-kda-reroll" },
-    "pivot": { "name": "PivotTFT", "url": "https://www.pivottft.com/stats/" }
+    "pivot": { "name": "PivotTFT", "url": "https://www.pivottft.com/stats/" },
+    "patch192": { "name": "Riot patch 19.2", "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/" }
   },
   "statistics": {
     "patch": "19.1",
     "region": "All regions",
     "rank": "All ranks",
-    "window": "Dec 1–6, 2026 (UTC)",
-    "updatedAt": "2026-12-06T05:08:06.000Z",
+    "window": "Dec 1–17, 2026 (UTC)",
+    "updatedAt": "2026-12-17T16:56:10.000Z",
     "source": "pivot"
   },
   "augmentTiers": {
+    "DA_19_HundredPercentChanceOfSlay": "Gold",
     "DA_ThreeFourTime": "Silver",
     "DA_FourFourTime": "Silver",
     "DA_AdvancedLoan": "Gold",
@@ -378,6 +380,9 @@
     "DA_ZekesHeraldAugment": "Gold",
     "DA_ZZRotAugment": "Gold"
   },
+  "disabledAugments": {
+    "DA_KDA19_StarPower": "patch192"
+  },
   "traitEffects": {
     "DA_MissFortune19_UniqueTrait": {
       "sources": ["traitNinja", "traitTactics"],
@@ -386,11 +391,11 @@
       ]
     },
     "DA_Arcanist19": {
-      "sources": ["traitNinja"],
+      "sources": ["traitNinja", "patch192"],
       "tiers": [
         { "requirement": "2 units", "effect": "12% Ability Power for other allies and 25% for Arcanists." },
         { "requirement": "4 units", "effect": "18% Ability Power for other allies and 50% for Arcanists." },
-        { "requirement": "6 units", "effect": "30% Ability Power for other allies and 75% for Arcanists." }
+        { "requirement": "6 units", "effect": "35% Ability Power for other allies and 80% for Arcanists." }
       ]
     },
     "DA_OceanSong19": {
@@ -435,11 +440,11 @@
     },
     "DA_Virtuosos19": {
       "summary": "Classical champions Captivate enemies with their abilities. For every 6 seconds an enemy spends Captivated, Classical champions gain 1% Damage Amp.",
-      "sources": ["traitNinja"],
+      "sources": ["traitNinja", "patch192"],
       "tiers": [
         { "requirement": "2 units", "effect": "8% starting Damage Amp. Captivated enemies deal 10% less damage." },
-        { "requirement": "4 units", "effect": "20% starting Damage Amp. On death, a Captivated enemy heals a Classical champion for 10% Health." },
-        { "requirement": "6 units", "effect": "35% starting Damage Amp. A Captivated enemy that dies has a 15% chance to move to your bench." }
+        { "requirement": "4 units", "effect": "20% starting Damage Amp. On death, a Captivated enemy heals a Classical champion for 8% Health." },
+        { "requirement": "6 units", "effect": "38% starting Damage Amp. A Captivated enemy that dies has a 15% chance to move to your bench." }
       ]
     },
     "DA_Collab19": {
@@ -520,21 +525,21 @@
     },
     "DA_Heartsteel19": {
       "summary": "Your fielded members contribute team buffs. Sett gives 75 Health, Kayn 7% Attack Damage, Ezreal 10% Crit Chance, K’Sante 8 Armor and Magic Resist, Alune 7% Ability Power, Yone 5% Omnivamp and Aphelios 6% Attack Speed. An Emblem gives 3% Durability. Sona gives 5% stronger healing and shielding.",
-      "sources": ["traitNinja", "traitQuests", "traitPatch"],
+      "sources": ["traitNinja", "traitQuests", "traitPatch", "patch192"],
       "tiers": [
         { "requirement": "1 unit", "effect": "Activate each fielded Heartsteel member’s team bonus." },
         { "requirement": "3 units", "effect": "Pick one member as your Bias to upgrade their ability." },
         { "requirement": "5 units", "effect": "Pick a second Bias." },
-        { "requirement": "7 units", "effect": "Heartsteel members gain an extra 120% of the active team bonuses." },
+        { "requirement": "7 units", "effect": "Heartsteel members gain an extra 140% of the active team bonuses." },
         { "requirement": "7 units + quest", "effect": "Take Heartsteel Prismatic Tour. With 7 active, Heartsteel members must deal 175,000 physical and 100,000 magic damage, mitigate 150,000 damage and heal 32,000 Health. The bandwagon then deals physical damage and knocks up enemies, and the band gets enhanced stats for the fight.", "prismatic": true }
       ]
     },
     "DA_Hitmaker19": {
       "summary": "Hitmakers gain 12% Attack Damage. Those holding the most items are picked as Big Shots and get a larger bonus.",
-      "sources": ["traitNinja", "traitTactics"],
+      "sources": ["traitNinja", "traitTactics", "patch192"],
       "tiers": [
         { "requirement": "2 units", "effect": "1 Big Shot, with 20% Attack Damage." },
-        { "requirement": "4 units", "effect": "2 Big Shots, with 40% Attack Damage each." }
+        { "requirement": "4 units", "effect": "2 Big Shots, with 45% Attack Damage each." }
       ]
     },
     "DA_Teemo19_UniqueTrait": {
@@ -554,12 +559,12 @@
       ]
     },
     "DA_Illbeats19": {
-      "summary": "Spend Decibels in the Mixer to choose the stats Illbeats receive. Other allies receive half the mix.",
-      "sources": ["traitNinja"],
+      "summary": "Spend Decibels in the Mixer to choose the stats Illbeats receive. Other allies receive half the mix. The gold mix gives up to a 24% chance to drop gold on a kill. A drop gives 1 gold on Stage 4 and 2 from Stage 6 onward.",
+      "sources": ["traitNinja", "traitPatch", "patch192"],
       "tiers": [
         { "requirement": "2 units", "effect": "10 Decibels to spend." },
-        { "requirement": "3 units", "effect": "15 Decibels to spend." },
-        { "requirement": "4 units", "effect": "18 Decibels to spend, and the mix is 65% stronger." }
+        { "requirement": "3 units", "effect": "16 Decibels to spend." },
+        { "requirement": "4 units", "effect": "18 Decibels to spend, and the mix is 50% stronger." }
       ]
     },
     "DA_Seraphine19_IndieTrait": {
@@ -573,21 +578,21 @@
     },
     "DA_IonicSpark19": {
       "summary": "About every 4 seconds, fans deliver gifts to Ionic Spark champions. Higher breakpoints also give the members more Health.",
-      "sources": ["traitNinja", "traitQuests", "traitPatch"],
+      "sources": ["traitNinja", "traitQuests", "traitPatch", "patch192"],
       "tiers": [
         { "requirement": "3 units", "effect": "100 Health. Fan letters heal 2% Health and grant 7% Attack Speed." },
-        { "requirement": "5 units", "effect": "225 Health. Personalized gifts give 22% Attack Damage or 22% Ability Power." },
+        { "requirement": "5 units", "effect": "225 Health. Personalized gifts give 25% Attack Damage or 25% Ability Power." },
         { "requirement": "7 units", "effect": "400 Health. Every two player combats also award gold and a consumable." },
-        { "requirement": "10 units + quest", "effect": "Take Ionic Spark Prismatic Tour, collect 10 distinct fan signatures with 7 active, then field 10. Fans rush the board every 1.5 seconds and deal magic damage. Members gain additional Health.", "prismatic": true }
+        { "requirement": "10 units + quest", "effect": "Take Ionic Spark Prismatic Tour. With 7 active, collect 10 signatures using 2-star or higher champions, then field 10. Fans rush the stage in increasingly frequent waves that deal magic damage. Members gain extra Health.", "prismatic": true }
       ]
     },
     "DA_Jazz19": {
       "summary": "The team receives the listed bonus for each active non-unique trait.",
-      "sources": ["traitNinja", "traitJazz"],
+      "sources": ["traitNinja", "traitJazz", "patch192"],
       "tiers": [
         { "requirement": "2 units", "effect": "1% Health and 1% Damage Amp per active trait." },
         { "requirement": "3 units", "effect": "1.5% Health and 1.5% Damage Amp per active trait." },
-        { "requirement": "4 units", "effect": "2% Health and 1.75% Damage Amp per active trait." }
+        { "requirement": "4 units", "effect": "Jazz champions gain 50% more Health and Damage Amp from the trait bonus." }
       ]
     },
     "DA_Juggernaut19": {
@@ -603,7 +608,7 @@
       "summary": "Add up the star levels of your fielded K/DA members. They get the songs’ bonuses at combat start and again after 8 seconds.",
       "sources": ["traitNinja", "traitKda", "traitQuests", "traitPatch"],
       "tiers": [
-        { "requirement": "3 total stars", "effect": "POP/STARS makes spells use 10% less Mana." },
+        { "requirement": "3 total stars", "effect": "POP/STARS makes spells use 8% less Mana." },
         { "requirement": "5 total stars", "effect": "DRUM GO DUM shields members for 12% of their Health for 8 seconds." },
         { "requirement": "7 total stars", "effect": "VILLAIN grants 45% Attack Speed that fades over 8 seconds." },
         { "requirement": "10 total stars", "effect": "I’LL SHOW YOU makes the earlier song effects 25% stronger." },
@@ -650,8 +655,8 @@
       "sources": ["traitNinja", "traitQuests", "traitPatch"],
       "tiers": [
         { "requirement": "3 units", "effect": "15% Attack Damage and Ability Power. Execute up to 2 enemies." },
-        { "requirement": "5 units", "effect": "30% Attack Damage and Ability Power. Execute up to 3 enemies." },
-        { "requirement": "7 units", "effect": "35% Attack Damage and Ability Power. Execute up to 4 enemies, with the Iron Maiden replacing the first ghoul." },
+        { "requirement": "5 units", "effect": "35% Attack Damage and Ability Power. Execute up to 3 enemies." },
+        { "requirement": "7 units", "effect": "40% Attack Damage and Ability Power. Execute up to 4 enemies, with the Iron Maiden replacing the first ghoul." },
         { "requirement": "7 units + quest", "effect": "Take Pentakill Prismatic Tour. While 7 is active, score a pentakill to choose the Lightbringer, get 55 kills with them and reach player level 10. The mosh pit deals periodic physical damage to enemies and heals the band.", "prismatic": true }
       ]
     },
@@ -760,11 +765,11 @@
     },
     "DA_TrueDamage19": {
       "summary": "Play A-Side for wins or B-Side for losses to build Bling. Every four rounds, cash it out or keep saving.",
-      "sources": ["traitNinja", "traitOpgg", "traitQuests", "traitPatch"],
+      "sources": ["traitNinja", "traitOpgg", "traitQuests", "traitPatch", "patch192"],
       "tiers": [
-        { "requirement": "3 units", "effect": "A-Side gives 18% bonus true damage, 2 Bling per kill and 15 on a win. B-Side losses give 20 Bling plus 4 per consecutive B-Side loss. Winning on B-Side costs 20% of stored Bling." },
+        { "requirement": "3 units", "effect": "A-Side gives 18% bonus true damage, 2 Bling per kill and 15 on a win. B-Side losses give 22 Bling plus 4 per consecutive B-Side loss. Winning on B-Side costs 10% of stored Bling." },
         { "requirement": "5 units", "effect": "A-Side rises to 30% bonus true damage, 4 Bling per kill and 20 on a win. On B-Side, gain 2 XP and heal 2 player Health after combat." },
-        { "requirement": "5 units + quest", "effect": "Take True Damage Prismatic Tour and complete its win/loss sequence with 5 active. Members deal 99% bonus true damage. A-Side doubles Bling and deals periodic true damage to enemies. B-Side enlarges the band, adds Health and healing, and makes kills drop gold.", "prismatic": true }
+        { "requirement": "5 units + quest", "effect": "Take True Damage Prismatic Tour and complete its win/loss sequence with 5 active. Members deal 99% bonus true damage. A-Side doubles Bling and deals periodic true damage to enemies. B-Side enlarges the band, adds Health and healing, and makes kills drop gold. B-Side wins no longer cost Bling.", "prismatic": true }
       ]
     },
     "DA_Janna19_UniqueTrait": {
@@ -889,8 +894,8 @@
       "units": ["Jhin", "Vladimir", "Thresh", "Smeech"],
       "opening": "Use an upgraded early frontline and a physical item holder while building toward Jhin.",
       "source": "mobalytics",
-      "editorial": {"name": "Classical Carnage", "rating": "S"},
-      "stats": {"boards": 1402907, "average": 3.79, "top4": 62, "win": 21, "dataTier": "S"}
+      "editorial": {"name": "Classical Carnage", "rating": "A"},
+      "stats": {"boards": 4746912, "average": 3.89, "top4": 61, "win": 20, "dataTier": "S"}
     },
     {
       "id": "juggernaut-vayne",
@@ -902,7 +907,7 @@
       "opening": "The final board pairs a durable frontline with Vayne. Hold her physical items on an early ranged carry until you can move them.",
       "source": "tacticsTools",
       "patch": "19.1",
-      "stats": {"boards": 880867, "average": 3.87, "top4": 63, "win": 15, "dataTier": "S"}
+      "stats": {"boards": 3287548, "average": 4.04, "top4": 60, "win": 13, "dataTier": "S"}
     },
     {
       "id": "hyperpop-ziggs",
@@ -913,7 +918,7 @@
       "opening": "An early Hyperpop opener with extra Ziggs copies can keep the carry and frontline on the same reroll plan.",
       "source": "dataTft",
       "patch": "19.1",
-      "stats": {"boards": 1318721, "average": 3.96, "top4": 59, "win": 20, "dataTier": "S"}
+      "stats": {"boards": 3780723, "average": 4.02, "top4": 58, "win": 20, "dataTier": "S"}
     },
     {
       "id": "punch-line",
@@ -923,7 +928,7 @@
       "units": ["Sett", "Kayn", "Aphelios", "Leona"],
       "opening": "This line uses the Punch Line augment to turn Sett into its main carry. Early Sett copies support the level 5 reroll plan.",
       "source": "mobalytics",
-      "editorial": {"name": "Punch Line", "rating": "A"}
+      "editorial": {"name": "Punch Line", "rating": "B"}
     },
     {
       "id": "bite-marks",
@@ -938,24 +943,24 @@
     {
       "id": "jazz-fusion",
       "name": "Jazz Fusion",
-      "plan": "Fast 9",
+      "plan": "Fast 8",
       "traits": ["Jazz"],
       "units": ["Jinx", "Mel", "Shyvana", "Smeech"],
-      "opening": "A stable early board helps fund the climb to level 9. Jazz is a route into the comp and the final board also uses flexible late-game units.",
+      "opening": "Stabilize at level 8 with Jinx and a strong frontline. Add non-unique traits to increase the Jazz bonus.",
       "source": "mobalytics",
       "editorial": {"name": "Jazz Fusion", "rating": "A"},
-      "stats": {"boards": 960375, "average": 4.0, "top4": 60, "win": 15, "dataTier": "S"}
+      "stats": {"boards": 1970231, "average": 4.08, "top4": 58, "win": 14, "dataTier": "A"}
     },
     {
       "id": "rock",
       "name": "We Will Rock You",
       "plan": "Fast 8",
       "traits": ["Rock"],
-      "units": ["Pyke", "Vayne", "Swain"],
-      "opening": "Develop the Rock frontline early. Swain helps give the backline time to deal damage while the comp fills out at level 8.",
+      "units": ["Pyke", "Vayne", "Yorick"],
+      "opening": "Use the Rock frontline to buy time for Vayne and Pyke. Look for Yorick as you complete the level 8 board.",
       "source": "mobalytics",
-      "editorial": {"name": "We Will Rock You", "rating": "B"},
-      "stats": {"boards": 694190, "average": 4.15, "top4": 58, "win": 9, "dataTier": "A"}
+      "editorial": {"name": "We Will Rock You", "rating": "C"},
+      "stats": {"boards": 1611649, "average": 4.19, "top4": 57, "win": 9, "dataTier": "A"}
     },
     {
       "id": "kda-reroll",
@@ -965,17 +970,17 @@
       "units": ["Neeko", "Lillia", "Seraphine", "Evelynn", "Akali"],
       "opening": "Neeko and Lillia can carry items through the early game while low-cost K/DA copies build toward three stars.",
       "source": "kdaReroll",
-      "editorial": {"name": "K/DA Re/Roll", "rating": "A"},
-      "stats": {"boards": 1354393, "average": 4.23, "top4": 54, "win": 15, "dataTier": "A"}
+      "editorial": {"name": "K/DA RE/ROLL", "rating": "B"},
+      "stats": {"boards": 3611007, "average": 4.29, "top4": 53, "win": 15, "dataTier": "A"}
     },
     {
       "id": "academy-sona-max-cap",
       "name": "Collab Sona",
       "plan": "Fast 9",
-      "units": ["Galio", "Swain", "Garen", "Mel", "Leona", "Dr. Mundo", "Smeech", "Rakan", "Sona", "K'Sante"],
+      "units": ["Galio", "K'Sante", "Swain", "Garen", "Mel", "Leona", "Dr. Mundo", "Smeech", "Rakan", "Sona"],
       "traits": ["Collab"],
       "boardSource": "academy",
-      "items": [{"unit": "Leona", "names": ["Warmog's Armor", "Crownguard", "Steadfast Heart"]}, {"unit": "Smeech", "names": ["Thief's Gloves"]}, {"unit": "Rakan", "names": ["Morellonomicon", "Void Staff", "Protector's Vow"]}, {"unit": "Rakan", "names": ["Morellonomicon", "Void Staff", "Protector's Vow"]}, {"unit": "Rakan", "names": ["Morellonomicon", "Void Staff", "Protector's Vow"]}, {"unit": "Sona", "names": ["Adaptive Helm", "Archangel's Staff"]}]
+      "items": [{"unit": "Leona", "names": ["Warmog's Armor", "Crownguard", "Steadfast Heart"]}, {"unit": "Smeech", "names": ["Thief's Gloves"]}, {"unit": "Rakan", "names": ["Morellonomicon", "Void Staff", "Protector's Vow"]}, {"unit": "Sona", "names": ["Adaptive Helm", "Blue Buff", "Archangel's Staff"]}]
     },
     {
       "id": "academy-samira-qiyana",
@@ -984,25 +989,18 @@
       "units": ["Kennen", "Gragas", "Qiyana", "Ekko", "K'Sante", "Evelynn", "Aurora", "Graves"],
       "traits": ["Renegade"],
       "boardSource": "academy",
-      "items": [{"unit": "Gragas", "names": ["Gargoyle Stoneplate", "Spirit Visage", "Crownguard"]}, {"unit": "Qiyana", "names": ["Hand Of Justice", "Edge of Night", "Deathblade"]}, {"unit": "Evelynn", "names": ["Jeweled Gauntlet", "Rabadon's Deathcap", "Hand Of Justice"]}, {"unit": "Aurora", "names": ["Morellonomicon"]}, {"unit": "Graves", "names": ["Thief's Gloves"]}]
+      "items": [{"unit": "Gragas", "names": ["Gargoyle Stoneplate", "Spirit Visage", "Crownguard"]}, {"unit": "Qiyana", "names": ["Hand Of Justice", "Edge of Night", "Deathblade"]}, {"unit": "Evelynn", "names": ["Jeweled Gauntlet", "Rabadon's Deathcap", "Hand Of Justice"]}, {"unit": "Aurora", "names": ["Morellonomicon"]}, {"unit": "Graves", "names": ["Thief's Gloves"]}],
+      "stats": {"boards": 1123391, "average": 4.17, "top4": 57, "win": 14, "dataTier": "A"}
     },
     {
       "id": "academy-jazz-pentakill",
-      "name": "Jazz Kayle",
+      "name": "Swiftstriker Kayle",
       "plan": "4-Cost Fast 8",
-      "units": ["Olaf", "Galio", "Swain", "Kayle", "Yorick", "Locke", "Mel", "Bard"],
-      "traits": ["Jazz"],
+      "units": ["Olaf", "Bard", "Galio", "Swain", "Locke", "Mel", "Kayle", "Yorick"],
+      "traits": ["Swiftstriker", "Rock", "Pentakill"],
       "boardSource": "academy",
-      "items": [{"unit": "Kayle", "names": ["Guinsoo's Rageblade", "Jeweled Gauntlet", "Striker's Flail"]}, {"unit": "Yorick", "names": ["Gargoyle Stoneplate", "Protector's Vow"]}, {"unit": "Locke", "names": ["Thief's Gloves"]}, {"unit": "Mel", "names": ["Morellonomicon", "Void Staff"]}]
-    },
-    {
-      "id": "academy-renata-guards",
-      "name": "Bodyguard Renata Glasc Reroll",
-      "plan": "2-Cost Reroll",
-      "units": ["Lillia", "Jax", "Nasus", "Renata Glasc", "Garen", "K'Sante", "Leona"],
-      "traits": ["Bodyguard"],
-      "boardSource": "academy",
-      "items": [{"unit": "Jax", "names": ["Titan's Resolve", "Bloodthirster", "Spear of Shojin"]}, {"unit": "Nasus", "names": ["Sunfire Cape", "Ionic Spark", "Warmog's Armor"]}, {"unit": "Renata Glasc", "names": ["Archangel's Staff", "Hextech Gunblade", "Blue Buff"]}, {"unit": "Garen", "names": ["Bodyguard Emblem"]}]
+      "items": [{"unit": "Locke", "names": ["Thief's Gloves"]}, {"unit": "Mel", "names": ["Void Staff", "Spear of Shojin"]}, {"unit": "Kayle", "names": ["Jeweled Gauntlet", "Striker's Flail", "Red Buff"]}, {"unit": "Yorick", "names": ["Gargoyle Stoneplate", "Gargoyle Stoneplate", "Protector's Vow"]}],
+      "stats": {"boards": 1527553, "average": 4.18, "top4": 57, "win": 11, "dataTier": "A"}
     },
     {
       "id": "academy-lucian-ez",
@@ -1011,34 +1009,26 @@
       "units": ["Sett", "Ezreal", "Lucian", "Nasus", "Galio", "K'Sante", "Jhin", "Yuumi"],
       "traits": ["Encore"],
       "boardSource": "academy",
-      "items": [{"unit": "Ezreal", "names": ["Infinity Edge", "Blue Buff", "Striker's Flail"]}, {"unit": "Lucian", "names": ["Spear of Shojin", "Red Buff", "Last Whisper"]}, {"unit": "Nasus", "names": ["Gargoyle Stoneplate", "Crownguard", "Warmog's Armor"]}]
+      "items": [{"unit": "Ezreal", "names": ["Infinity Edge", "Blue Buff", "Striker's Flail"]}, {"unit": "Lucian", "names": ["Spear of Shojin", "Red Buff", "Last Whisper"]}, {"unit": "Nasus", "names": ["Gargoyle Stoneplate", "Crownguard", "Warmog's Armor"]}],
+      "stats": {"boards": 297960, "average": 4.79, "top4": 45, "win": 6, "dataTier": "C"}
     },
     {
       "id": "academy-firestarter",
       "name": "K/DA Ahri Akali Kai'sa",
       "plan": "4-Cost Fast 8",
-      "units": ["Lillia", "Neeko", "Gragas", "Evelynn", "Kai'Sa", "Garen", "Ahri", "Leona", "Akali (K/DA)"],
+      "units": ["Lillia", "Neeko", "Gragas", "Evelynn", "Kai'Sa", "Garen", "Ahri", "Leona", "Akali"],
       "traits": ["K/DA"],
       "boardSource": "academy",
-      "items": [{"unit": "Evelynn", "names": ["Jeweled Gauntlet", "Rabadon's Deathcap"]}, {"unit": "Kai'Sa", "names": ["Guinsoo's Rageblade", "Kraken's Fury"]}, {"unit": "Garen", "names": ["K/DA Emblem"]}, {"unit": "Ahri", "names": ["Spear of Shojin", "Jeweled Gauntlet", "Void Staff"]}, {"unit": "Leona", "names": ["Warmog's Armor", "Protector's Vow", "Gargoyle Stoneplate"]}, {"unit": "Akali (K/DA)", "names": ["Edge of Night", "Red Buff", "Infinity Edge"]}]
-    },
-    {
-      "id": "academy-senna-steel",
-      "name": "Heartsteel True Damage Senna Reroll",
-      "plan": "3-Cost Reroll",
-      "units": ["Kennen", "Sett", "Ezreal", "Lucian", "Galio", "K'Sante", "Senna", "Akali (True Damage)"],
-      "traits": ["True Damage", "Heartsteel"],
-      "boardSource": "academy",
-      "items": [{"unit": "Lucian", "names": ["Last Whisper", "Spear of Shojin", "Infinity Edge"]}, {"unit": "K'Sante", "names": ["Crownguard", "Gargoyle Stoneplate", "Warmog's Armor"]}, {"unit": "Senna", "names": ["Spear of Shojin", "Infinity Edge", "Deathblade"]}, {"unit": "Akali (True Damage)", "names": ["Edge of Night", "Morellonomicon"]}]
+      "items": [{"unit": "Evelynn", "names": ["Jeweled Gauntlet", "Rabadon's Deathcap"]}, {"unit": "Kai'Sa", "names": ["Guinsoo's Rageblade", "Kraken's Fury"]}, {"unit": "Garen", "names": ["K/DA Emblem"]}, {"unit": "Ahri", "names": ["Spear of Shojin", "Jeweled Gauntlet", "Void Staff"]}, {"unit": "Leona", "names": ["Warmog's Armor", "Protector's Vow", "Gargoyle Stoneplate"]}, {"unit": "Akali", "names": ["Edge of Night", "Red Buff", "Infinity Edge"]}]
     },
     {
       "id": "academy-gu-damage",
       "name": "True Damage Akali Yasuo",
       "plan": "4-Cost Fast 8",
-      "units": ["Kennen", "Qiyana", "Ekko", "Yone", "Yasuo", "Yorick", "Akali (True Damage)", "Pyke"],
+      "units": ["Kennen", "Qiyana", "Ekko", "Yone", "Yasuo", "Yorick", "Akali", "Pyke"],
       "traits": ["True Damage"],
       "boardSource": "academy",
-      "items": [{"unit": "Yone", "names": ["Thief's Gloves"]}, {"unit": "Yasuo", "names": ["Infinity Edge", "Sterak's Gage", "Bloodthirster"]}, {"unit": "Yorick", "names": ["Evenshroud", "Protector's Vow", "Spirit Visage"]}, {"unit": "Akali (True Damage)", "names": ["Jeweled Gauntlet", "Hand Of Justice"]}, {"unit": "Pyke", "names": ["Edge of Night", "Hand Of Justice"]}]
+      "items": [{"unit": "Yone", "names": ["Thief's Gloves"]}, {"unit": "Yasuo", "names": ["Infinity Edge", "Sterak's Gage", "Bloodthirster"]}, {"unit": "Yorick", "names": ["Evenshroud", "Protector's Vow", "Spirit Visage"]}, {"unit": "Akali", "names": ["Jeweled Gauntlet", "Hand Of Justice"]}, {"unit": "Pyke", "names": ["Edge of Night", "Hand Of Justice"]}]
     },
     {
       "id": "academy-sad-sax",
@@ -1062,10 +1052,10 @@
       "id": "academy-jaxdd",
       "name": "Bodyguard Jax EDM Reroll",
       "plan": "2-Cost Reroll",
-      "units": ["K'Sante", "Nasus", "Seraphine", "Vi", "Lillia", "Tibbers", "Jax", "Leona"],
+      "units": ["Kennen", "Lillia", "Jax", "Nasus", "Seraphine", "K'Sante", "Leona", "Vi"],
       "traits": ["Bodyguard", "EDM"],
       "boardSource": "academy",
-      "items": [{"unit": "Nasus", "names": ["Warmog's Armor", "Spirit Visage", "Crownguard"]}, {"unit": "Seraphine", "names": ["Morellonomicon", "Void Staff", "Spear of Shojin"]}, {"unit": "Vi", "names": ["Thief's Gloves"]}, {"unit": "Jax", "names": ["Titan's Resolve", "Bloodthirster", "Spear of Shojin"]}]
+      "items": [{"unit": "Jax", "names": ["Titan's Resolve", "Bloodthirster", "Spear of Shojin"]}, {"unit": "Nasus", "names": ["Warmog's Armor", "Spirit Visage", "Crownguard"]}, {"unit": "Seraphine", "names": ["Morellonomicon", "Void Staff", "Spear of Shojin"]}, {"unit": "Vi", "names": ["Thief's Gloves"]}]
     },
     {
       "id": "academy-jugg-karthus",
@@ -1080,16 +1070,17 @@
       "id": "academy-lifeguard-on-duty-renekton",
       "name": "Lifeguard on Duty Renekton Reroll",
       "plan": "2-Cost Reroll",
-      "units": ["Ashe", "Renekton", "Zac", "K'Sante", "Bard", "Jax", "Vi", "Galio"],
+      "units": ["Ashe", "Jax", "Renekton", "Bard", "Taric", "K'Sante", "Vi", "Galio"],
       "traits": [],
       "boardSource": "academy",
-      "items": [{"unit": "Ashe", "names": ["Last Whisper", "Red Buff", "Guinsoo's Rageblade"]}, {"unit": "Renekton", "names": ["Sterak's Gage", "Infinity Edge", "Hand Of Justice"]}, {"unit": "Zac", "names": ["Gargoyle Stoneplate", "Crownguard", "Warmog's Armor"]}, {"unit": "Jax", "names": ["Spear of Shojin", "Titan's Resolve", "Bloodthirster"]}]
+      "items": [{"unit": "Ashe", "names": ["Last Whisper", "Red Buff", "Guinsoo's Rageblade"]}, {"unit": "Renekton", "names": ["Sterak's Gage", "Infinity Edge", "Hand Of Justice"]}, {"unit": "K'Sante", "names": ["Crownguard", "Warmog's Armor", "Gargoyle Stoneplate"]}],
+      "stats": {"boards": 391083, "average": 4.09, "top4": 60, "win": 9, "dataTier": "A"}
     },
     {
       "id": "academy-axe-crescendo-olaf",
       "name": "Axe Crescendo Olaf Reroll",
       "plan": "1-Cost Reroll",
-      "units": ["Olaf", "Taric", "Annie", "Braum", "Karthus", "Yorick", "Zac"],
+      "units": ["Olaf", "Taric", "Annie", "Karthus", "Braum", "Yorick", "Zac"],
       "traits": [],
       "boardSource": "academy",
       "items": [{"unit": "Olaf", "names": ["Guinsoo's Rageblade", "Kraken's Fury", "Infinity Edge"]}, {"unit": "Taric", "names": ["Evenshroud", "Crownguard", "Protector's Vow"]}]
@@ -1107,10 +1098,10 @@
       "id": "academy-hes-electric-kennen",
       "name": "He's Electric Kennen Reroll",
       "plan": "1-Cost Reroll",
-      "units": ["Lillia", "Kennen", "Jax", "Nasus", "K'Sante", "Leona", "Akali (True Damage)", "Ekko"],
+      "units": ["Lillia", "Kennen", "Jax", "Nasus", "K'Sante", "Leona", "Akali", "Ekko"],
       "traits": [],
       "boardSource": "academy",
-      "items": [{"unit": "Kennen", "names": ["Jeweled Gauntlet", "Hand Of Justice", "Striker's Flail"]}, {"unit": "Leona", "names": ["Gargoyle Stoneplate", "Protector's Vow", "Warmog's Armor"]}, {"unit": "Akali (True Damage)", "names": ["Morellonomicon", "Ionic Spark", "Edge of Night"]}]
+      "items": [{"unit": "Kennen", "names": ["Jeweled Gauntlet", "Hand Of Justice", "Striker's Flail"]}, {"unit": "Leona", "names": ["Gargoyle Stoneplate", "Protector's Vow", "Warmog's Armor"]}, {"unit": "Akali", "names": ["Morellonomicon", "Ionic Spark", "Edge of Night"]}]
     },
     {
       "id": "academy-tibbers-i-cant-see-the-stage-annie",
@@ -1123,12 +1114,13 @@
     },
     {
       "id": "academy-draven-kaisa",
-      "name": "Trickshot K/DA Draven Kai'Sa Reroll",
+      "name": "Illbeats Draven Kai'Sa Reroll",
       "plan": "3-Cost Reroll",
-      "units": ["Lillia", "Gragas", "Samira", "Braum", "Draven", "Kai'Sa", "Leona", "Twisted Fate"],
-      "traits": ["Trickshot", "K/DA"],
+      "units": ["Olaf", "Illaoi", "Swain", "Braum", "Draven", "Kai'Sa", "Vayne", "Twisted Fate"],
+      "traits": ["Trickshot", "Illbeats", "Rock"],
       "boardSource": "academy",
-      "items": [{"unit": "Braum", "names": ["Gargoyle Stoneplate", "Crownguard", "Protector's Vow"]}, {"unit": "Draven", "names": ["Infinity Edge", "Spear of Shojin", "Deathblade"]}, {"unit": "Kai'Sa", "names": ["Guinsoo's Rageblade", "Kraken's Fury", "Last Whisper"]}]
+      "items": [{"unit": "Braum", "names": ["Gargoyle Stoneplate", "Crownguard", "Protector's Vow"]}, {"unit": "Draven", "names": ["Infinity Edge", "Spear of Shojin", "Deathblade"]}, {"unit": "Kai'Sa", "names": ["Guinsoo's Rageblade", "Kraken's Fury", "Last Whisper"]}],
+      "stats": {"boards": 907128, "average": 4.04, "top4": 58, "win": 17, "dataTier": "S"}
     },
     {
       "id": "academy-graves-juggs",
@@ -1152,10 +1144,10 @@
       "id": "academy-ad-juggs-vayne",
       "name": "Trickshot Juggernaut Vayne",
       "plan": "4-Cost Fast 8",
-      "units": ["Gnar", "Olaf", "Braum", "Draven", "Yorick", "Vayne", "Zac", "Pyke", "Twisted Fate"],
+      "units": ["Gnar", "Olaf", "Braum", "Draven", "Zac", "Vayne", "Yorick", "Pyke", "Twisted Fate"],
       "traits": ["Juggernaut", "Trickshot"],
       "boardSource": "academy",
-      "items": [{"unit": "Draven", "names": ["Last Whisper"]}, {"unit": "Vayne", "names": ["Guinsoo's Rageblade", "Infinity Edge", "Kraken's Fury"]}, {"unit": "Zac", "names": ["Protector's Vow", "Gargoyle Stoneplate", "Crownguard"]}]
+      "items": [{"unit": "Draven", "names": ["Infinity Edge", "Blue Buff"]}, {"unit": "Vayne", "names": ["Guinsoo's Rageblade", "Last Whisper", "Kraken's Fury"]}, {"unit": "Yorick", "names": ["Protector's Vow", "Gargoyle Stoneplate", "Crownguard"]}]
     },
     {
       "id": "academy-vlad-romance",
@@ -1173,7 +1165,7 @@
       "units": ["Illaoi", "Lucian", "Galio", "K'Sante", "Leona", "Yuumi", "Ahri", "Garen", "Smeech"],
       "traits": ["K/DA"],
       "boardSource": "academy",
-      "items": [{"unit": "Yuumi", "names": ["Void Staff", "Morellonomicon"]}, {"unit": "Ahri", "names": ["Spear of Shojin", "Rabadon's Deathcap", "Jeweled Gauntlet"]}, {"unit": "Garen", "names": ["Gargoyle Stoneplate", "Sterak's Gage"]}]
+      "items": [{"unit": "Yuumi", "names": ["Void Staff", "Morellonomicon"]}, {"unit": "Ahri", "names": ["Spear of Shojin", "Rabadon's Deathcap", "Jeweled Gauntlet"]}, {"unit": "Garen", "names": ["Gargoyle Stoneplate", "Sterak's Gage", "Sterak's Gage"]}]
     },
     {
       "id": "academy-jazz-vayne",
@@ -1201,7 +1193,7 @@
       "traits": ["Swiftstriker", "Frontman", "Manager"],
       "boardSource": "pivot",
       "items": [{"unit": "Zeri", "names": ["Infinity Edge", "Spear of Shojin", "Last Whisper"]}, {"unit": "Dr. Mundo", "names": ["Gargoyle Stoneplate", "Warmog's Armor", "Spirit Visage"]}, {"unit": "Nunu & Willump", "names": ["Morellonomicon", "Adaptive Helm", "Ionic Spark"]}],
-      "stats": {"boards": 907607, "average": 4.29, "top4": 52, "win": 21, "dataTier": "A"}
+      "stats": {"boards": 2435944, "average": 4.39, "top4": 50, "win": 20, "dataTier": "A"}
     },
     {
       "id": "gu-feng-xayah",
@@ -1211,7 +1203,7 @@
       "traits": ["Gu Feng", "Manager", "Hitmaker"],
       "boardSource": "pivot",
       "items": [{"unit": "Xayah", "names": ["Infinity Edge", "Spear of Shojin", "Last Whisper"]}, {"unit": "Lee Sin", "names": ["Sterak's Gage", "Bloodthirster", "Edge of Night"]}, {"unit": "Janna", "names": ["Spear of Shojin", "Morellonomicon", "Jeweled Gauntlet"]}, {"unit": "Wukong", "names": ["Gargoyle Stoneplate", "Warmog's Armor", "Spirit Visage"]}],
-      "stats": {"boards": 317236, "average": 4.04, "top4": 57, "win": 20, "dataTier": "S"}
+      "stats": {"boards": 1050004, "average": 4.14, "top4": 55, "win": 20, "dataTier": "A"}
     },
     {
       "id": "rock-aurora",
@@ -1221,7 +1213,7 @@
       "traits": ["Rock", "Renegade", "Jazz"],
       "boardSource": "pivot",
       "items": [{"unit": "Aurora", "names": ["Morellonomicon", "Spear of Shojin", "Void Staff"]}, {"unit": "Alistar", "names": ["Gargoyle Stoneplate", "Protector's Vow", "Warmog's Armor"]}],
-      "stats": {"boards": 212356, "average": 4.7, "top4": 47, "win": 10, "dataTier": "B"}
+      "stats": {"boards": 1005941, "average": 4.58, "top4": 50, "win": 11, "dataTier": "B"}
     },
     {
       "id": "slayer-briar-reroll",
@@ -1231,7 +1223,7 @@
       "traits": ["Slayer", "Choreographer"],
       "boardSource": "pivot",
       "items": [{"unit": "Briar", "names": ["Bloodthirster", "Titan's Resolve", "Sterak's Gage"]}, {"unit": "Viego", "names": ["Infinity Edge", "Hand Of Justice", "Edge of Night"]}, {"unit": "Amumu", "names": ["Gargoyle Stoneplate", "Evenshroud", "Sunfire Cape"]}],
-      "stats": {"boards": 488799, "average": 4.0, "top4": 60, "win": 14, "dataTier": "S"}
+      "stats": {"boards": 1380252, "average": 4.06, "top4": 59, "win": 13, "dataTier": "A"}
     },
     {
       "id": "trickshot-draven-reroll",
@@ -1241,7 +1233,7 @@
       "traits": ["Trickshot", "Pentakill", "Illbeats"],
       "boardSource": "pivot",
       "items": [{"unit": "Draven", "names": ["Blue Buff", "Infinity Edge", "Last Whisper"]}, {"unit": "Braum", "names": ["Crownguard", "Gargoyle Stoneplate", "Warmog's Armor"]}, {"unit": "Viego", "names": ["Edge of Night", "Hand Of Justice", "Infinity Edge"]}],
-      "stats": {"boards": 240307, "average": 4.12, "top4": 57, "win": 16, "dataTier": "A"}
+      "stats": {"boards": 488072, "average": 4.05, "top4": 58, "win": 17, "dataTier": "A"}
     },
     {
       "id": "beach-pop-taliyah",
@@ -1251,7 +1243,7 @@
       "traits": ["Beach Pop", "Juggernaut", "Encore"],
       "boardSource": "pivot",
       "items": [{"unit": "Taliyah", "names": ["Jeweled Gauntlet", "Spear of Shojin", "Rabadon's Deathcap"]}, {"unit": "Graves", "names": ["Hand Of Justice", "Last Whisper", "Bloodthirster"]}, {"unit": "Zac", "names": ["Gargoyle Stoneplate", "Warmog's Armor", "Spirit Visage"]}, {"unit": "Yuumi", "names": ["Void Staff", "Morellonomicon"]}],
-      "stats": {"boards": 726351, "average": 4.01, "top4": 61, "win": 12, "dataTier": "S"}
+      "stats": {"boards": 1731430, "average": 4.05, "top4": 60, "win": 12, "dataTier": "A"}
     },
     {
       "id": "bodyguard-jax-reroll",
@@ -1261,7 +1253,7 @@
       "traits": ["Bodyguard", "Classical", "Choreographer"],
       "boardSource": "pivot",
       "items": [{"unit": "Jax", "names": ["Titan's Resolve", "Bloodthirster", "Spear of Shojin"]}, {"unit": "Nasus", "names": ["Sunfire Cape", "Ionic Spark", "Warmog's Armor"]}, {"unit": "Renata Glasc", "names": ["Archangel's Staff", "Hextech Gunblade", "Blue Buff"]}],
-      "stats": {"boards": 339578, "average": 4.04, "top4": 60, "win": 14, "dataTier": "S"}
+      "stats": {"boards": 1706384, "average": 3.86, "top4": 62, "win": 19, "dataTier": "S"}
     },
     {
       "id": "heartsteel-ahri",
@@ -1271,7 +1263,7 @@
       "traits": ["Heartsteel", "Choreographer", "K/DA"],
       "boardSource": "pivot",
       "items": [{"unit": "Ahri", "names": ["Jeweled Gauntlet", "Spear of Shojin", "Rabadon's Deathcap"]}, {"unit": "Alune", "names": ["Morellonomicon", "Spear of Shojin", "Void Staff"]}, {"unit": "Leona", "names": ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]}],
-      "stats": {"boards": 730064, "average": 3.86, "top4": 63, "win": 18, "dataTier": "S"}
+      "stats": {"boards": 2773094, "average": 4.03, "top4": 59, "win": 16, "dataTier": "S"}
     },
     {
       "id": "ionic-spark-gwen",
@@ -1281,7 +1273,7 @@
       "traits": ["Ionic Spark", "Frontman", "Hitmaker"],
       "boardSource": "pivot",
       "items": [{"unit": "Gwen", "names": ["Jeweled Gauntlet", "Hand Of Justice", "Rabadon's Deathcap"]}, {"unit": "Jinx", "names": ["Guinsoo's Rageblade", "Infinity Edge", "Last Whisper"]}, {"unit": "Shyvana", "names": ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]}],
-      "stats": {"boards": 889454, "average": 4.06, "top4": 59, "win": 13, "dataTier": "A"}
+      "stats": {"boards": 2449317, "average": 4.09, "top4": 58, "win": 13, "dataTier": "A"}
     },
     {
       "id": "k-da-ahri",
@@ -1291,7 +1283,7 @@
       "traits": ["K/DA", "Choreographer", "Bodyguard"],
       "boardSource": "pivot",
       "items": [{"unit": "Ahri", "names": ["Jeweled Gauntlet", "Spear of Shojin", "Rabadon's Deathcap"]}, {"unit": "Leona", "names": ["Gargoyle Stoneplate", "Warmog's Armor", "Crownguard"]}, {"unit": "Mel", "names": ["Void Staff", "Morellonomicon"]}],
-      "stats": {"boards": 623750, "average": 4.21, "top4": 55, "win": 17, "dataTier": "A"}
+      "stats": {"boards": 1077857, "average": 4.25, "top4": 54, "win": 17, "dataTier": "A"}
     },
     {
       "id": "pentakill-kayle",
@@ -1301,7 +1293,7 @@
       "traits": ["Pentakill", "Rock", "Juggernaut"],
       "boardSource": "pivot",
       "items": [{"unit": "Kayle", "names": ["Guinsoo's Rageblade", "Jeweled Gauntlet", "Void Staff"]}, {"unit": "Mordekaiser", "names": ["Bloodthirster", "Edge of Night", "Guinsoo's Rageblade"]}, {"unit": "Yorick", "names": ["Gargoyle Stoneplate", "Warmog's Armor", "Spirit Visage"]}],
-      "stats": {"boards": 818165, "average": 4.1, "top4": 59, "win": 11, "dataTier": "A"}
+      "stats": {"boards": 2194517, "average": 4.11, "top4": 58, "win": 11, "dataTier": "A"}
     },
     {
       "id": "prodigy-malzahar",
@@ -1311,7 +1303,7 @@
       "traits": ["Prodigy", "Juggernaut", "Manager"],
       "boardSource": "pivot",
       "items": [{"unit": "Malzahar", "names": ["Jeweled Gauntlet", "Hextech Gunblade", "Striker's Flail"]}, {"unit": "Amumu", "names": ["Gargoyle Stoneplate", "Spirit Visage", "Crownguard"]}, {"unit": "Alune", "names": ["Morellonomicon", "Void Staff", "Spear of Shojin"]}],
-      "stats": {"boards": 519881, "average": 4.1, "top4": 58, "win": 14, "dataTier": "A"}
+      "stats": {"boards": 1411615, "average": 4.16, "top4": 56, "win": 14, "dataTier": "A"}
     },
     {
       "id": "heartsteel-aphelios",
@@ -1321,7 +1313,7 @@
       "traits": ["Heartsteel", "Manager", "Slayer"],
       "boardSource": "pivot",
       "items": [{"unit": "Aphelios", "names": ["Guinsoo's Rageblade", "Infinity Edge", "Kraken's Fury"]}, {"unit": "Alune", "names": ["Spear of Shojin", "Jeweled Gauntlet", "Blue Buff"]}, {"unit": "K'Sante", "names": ["Gargoyle Stoneplate", "Warmog's Armor", "Spirit Visage"]}, {"unit": "Yone", "names": ["Bloodthirster", "Titan's Resolve"]}],
-      "stats": {"boards": 598620, "average": 4.55, "top4": 50, "win": 8, "dataTier": "B"}
+      "stats": {"boards": 1559786, "average": 4.58, "top4": 49, "win": 8, "dataTier": "B"}
     },
     {
       "id": "beach-pop-ashe-reroll",
@@ -1331,13 +1323,13 @@
       "traits": ["Beach Pop", "Juggernaut", "Hyperpop"],
       "boardSource": "pivot",
       "items": [{"unit": "Ashe", "names": ["Guinsoo's Rageblade", "Kraken's Fury", "Last Whisper"]}, {"unit": "Annie", "names": ["Jeweled Gauntlet", "Spear of Shojin", "Striker's Flail"]}, {"unit": "Zac", "names": ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]}],
-      "stats": {"boards": 108826, "average": 4.07, "top4": 60, "win": 10, "dataTier": "A"}
+      "stats": {"boards": 949370, "average": 4.02, "top4": 61, "win": 11, "dataTier": "S"}
     },
     {
       "id": "mobalytics-hype-train",
       "name": "Hype Train",
       "plan": "Level 5 slow roll",
-      "units": ["Lulu", "Teemo", "Kobuko", "Seraphine"],
+      "units": ["Ziggs", "Seraphine", "Kobuko", "Teemo"],
       "traits": [],
       "boardSource": "mobalytics"
     },
@@ -1353,7 +1345,7 @@
       "id": "mobalytics-gu-feng-groove",
       "name": "Gu Feng Groove",
       "plan": "Fast 9",
-      "units": ["Neeko", "Gragas", "Yuumi"],
+      "units": ["Xayah", "Wukong", "Janna", "Lee Sin"],
       "traits": ["Gu Feng"],
       "boardSource": "mobalytics"
     },
@@ -1369,7 +1361,7 @@
       "id": "mobalytics-backline-bangers",
       "name": "Backline Bangers",
       "plan": "Fast 8",
-      "units": ["Locke", "Aurora", "Pyke", "Shyvana"],
+      "units": ["Locke", "Aurora", "Alistar", "Pyke"],
       "traits": [],
       "boardSource": "mobalytics"
     },
@@ -1380,22 +1372,79 @@
       "units": ["Ahri", "Akali", "Leona"],
       "traits": ["K/DA"],
       "boardSource": "mobalytics"
+    },
+    {
+      "id": "academy-chordekaiser",
+      "name": "Pentakill Mordekaiser Nidalee",
+      "plan": "4-Cost Fast 8",
+      "units": ["Olaf", "Garen", "Mordekaiser", "Nidalee", "Yorick", "Karthus", "Viego", "Mel"],
+      "traits": ["Pentakill"],
+      "boardSource": "academy",
+      "items": [{"unit": "Garen", "names": ["Crownguard", "Sterak's Gage", "Protector's Vow"]}, {"unit": "Mordekaiser", "names": ["Edge of Night", "Guinsoo's Rageblade", "Bloodthirster"]}, {"unit": "Nidalee", "names": ["Morellonomicon", "Void Staff", "Jeweled Gauntlet"]}, {"unit": "Viego", "names": ["Thief's Gloves"]}]
+    },
+    {
+      "id": "academy-xayah-flex",
+      "name": "Jazz Xayah Flex",
+      "plan": "4-Cost Fast 8",
+      "units": ["Illaoi", "Galio", "Wukong", "Lucian", "Rell", "Xayah", "Yone", "Smeech", "Yuumi"],
+      "traits": ["Jazz"],
+      "boardSource": "academy",
+      "items": [{"unit": "Wukong", "names": ["Warmog's Armor", "Protector's Vow", "Gargoyle Stoneplate"]}, {"unit": "Lucian", "names": ["Last Whisper"]}, {"unit": "Xayah", "names": ["Blue Buff", "Infinity Edge", "Striker's Flail"]}, {"unit": "Yuumi", "names": ["Morellonomicon", "Spear of Shojin", "Void Staff"]}]
+    },
+    {
+      "id": "academy-sad-senna",
+      "name": "True Damage Senna Reroll",
+      "plan": "3-Cost Reroll",
+      "units": ["Kennen", "Ekko", "Amumu", "Senna", "Yone", "Xayah", "Yasuo", "Akali"],
+      "traits": ["True Damage"],
+      "boardSource": "academy",
+      "items": [{"unit": "Amumu", "names": ["Gargoyle Stoneplate", "Spirit Visage", "Crownguard"]}, {"unit": "Senna", "names": ["Spear of Shojin", "Infinity Edge", "Spear of Shojin"]}, {"unit": "Xayah", "names": ["Last Whisper"]}, {"unit": "Yasuo", "names": ["Sterak's Gage", "Infinity Edge", "Hand Of Justice"]}, {"unit": "Akali", "names": ["Edge of Night", "Morellonomicon"]}]
+    },
+    {
+      "id": "true-damage-akali",
+      "name": "True Damage Akali",
+      "plan": "Fast 9",
+      "units": ["Akali", "Ekko", "Dr. Mundo", "Leona", "Kennen", "Yasuo", "Yone", "Miss Fortune", "Senna"],
+      "traits": ["True Damage", "Manager", "Hitmaker"],
+      "boardSource": "pivot",
+      "items": [{"unit": "Akali", "names": ["Edge of Night", "Hand Of Justice", "Jeweled Gauntlet"]}, {"unit": "Ekko", "names": ["Crownguard", "Gargoyle Stoneplate", "Spirit Visage"]}],
+      "stats": {"boards": 496097, "average": 4.05, "top4": 58, "win": 17, "dataTier": "S"}
+    },
+    {
+      "id": "juggernaut-annie",
+      "name": "Juggernaut Annie",
+      "plan": "Reroll",
+      "units": ["Annie", "Karthus", "Zac", "Olaf", "Taric", "Braum", "Yorick", "Graves"],
+      "traits": ["Juggernaut", "Beach Pop", "Pentakill"],
+      "boardSource": "pivot",
+      "items": [{"unit": "Annie", "names": ["Jeweled Gauntlet", "Spear of Shojin", "Striker's Flail"]}, {"unit": "Karthus", "names": ["Blue Buff", "Jeweled Gauntlet", "Rabadon's Deathcap"]}, {"unit": "Zac", "names": ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]}],
+      "stats": {"boards": 354057, "average": 4.34, "top4": 54, "win": 9, "dataTier": "A"}
+    },
+    {
+      "id": "rock-pyke",
+      "name": "Rock Pyke",
+      "plan": "Fast 9",
+      "units": ["Pyke", "Rell", "Smeech", "Vladimir", "Vayne", "Yone", "Swain", "Galio", "Samira"],
+      "traits": ["Rock", "Renegade", "Slayer"],
+      "boardSource": "pivot",
+      "items": [{"unit": "Pyke", "names": ["Edge of Night", "Hand Of Justice", "Infinity Edge"]}, {"unit": "Rell", "names": ["Gargoyle Stoneplate", "Spirit Visage", "Warmog's Armor"]}, {"unit": "Smeech", "names": ["Bloodthirster", "Sterak's Gage", "Titan's Resolve"]}],
+      "stats": {"boards": 308563, "average": 4.44, "top4": 49, "win": 16, "dataTier": "B"}
     }
   ],
   "ratingSnapshot": {
-    "capturedOn": "2026-12-05",
+    "capturedOn": "2026-12-17",
     "sources": {
       "academy": {
         "name": "TFTAcademy",
-        "patch": "19.1b",
+        "patch": "19.2",
         "augments": {
           "url": "https://tftacademy.com/tierlist/augments",
           "scope": "All stages"
         },
         "items": {
           "url": "https://tftacademy.com/tierlist/items",
-          "patch": "19.1c",
-          "capturedOn": "2026-12-12"
+          "patch": "19.2",
+          "capturedOn": "2026-12-17"
         },
         "compositions": {
           "url": "https://tftacademy.com/tierlist/comps"
@@ -1410,7 +1459,7 @@
         "items": {
           "url": "https://www.pivottft.com/items/",
           "patch": "19.1",
-          "capturedOn": "2026-12-12"
+          "capturedOn": "2026-12-17"
         },
         "compositions": {
           "url": "https://www.pivottft.com/comps/"
@@ -1418,7 +1467,7 @@
       },
       "mobalytics": {
         "name": "Mobalytics",
-        "patch": "19.1b",
+        "patch": "19.2",
         "compositions": {
           "url": "https://mobalytics.gg/tft/guides/best-tft-comps"
         }
@@ -1460,10 +1509,10 @@
       "DA_19_PentakillCrown": {"academy": "B", "pivot": "B"},
       "DA_19_PentakillPrismaticTour": {"academy": "B", "pivot": "A"},
       "DA_19_PentakillPrismaticTourPlus": {"academy": "B", "pivot": "A"},
-      "DA_19_PyramidScheme": {"academy": "S", "pivot": "B"},
-      "DA_19_RareCollection": {"academy": "C", "pivot": "B"},
+      "DA_19_PyramidScheme": {"academy": "A", "pivot": "B"},
+      "DA_19_RareCollection": {"academy": "A", "pivot": "B"},
       "DA_19_RenegadeCirclet": {"academy": "B", "pivot": "C"},
-      "DA_19_RenegadeCrown": {"academy": "A", "pivot": "B"},
+      "DA_19_RenegadeCrown": {"academy": "S", "pivot": "B"},
       "DA_19_SwiftstrikerCirclet": {"academy": "B", "pivot": "C"},
       "DA_19_SwiftstrikerCrown": {"academy": "S", "pivot": "B"},
       "DA_19_TrueDamageCirclet": {"academy": "B", "pivot": "C"},
@@ -1473,7 +1522,7 @@
       "DA_19_VirtuososCrown": {"academy": "A", "pivot": "B"},
       "DA_AdvancedLoan": {"academy": "A", "pivot": "B"},
       "DA_AdvancedLoanPlus": {"academy": "A", "pivot": "B"},
-      "DA_AllThatShimmers": {"academy": "S", "pivot": "B"},
+      "DA_AllThatShimmers": {"academy": "A", "pivot": "B"},
       "DA_AllThatShimmers+": {"academy": "S", "pivot": "B"},
       "DA_Annie19_HeroAugment": {"academy": "B", "pivot": "B"},
       "DA_ArcaneViktory": {"academy": "S", "pivot": "B"},
@@ -1504,7 +1553,7 @@
       "DA_BodyguardTraining": {"academy": "A", "pivot": "A"},
       "DA_BonusGift": {"academy": "B", "pivot": "C"},
       "DA_BonusGiftPlus": {"academy": "B", "pivot": "C"},
-      "DA_BoosterBox": {"academy": "A", "pivot": "A"},
+      "DA_BoosterBox": {"academy": "S", "pivot": "A"},
       "DA_BoosterPack": {"academy": "A", "pivot": "A"},
       "DA_BoosterPackPlus": {"academy": "A", "pivot": "S"},
       "DA_BoosterPackPlusPlus": {"academy": "A", "pivot": "S"},
@@ -1532,8 +1581,8 @@
       "DA_ChampDeliveryPlusPlus": {"academy": "A", "pivot": "A"},
       "DA_ChampionAirdrop": {"academy": "A", "pivot": "B"},
       "DA_CheatCode": {"academy": "S", "pivot": "C"},
-      "DA_CheatCodeGold": {"academy": "S", "pivot": "C"},
-      "DA_CheatCodePrismatic": {"academy": "S", "pivot": "C"},
+      "DA_CheatCodeGold": {"academy": "A", "pivot": "C"},
+      "DA_CheatCodePrismatic": {"academy": "A", "pivot": "C"},
       "DA_Choreographer19_DanceParty": {"academy": "A", "pivot": "B"},
       "DA_Classical19_CombatAugment": {"academy": "A", "pivot": "B"},
       "DA_ClearMind": {"academy": "A", "pivot": "B"},
@@ -1547,7 +1596,7 @@
       "DA_CookingPot": {"academy": "B", "pivot": "B"},
       "DA_Corrosion": {"academy": "B", "pivot": "B"},
       "DA_CraftedCrafting": {"academy": "B", "pivot": "B"},
-      "DA_CritQuintessence": {"academy": "A", "pivot": "B"},
+      "DA_CritQuintessence": {"academy": "B", "pivot": "B"},
       "DA_CryMeARiver": {"academy": "A", "pivot": "B"},
       "DA_CursedCrown": {"academy": "A", "pivot": "B"},
       "DA_CyberneticImplants_Gold": {"academy": "A", "pivot": "A"},
@@ -1563,7 +1612,7 @@
       "DA_Dummify": {"academy": "B", "pivot": "C"},
       "DA_DuoQueue": {"academy": "S", "pivot": "A"},
       "DA_DuplicatorDeal": {"academy": "B", "pivot": "C"},
-      "DA_EarlyLearnings": {"academy": "S", "pivot": "B"},
+      "DA_EarlyLearnings": {"academy": "A", "pivot": "B"},
       "DA_ElectrochargeI": {"academy": "A", "pivot": "C"},
       "DA_ElectrochargeII": {"academy": "A", "pivot": "C"},
       "DA_Elise19_HeroAugment": {"academy": "B", "pivot": "B"},
@@ -1574,7 +1623,7 @@
       "DA_ExpectedUnexpectedness": {"academy": "A", "pivot": "B"},
       "DA_Expedition": {"academy": "A", "pivot": "A"},
       "DA_ExtraBuckles": {"academy": "A", "pivot": "C"},
-      "DA_FeelingLucky": {"academy": "A", "pivot": "B"},
+      "DA_FeelingLucky": {"academy": "B", "pivot": "B"},
       "DA_FighterApprentice": {"academy": "A", "pivot": "B"},
       "DA_FighterFlight": {"academy": "A", "pivot": "B"},
       "DA_FighterFlightII": {"academy": "A", "pivot": "B"},
@@ -1607,7 +1656,7 @@
       "DA_HealingOrbsI": {"academy": "B", "pivot": "C"},
       "DA_HealingOrbsII": {"academy": "B", "pivot": "B"},
       "DA_HeartOfSteel": {"academy": "A", "pivot": "B"},
-      "DA_Heavenscale19_TheImmortalJourney": {"academy": "B", "pivot": "B"},
+      "DA_Heavenscale19_TheImmortalJourney": {"academy": "A", "pivot": "B"},
       "DA_HedgeFund": {"academy": "B", "pivot": "B"},
       "DA_HeroicGrabBag": {"academy": "A", "pivot": "A"},
       "DA_HeroicGrabBagPlus": {"academy": "A", "pivot": "A"},
@@ -1629,18 +1678,17 @@
       "DA_JeweledLotus_I": {"academy": "S", "pivot": "B"},
       "DA_JeweledLotus_II": {"academy": "S", "pivot": "B"},
       "DA_KDA19_RunningWild": {"academy": "A", "pivot": "B"},
-      "DA_KDA19_StarPower": {"academy": "S", "pivot": "B"},
       "DA_Kennen19_HeroAugment": {"academy": "A", "pivot": "B"},
       "DA_KickStart": {"academy": "B", "pivot": "A"},
       "DA_Kingslayer": {"academy": "A", "pivot": "A"},
       "DA_KnowledgeDownload": {"academy": "A", "pivot": "B"},
       "DA_LateGameScaling": {"academy": "A", "pivot": "A"},
       "DA_LateGameSpecialist": {"academy": "A", "pivot": "A"},
-      "DA_LatentForge": {"academy": "A", "pivot": "S"},
+      "DA_LatentForge": {"academy": "S", "pivot": "S"},
       "DA_LegionOfThrees": {"academy": "A", "pivot": "A"},
       "DA_LevelUp": {"academy": "A", "pivot": "S"},
       "DA_Lillia19_HeroAugment": {"academy": "B", "pivot": "B"},
-      "DA_LivingForge": {"academy": "B", "pivot": "A"},
+      "DA_LivingForge": {"academy": "S", "pivot": "A"},
       "DA_LuckyGloves": {"academy": "B", "pivot": "B"},
       "DA_LuckyGlovesPlus": {"academy": "B", "pivot": "B"},
       "DA_LuxurySubscription": {"academy": "B", "pivot": "B"},
@@ -1689,11 +1737,11 @@
       "DA_RanduinsOmenAugment": {"academy": "A", "pivot": "B"},
       "DA_Recombobulator": {"academy": "B", "pivot": "B"},
       "DA_Renegade19_HighRolling": {"academy": "A", "pivot": "B"},
-      "DA_Renekton19_HeroAugment": {"academy": "A", "pivot": "B"},
+      "DA_Renekton19_HeroAugment": {"academy": "B", "pivot": "B"},
       "DA_Replication": {"academy": "A", "pivot": "A"},
       "DA_ReunionShowI": {"academy": "B", "pivot": "B"},
       "DA_ReunionShowII": {"academy": "A", "pivot": "B"},
-      "DA_RollingForDays": {"academy": "A", "pivot": "S"},
+      "DA_RollingForDays": {"academy": "S", "pivot": "S"},
       "DA_Royalties": {"academy": "A", "pivot": "B"},
       "DA_SalvageBin": {"academy": "A", "pivot": "A"},
       "DA_SalvageBinPlus": {"academy": "A", "pivot": "B"},
@@ -1719,9 +1767,9 @@
       "DA_SpreadingRootsPlus": {"academy": "S", "pivot": "S"},
       "DA_StaffSmith1": {"academy": "A", "pivot": "A"},
       "DA_Staffsmith": {"academy": "S", "pivot": "A"},
-      "DA_StarOfTheShow": {"academy": "S", "pivot": "B"},
+      "DA_StarOfTheShow": {"academy": "A", "pivot": "B"},
       "DA_StatsOnStats": {"academy": "A", "pivot": "B"},
-      "DA_StatsOnStatsII": {"academy": "C", "pivot": "B"},
+      "DA_StatsOnStatsII": {"academy": "B", "pivot": "B"},
       "DA_Steamroll": {"academy": "B", "pivot": "B"},
       "DA_SubmitToThePit": {"academy": "B", "pivot": "B"},
       "DA_SweetTreats": {"academy": "A", "pivot": "B"},
@@ -1747,16 +1795,16 @@
       "DA_TradeSector": {"academy": "A", "pivot": "B"},
       "DA_TradeSectorPlus": {"academy": "A", "pivot": "B"},
       "DA_TraitLadder": {"academy": "A", "pivot": "B"},
-      "DA_TrueDamage19_PainIntoPassion": {"academy": "S", "pivot": "B"},
+      "DA_TrueDamage19_PainIntoPassion": {"academy": "A", "pivot": "B"},
       "DA_TwinGuardians": {"academy": "A", "pivot": "B"},
       "DA_URF": {"academy": "A", "pivot": "B"},
       "DA_UpwardMobility": {"academy": "A", "pivot": "A"},
       "DA_UrfsGrabBag": {"academy": "A", "pivot": "B"},
-      "DA_VIPAccess": {"academy": "A", "pivot": "B"},
+      "DA_VIPAccess": {"academy": "S", "pivot": "B"},
       "DA_VIPAccessII": {"academy": "S", "pivot": "B"},
       "DA_VIPAccessIIPlus": {"academy": "A", "pivot": "B"},
-      "DA_VIPAccessPlus": {"academy": "B", "pivot": "B"},
-      "DA_VIPAccessPlusPlus": {"academy": "B", "pivot": "B"},
+      "DA_VIPAccessPlus": {"academy": "A", "pivot": "B"},
+      "DA_VIPAccessPlusPlus": {"academy": "A", "pivot": "B"},
       "DA_VerticalityI": {"academy": "A", "pivot": "B"},
       "DA_VerticalityII": {"academy": "B", "pivot": "B"},
       "DA_VerticalityIII": {"academy": "A", "pivot": "B"},
@@ -1772,49 +1820,49 @@
       "DA_ZekesHeraldAugment": {"academy": "A", "pivot": "B"}
     },
     "items": {
-      "DA_AdaptiveHelm": {"academy": "S", "pivot": "C"},
+      "DA_AdaptiveHelm": {"academy": "A", "pivot": "C"},
       "DA_AdaptiveHelm_Radiant": {"academy": "B", "pivot": "B"},
-      "DA_Arcanist19_Emblem": {"academy": "A", "pivot": "B"},
+      "DA_Arcanist19_Emblem": {"academy": "B", "pivot": "B"},
       "DA_ArchangelsStaff": {"academy": "A", "pivot": "C"},
-      "DA_ArchangelsStaffRadiant": {"academy": "B", "pivot": "B"},
-      "DA_Artifact_AegisOfDawn": {"academy": "B", "pivot": "B"},
-      "DA_Artifact_AegisOfDusk": {"academy": "B", "pivot": "C"},
-      "DA_Artifact_BlightingJewel": {"academy": "S", "pivot": "S"},
-      "DA_Artifact_CappaJuice": {"academy": "A", "pivot": "A"},
-      "DA_Artifact_Dawncore": {"academy": "B", "pivot": "B"},
+      "DA_ArchangelsStaffRadiant": {"academy": "A", "pivot": "B"},
+      "DA_Artifact_AegisOfDawn": {"academy": "C", "pivot": "B"},
+      "DA_Artifact_AegisOfDusk": {"academy": "C", "pivot": "C"},
+      "DA_Artifact_BlightingJewel": {"academy": "A", "pivot": "S"},
+      "DA_Artifact_CappaJuice": {"academy": "B", "pivot": "A"},
+      "DA_Artifact_Dawncore": {"academy": "A", "pivot": "B"},
       "DA_Artifact_DeathsDefiance": {"academy": "C", "pivot": "B"},
       "DA_Artifact_EternalPact": {"academy": "S", "pivot": "A"},
-      "DA_Artifact_Fishbones": {"academy": "S", "pivot": "B"},
-      "DA_Artifact_ForbiddenIdol": {"academy": "A", "pivot": "C"},
+      "DA_Artifact_Fishbones": {"academy": "B", "pivot": "B"},
+      "DA_Artifact_ForbiddenIdol": {"academy": "C", "pivot": "C"},
       "DA_Artifact_GamblersBlade": {"academy": "A", "pivot": "B"},
       "DA_Artifact_GoldCollector": {"academy": "S", "pivot": "S"},
-      "DA_Artifact_HellfireHatchet": {"academy": "A", "pivot": "B"},
+      "DA_Artifact_HellfireHatchet": {"academy": "S", "pivot": "B"},
       "DA_Artifact_HorizonFocus": {"academy": "S", "pivot": "C"},
-      "DA_Artifact_Hullcrusher": {"academy": "A", "pivot": "C"},
+      "DA_Artifact_Hullcrusher": {"academy": "B", "pivot": "C"},
       "DA_Artifact_InfinityForce": {"academy": "B", "pivot": "B"},
       "DA_Artifact_LichBane": {"academy": "S", "pivot": "B"},
-      "DA_Artifact_LightshieldCrest": {"academy": "S", "pivot": "A"},
+      "DA_Artifact_LightshieldCrest": {"academy": "A", "pivot": "A"},
       "DA_Artifact_LudensTempest": {"academy": "B", "pivot": "C"},
-      "DA_Artifact_Manazane": {"academy": "C", "pivot": "B"},
-      "DA_Artifact_Mittens": {"academy": "B", "pivot": "B"},
+      "DA_Artifact_Manazane": {"academy": "B", "pivot": "B"},
+      "DA_Artifact_Mittens": {"academy": "A", "pivot": "B"},
       "DA_Artifact_MogulsMail": {"academy": "A", "pivot": "B"},
       "DA_Artifact_NavoriFlickerblade": {"academy": "B", "pivot": "C"},
       "DA_Artifact_RapidFireCannon": {"academy": "C", "pivot": "C"},
-      "DA_Artifact_SeekersArmguard": {"academy": "C", "pivot": "C"},
+      "DA_Artifact_SeekersArmguard": {"academy": "B", "pivot": "C"},
       "DA_Artifact_SilvermereDawn": {"academy": "A", "pivot": "C"},
       "DA_Artifact_StatikkShiv": {"academy": "A", "pivot": "B"},
       "DA_Artifact_TheIndomitable": {"academy": "B", "pivot": "B"},
       "DA_Artifact_TitanicHydra": {"academy": "S", "pivot": "B"},
-      "DA_Artifact_VoidGauntlet": {"academy": "A", "pivot": "B"},
+      "DA_Artifact_VoidGauntlet": {"academy": "B", "pivot": "B"},
       "DA_Artifact_WitsEnd": {"academy": "A", "pivot": "B"},
       "DA_Artifact_ZhonyasParadox": {"academy": "C", "pivot": "A"},
-      "DA_Bloodthirster": {"academy": "B", "pivot": "A"},
+      "DA_Bloodthirster": {"academy": "A", "pivot": "A"},
       "DA_BloodthirsterRadiant": {"academy": "B", "pivot": "C"},
       "DA_BlueBuff": {"academy": "A", "pivot": "B"},
       "DA_BlueBuffRadiant": {"academy": "S", "pivot": "S"},
       "DA_Bodyguard19_Emblem": {"academy": "S", "pivot": "A"},
       "DA_BrambleVest": {"academy": "A", "pivot": "C"},
-      "DA_BrambleVestRadiant": {"academy": "A", "pivot": "A"},
+      "DA_BrambleVestRadiant": {"academy": "B", "pivot": "A"},
       "DA_Choreographer19_Emblem": {"academy": "S", "pivot": "S"},
       "DA_Component_BFSword": {"pivot": "S"},
       "DA_Component_ChainVest": {"pivot": "B"},
@@ -1830,7 +1878,7 @@
       "DA_CrownguardRadiant": {"academy": "C", "pivot": "C"},
       "DA_Deathblade": {"academy": "A", "pivot": "C"},
       "DA_DeathbladeRadiant": {"academy": "A", "pivot": "C"},
-      "DA_DemonVision19_Emblem": {"academy": "A", "pivot": "A"},
+      "DA_DemonVision19_Emblem": {"academy": "B", "pivot": "A"},
       "DA_DragonsClaw": {"academy": "B", "pivot": "C"},
       "DA_DragonsClawRadiant": {"academy": "C", "pivot": "C"},
       "DA_EdgeOfNight": {"academy": "A", "pivot": "B"},
@@ -1839,56 +1887,55 @@
       "DA_EvenshroudRadiant": {"academy": "C", "pivot": "A"},
       "DA_Frontman19_Emblem": {"academy": "S", "pivot": "A"},
       "DA_GargoyleStoneplate": {"academy": "S", "pivot": "S"},
-      "DA_GargoyleStoneplate_Radiant": {"academy": "A", "pivot": "C"},
+      "DA_GargoyleStoneplate_Radiant": {"academy": "B", "pivot": "C"},
       "DA_GiantSlayer": {"academy": "S", "pivot": "C"},
       "DA_GiantSlayer_Radiant": {"academy": "S", "pivot": "A"},
-      "DA_GuinsoosRageblade": {"academy": "A", "pivot": "S"},
-      "DA_GuinsoosRagebladeRadiant": {"academy": "A", "pivot": "A"},
+      "DA_GuinsoosRageblade": {"academy": "B", "pivot": "S"},
+      "DA_GuinsoosRagebladeRadiant": {"academy": "S", "pivot": "A"},
       "DA_HandOfJustice": {"academy": "A", "pivot": "B"},
       "DA_HandOfJusticeRadiant": {"academy": "S", "pivot": "A"},
       "DA_Heartsteel19_Emblem": {"academy": "B", "pivot": "C"},
       "DA_HextechGunblade": {"academy": "B", "pivot": "B"},
       "DA_HextechGunbladeRadiant": {"academy": "S", "pivot": "S"},
-      "DA_Hitmaker19_Emblem": {"academy": "A", "pivot": "S"},
-      "DA_IllBeats19_Emblem": {"academy": "A", "pivot": "B"},
+      "DA_Hitmaker19_Emblem": {"academy": "C", "pivot": "S"},
+      "DA_IllBeats19_Emblem": {"academy": "S", "pivot": "B"},
       "DA_InfinityEdge": {"academy": "S", "pivot": "S"},
       "DA_InfinityEdgeRadiant": {"academy": "S", "pivot": "A"},
       "DA_IonicSpark": {"academy": "A", "pivot": "C"},
       "DA_IonicSpark19_Emblem": {"academy": "B", "pivot": "C"},
       "DA_IonicSparkRadiant": {"academy": "A", "pivot": "A"},
       "DA_Item_Artifact_TalismanOfAscension": {"academy": "S", "pivot": "B"},
-      "DA_Jazz19_Emblem": {"academy": "B", "pivot": "C"},
+      "DA_Jazz19_Emblem": {"academy": "C", "pivot": "C"},
       "DA_JeweledGauntlet": {"academy": "S", "pivot": "S"},
       "DA_JeweledGauntletRadiant": {"academy": "S", "pivot": "S"},
       "DA_Juggernaut19_Emblem": {"academy": "S", "pivot": "A"},
-      "DA_KDA19_Emblem": {"academy": "S", "pivot": "B"},
+      "DA_KDA19_Emblem": {"academy": "A", "pivot": "B"},
       "DA_KrakensFury": {"academy": "B", "pivot": "B"},
       "DA_KrakensFury_Radiant": {"academy": "A", "pivot": "A"},
       "DA_LastWhisper": {"academy": "S", "pivot": "S"},
-      "DA_LastWhisperRadiant": {"academy": "S", "pivot": "B"},
-      "DA_Manager19_Emblem": {"academy": "A", "pivot": "A"},
+      "DA_LastWhisperRadiant": {"academy": "A", "pivot": "B"},
       "DA_Morellonomicon": {"academy": "S", "pivot": "A"},
       "DA_MorellonomiconRadiant": {"academy": "A", "pivot": "B"},
       "DA_Mosher19_Emblem": {"academy": "B", "pivot": "S"},
-      "DA_NashorsTooth": {"academy": "B", "pivot": "C"},
-      "DA_NashorsToothRadiant": {"academy": "A", "pivot": "B"},
+      "DA_NashorsTooth": {"academy": "A", "pivot": "C"},
+      "DA_NashorsToothRadiant": {"academy": "B", "pivot": "B"},
       "DA_Oceansong19_Emblem": {"academy": "A", "pivot": "B"},
       "DA_Pentakill19_Emblem": {"academy": "A", "pivot": "A"},
-      "DA_ProtectorsVow": {"academy": "A", "pivot": "C"},
-      "DA_ProtectorsVowRadiant": {"academy": "B", "pivot": "C"},
+      "DA_ProtectorsVow": {"academy": "S", "pivot": "C"},
+      "DA_ProtectorsVowRadiant": {"academy": "C", "pivot": "C"},
       "DA_Quicksilver": {"academy": "B", "pivot": "C"},
       "DA_QuicksilverRadiant": {"academy": "B", "pivot": "C"},
-      "DA_RabadonsDeathcap": {"academy": "A", "pivot": "B"},
+      "DA_RabadonsDeathcap": {"academy": "S", "pivot": "B"},
       "DA_RabadonsDeathcap_Radiant": {"academy": "A", "pivot": "A"},
       "DA_RedBuff": {"academy": "S", "pivot": "C"},
       "DA_RedBuffRadiant": {"academy": "A", "pivot": "B"},
       "DA_Renegade19_Emblem": {"academy": "S", "pivot": "B"},
       "DA_SpearOfShojin": {"academy": "S", "pivot": "S"},
-      "DA_SpearOfShojinRadiant": {"academy": "B", "pivot": "B"},
+      "DA_SpearOfShojinRadiant": {"academy": "A", "pivot": "B"},
       "DA_SpiritVisage": {"academy": "S", "pivot": "A"},
       "DA_SpiritVisage_Radiant": {"academy": "S", "pivot": "A"},
       "DA_SteadfastHeart": {"academy": "A", "pivot": "C"},
-      "DA_SteadfastHeartRadiant": {"academy": "A", "pivot": "B"},
+      "DA_SteadfastHeartRadiant": {"academy": "B", "pivot": "B"},
       "DA_SteraksGage": {"academy": "A", "pivot": "B"},
       "DA_SteraksGageRadiant": {"academy": "S", "pivot": "S"},
       "DA_StrikersFlail": {"academy": "S", "pivot": "B"},
@@ -1902,69 +1949,73 @@
       "DA_ThiefsGloves": {"academy": "S", "pivot": "B"},
       "DA_ThiefsGlovesRadiant": {"academy": "S", "pivot": "A"},
       "DA_TitansResolve": {"academy": "A", "pivot": "B"},
-      "DA_TitansResolve_Radiant": {"academy": "C", "pivot": "C"},
-      "DA_TrueDamage19_Emblem": {"academy": "B", "pivot": "C"},
+      "DA_TitansResolve_Radiant": {"academy": "B", "pivot": "C"},
+      "DA_TrueDamage19_Emblem": {"academy": "A", "pivot": "C"},
       "DA_Virtuosos19_Emblem": {"academy": "C", "pivot": "C"},
       "DA_VoidStaff": {"academy": "S", "pivot": "A"},
-      "DA_VoidStaffRadiant": {"academy": "A", "pivot": "B"},
+      "DA_VoidStaffRadiant": {"academy": "B", "pivot": "B"},
       "DA_WarmogsArmor": {"academy": "S", "pivot": "S"},
       "DA_WarmogsArmorRadiant": {"academy": "A", "pivot": "B"},
-      "TFT_Emblem_CHANGEME": {"academy": "S", "pivot": "A"}
+      "TFT_Emblem_CHANGEME": {"academy": "A", "pivot": "A"}
     },
     "compositions": {
-      "academy-ad-juggs-vayne": {"academy": {"tier": "A", "title": "AD Juggs (Vayne)", "url": "https://tftacademy.com/tierlist/comps/set-19-ad-juggs-vayne"}},
+      "academy-ad-juggs-vayne": {"academy": {"tier": "A", "title": "Trickshot Juggs", "url": "https://tftacademy.com/tierlist/comps/set-19-ad-juggs-vayne"}},
       "academy-ahri-yuumi": {"academy": {"tier": "A", "title": "Ahri Yuumi", "url": "https://tftacademy.com/tierlist/comps/set-19-ahri-yuumi"}},
       "academy-ashe-reroll": {"academy": {"tier": "C", "title": "Ashe Strikers", "url": "https://tftacademy.com/tierlist/comps/set-19-ashe-reroll"}, "mobalytics": {"tier": "C", "title": "Swifties"}},
       "academy-axe-crescendo-olaf": {"academy": {"tier": "X", "title": "Axe Crescendo Olaf", "url": "https://tftacademy.com/tierlist/comps/set-19-axe-crescendo-olaf"}, "mobalytics": {"tier": "C", "title": "Axe Crescendo"}},
-      "academy-dancin-n-prancin-lillia": {"academy": {"tier": "X", "title": "Dancin N Prancin Lillia", "url": "https://tftacademy.com/tierlist/comps/set-19-dancin-n-prancin-lillia"}, "mobalytics": {"tier": "A", "title": "Dancin n Prancin"}},
-      "academy-draven-kaisa": {"academy": {"tier": "B", "title": "Draven Kai'Sa", "url": "https://tftacademy.com/tierlist/comps/set-19-draven-kaisa"}, "mobalytics": {"tier": "A", "title": "Draven n Bass"}},
+      "academy-chordekaiser": {"academy": {"tier": "A", "title": "Chordekaiser", "url": "https://tftacademy.com/tierlist/comps/set-19-chordekaiser"}, "mobalytics": {"tier": "A", "title": "Mosh Pit Mayhem"}},
+      "academy-dancin-n-prancin-lillia": {"academy": {"tier": "X", "title": "Dancin N Prancin Lillia", "url": "https://tftacademy.com/tierlist/comps/set-19-dancin-n-prancin-lillia"}, "mobalytics": {"tier": "B", "title": "Dancin n Prancin"}},
+      "academy-draven-kaisa": {"academy": {"tier": "A", "title": "Draven Kai'Sa", "url": "https://tftacademy.com/tierlist/comps/set-19-draven-kaisa"}, "pivot": {"tier": "B", "title": "Illbeats Draven Reroll", "url": "https://www.pivottft.com/comps/illbeats-draven-reroll/"}, "mobalytics": {"tier": "S", "title": "Draven n Bass"}},
       "academy-firestarter": {"academy": {"tier": "C", "title": "FIRE/STARTER", "url": "https://tftacademy.com/tierlist/comps/set-19-firestarter"}},
-      "academy-graves-juggs": {"academy": {"tier": "B", "title": "ReneGraves", "url": "https://tftacademy.com/tierlist/comps/set-19-graves-juggs"}, "mobalytics": {"tier": "B", "title": "Renegade Radio"}},
+      "academy-graves-juggs": {"academy": {"tier": "C", "title": "ReneGraves", "url": "https://tftacademy.com/tierlist/comps/set-19-graves-juggs"}, "mobalytics": {"tier": "B", "title": "Renegade Radio"}},
       "academy-gu-damage": {"academy": {"tier": "C", "title": "True Damage Cashout", "url": "https://tftacademy.com/tierlist/comps/set-19-gu-damage"}},
       "academy-hes-electric-kennen": {"academy": {"tier": "X", "title": "He's Electric Kennen", "url": "https://tftacademy.com/tierlist/comps/set-19-hes-electric-kennen"}, "mobalytics": {"tier": "C", "title": "He's Electric"}},
-      "academy-jaxdd": {"academy": {"tier": "A", "title": "JAXDD", "url": "https://tftacademy.com/tierlist/comps/set-19-jaxdd"}},
-      "academy-jazz-pentakill": {"academy": {"tier": "A", "title": "Lucky Kayle", "url": "https://tftacademy.com/tierlist/comps/set-19-jazz-pentakill"}},
-      "academy-jazz-vayne": {"academy": {"tier": "A", "title": "Jazz Vayne", "url": "https://tftacademy.com/tierlist/comps/set-19-jazz-vayne"}, "mobalytics": {"tier": "S", "title": "Ricochet Riffs"}},
+      "academy-jaxdd": {"academy": {"tier": "S", "title": "JAXDD", "url": "https://tftacademy.com/tierlist/comps/set-19-jaxdd"}, "mobalytics": {"tier": "S", "title": "SeraGuards"}},
+      "academy-jazz-pentakill": {"academy": {"tier": "A", "title": "Swiftstriker Kayle", "url": "https://tftacademy.com/tierlist/comps/set-19-jazz-pentakill"}, "pivot": {"tier": "B", "title": "Rock Kayle", "url": "https://www.pivottft.com/comps/rock-kayle/"}},
+      "academy-jazz-vayne": {"academy": {"tier": "B", "title": "Jazz Vayne", "url": "https://tftacademy.com/tierlist/comps/set-19-jazz-vayne"}, "mobalytics": {"tier": "A", "title": "Ricochet Riffs"}},
       "academy-jugg-karthus": {"academy": {"tier": "C", "title": "Karthus Juggs", "url": "https://tftacademy.com/tierlist/comps/set-19-jugg-karthus"}},
       "academy-kaynarina": {"academy": {"tier": "C", "title": "Kaynarina", "url": "https://tftacademy.com/tierlist/comps/set-19-kaynarina"}, "mobalytics": {"tier": "C", "title": "No Kayn No Gain"}},
-      "academy-lifeguard-on-duty-renekton": {"academy": {"tier": "X", "title": "Lifeguard on Duty Renekton", "url": "https://tftacademy.com/tierlist/comps/set-19-lifeguard-on-duty-renekton"}, "mobalytics": {"tier": "A", "title": "Lifeguard on Duty"}},
-      "academy-lucian-ez": {"academy": {"tier": "B", "title": "Encore Ezreal", "url": "https://tftacademy.com/tierlist/comps/set-19-lucian-ez"}, "mobalytics": {"tier": "C", "title": "Guns N Encores"}},
-      "academy-renata-guards": {"academy": {"tier": "B", "title": "Renata Guards", "url": "https://tftacademy.com/tierlist/comps/set-19-renata-guards"}, "mobalytics": {"tier": "A", "title": "Renata & the Bouncers"}},
+      "academy-lifeguard-on-duty-renekton": {"academy": {"tier": "X", "title": "Lifeguard on Duty Renekton", "url": "https://tftacademy.com/tierlist/comps/set-19-lifeguard-on-duty-renekton"}, "pivot": {"tier": "B", "title": "Beach Pop Renekton Reroll", "url": "https://www.pivottft.com/comps/beach-pop-renekton-reroll/"}, "mobalytics": {"tier": "B", "title": "Lifeguard on Duty"}},
+      "academy-lucian-ez": {"academy": {"tier": "C", "title": "Encore Ezreal", "url": "https://tftacademy.com/tierlist/comps/set-19-lucian-ez"}, "pivot": {"tier": "C", "title": "Encore Ezreal Reroll", "url": "https://www.pivottft.com/comps/encore-ezreal-reroll/"}, "mobalytics": {"tier": "C", "title": "Guns N Encores"}},
       "academy-sad-sax": {"academy": {"tier": "C", "title": "Sad Sax", "url": "https://tftacademy.com/tierlist/comps/set-19-sad-sax"}, "mobalytics": {"tier": "B", "title": "Heartbreak Harmonies"}},
-      "academy-samira-qiyana": {"academy": {"tier": "A", "title": "Renegade Reroll", "url": "https://tftacademy.com/tierlist/comps/set-19-samira-qiyana"}, "mobalytics": {"tier": "A", "title": "Deadly Duet"}},
-      "academy-senna-steel": {"academy": {"tier": "C", "title": "Senna Steel", "url": "https://tftacademy.com/tierlist/comps/set-19-senna-steel"}},
-      "academy-sona-max-cap": {"academy": {"tier": "A", "title": "Sona Max Cap", "url": "https://tftacademy.com/tierlist/comps/set-19-sona-max-cap"}},
+      "academy-sad-senna": {"academy": {"tier": "B", "title": "Sad Senna", "url": "https://tftacademy.com/tierlist/comps/set-19-sad-senna"}, "mobalytics": {"tier": "A", "title": "Bling and Blues"}},
+      "academy-samira-qiyana": {"academy": {"tier": "A", "title": "Renegade Reroll", "url": "https://tftacademy.com/tierlist/comps/set-19-samira-qiyana"}, "pivot": {"tier": "B", "title": "K/DA Evelynn Reroll", "url": "https://www.pivottft.com/comps/k-da-evelynn-reroll/"}, "mobalytics": {"tier": "S", "title": "Deadly Duet"}},
+      "academy-sona-max-cap": {"academy": {"tier": "X", "title": "Sona Max Cap", "url": "https://tftacademy.com/tierlist/comps/set-19-sona-max-cap"}},
       "academy-swiftstriker-graves": {"academy": {"tier": "B", "title": "Swiftstriker Graves", "url": "https://tftacademy.com/tierlist/comps/set-19-swiftstriker-graves"}},
       "academy-tibbers-i-cant-see-the-stage-annie": {"academy": {"tier": "X", "title": "Tibbers, I Can't See the Stage Annie", "url": "https://tftacademy.com/tierlist/comps/set-19-tibbers-i-cant-see-the-stage-annie"}, "mobalytics": {"tier": "B", "title": "Annie Hero Augment"}},
-      "academy-vlad-romance": {"academy": {"tier": "B", "title": "Goth Vladdies", "url": "https://tftacademy.com/tierlist/comps/set-19-vlad-romance"}, "mobalytics": {"tier": "S", "title": "Blood and Thunder"}},
-      "beach-pop-ashe-reroll": {"academy": {"tier": "C", "title": "Ashe Lulu", "url": "https://tftacademy.com/tierlist/comps/set-19-ashe-lulu"}, "pivot": {"tier": "X", "title": "Beach Pop Ashe Reroll", "url": "https://www.pivottft.com/comps/beach-pop-ashe-reroll/"}, "mobalytics": {"tier": "C", "title": "Pop and Volley"}},
-      "beach-pop-taliyah": {"academy": {"tier": "A", "title": "Beach Beats", "url": "https://tftacademy.com/tierlist/comps/set-19-beach-rock"}, "pivot": {"tier": "B", "title": "Beach Pop Taliyah", "url": "https://www.pivottft.com/comps/beach-pop-taliyah/"}, "mobalytics": {"tier": "A", "title": "Beach Party"}},
+      "academy-vlad-romance": {"academy": {"tier": "B", "title": "Goth Vladdies", "url": "https://tftacademy.com/tierlist/comps/set-19-vlad-romance"}, "mobalytics": {"tier": "A", "title": "Blood and Thunder"}},
+      "academy-xayah-flex": {"academy": {"tier": "B", "title": "Xayah Flex", "url": "https://tftacademy.com/tierlist/comps/set-19-xayah-flex"}},
+      "beach-pop-ashe-reroll": {"academy": {"tier": "A", "title": "Ashe Lulu", "url": "https://tftacademy.com/tierlist/comps/set-19-ashe-lulu"}, "pivot": {"tier": "X", "title": "Beach Pop Ashe Reroll", "url": "https://www.pivottft.com/comps/beach-pop-ashe-reroll/"}, "mobalytics": {"tier": "S", "title": "Pop and Volley"}},
+      "beach-pop-taliyah": {"academy": {"tier": "B", "title": "Beach Beats", "url": "https://tftacademy.com/tierlist/comps/set-19-beach-rock"}, "pivot": {"tier": "C", "title": "Beach Pop Taliyah", "url": "https://www.pivottft.com/comps/beach-pop-taliyah/"}, "mobalytics": {"tier": "A", "title": "Beach Party"}},
       "bite-marks": {"academy": {"tier": "X", "title": "Bite Marks Elise", "url": "https://tftacademy.com/tierlist/comps/set-19-bite-marks-elise"}, "mobalytics": {"tier": "B", "title": "Bite Marks"}},
-      "bodyguard-jax-reroll": {"pivot": {"tier": "B", "title": "Bodyguard Jax Reroll", "url": "https://www.pivottft.com/comps/bodyguard-jax-reroll/"}},
-      "classical-jhin": {"academy": {"tier": "A", "title": "Jazz Jhin", "url": "https://tftacademy.com/tierlist/comps/set-19-jhin-flex"}, "pivot": {"tier": "S", "title": "Classical Jhin", "url": "https://www.pivottft.com/comps/classical-jhin/"}, "mobalytics": {"tier": "S", "title": "Classical Carnage"}},
-      "gu-feng-xayah": {"academy": {"tier": "X", "title": "Gu Feng", "url": "https://tftacademy.com/tierlist/comps/set-19-gu-feng"}, "pivot": {"tier": "A", "title": "Gu Feng Xayah", "url": "https://www.pivottft.com/comps/gu-feng-xayah/"}},
-      "heartsteel-ahri": {"academy": {"tier": "A", "title": "Ahri Alune", "url": "https://tftacademy.com/tierlist/comps/set-19-ahri-alune"}, "pivot": {"tier": "B", "title": "Heartsteel Ahri", "url": "https://www.pivottft.com/comps/heartsteel-ahri/"}, "mobalytics": {"tier": "S", "title": "Fox in the Spotlight"}},
-      "heartsteel-aphelios": {"academy": {"tier": "C", "title": "Heartsteel", "url": "https://tftacademy.com/tierlist/comps/set-19-heartsteel"}, "pivot": {"tier": "C", "title": "Heartsteel Aphelios", "url": "https://www.pivottft.com/comps/heartsteel-aphelios/"}, "mobalytics": {"tier": "B", "title": "Heartsteel Fan Club"}},
-      "hyperpop-ziggs": {"academy": {"tier": "A", "title": "Hyperpop Reroll", "url": "https://tftacademy.com/tierlist/comps/set-19-hyperpop-reroll"}, "pivot": {"tier": "A", "title": "Hyperpop Ziggs Reroll", "url": "https://www.pivottft.com/comps/hyperpop-ziggs-reroll/"}},
-      "ionic-spark-gwen": {"academy": {"tier": "B", "title": "Ionic Spark", "url": "https://tftacademy.com/tierlist/comps/set-19-ionic-spark"}, "pivot": {"tier": "B", "title": "Ionic Spark Gwen", "url": "https://www.pivottft.com/comps/ionic-spark-gwen/"}, "mobalytics": {"tier": "B", "title": "Ionic Icons"}},
-      "jazz-fusion": {"academy": {"tier": "A", "title": "Jazz Jinx Yuumi", "url": "https://tftacademy.com/tierlist/comps/set-19-ionic-spazz"}, "pivot": {"tier": "B", "title": "Ionic Spark Jinx", "url": "https://www.pivottft.com/comps/ionic-spark-jinx/"}, "mobalytics": {"tier": "A", "title": "Jazz Fusion"}},
-      "juggernaut-vayne": {"academy": {"tier": "A", "title": "Vayne Graves", "url": "https://tftacademy.com/tierlist/comps/set-19-vayne-graves"}, "pivot": {"tier": "A", "title": "Juggernaut Vayne", "url": "https://www.pivottft.com/comps/juggernaut-vayne/"}, "mobalytics": {"tier": "S", "title": "Wall of Sound"}},
-      "k-da-ahri": {"academy": {"tier": "A", "title": "Foxtrot Ahri", "url": "https://tftacademy.com/tierlist/comps/set-19-foxtrot-ahri"}, "pivot": {"tier": "B", "title": "K/DA Ahri", "url": "https://www.pivottft.com/comps/k-da-ahri/"}, "mobalytics": {"tier": "A", "title": "Ahri’s Groove"}},
-      "kda-reroll": {"academy": {"tier": "A", "title": "K/DA RE/ROLL", "url": "https://tftacademy.com/tierlist/comps/set-19-kda-reroll"}, "pivot": {"tier": "S", "title": "K/DA Akali Reroll", "url": "https://www.pivottft.com/comps/k-da-akali-reroll/"}, "mobalytics": {"tier": "S", "title": "K/DA Rising Stars"}},
-      "mobalytics-backline-bangers": {"mobalytics": {"tier": "B", "title": "Backline Bangers"}},
-      "mobalytics-gu-feng-groove": {"mobalytics": {"tier": "B", "title": "Gu Feng Groove"}},
-      "mobalytics-hype-train": {"mobalytics": {"tier": "A", "title": "Hype Train"}},
+      "bodyguard-jax-reroll": {"pivot": {"tier": "S", "title": "Bodyguard Jax Reroll", "url": "https://www.pivottft.com/comps/bodyguard-jax-reroll/"}},
+      "classical-jhin": {"academy": {"tier": "B", "title": "Jazz Jhin", "url": "https://tftacademy.com/tierlist/comps/set-19-jhin-flex"}, "pivot": {"tier": "B", "title": "Classical Jhin", "url": "https://www.pivottft.com/comps/classical-jhin/"}, "mobalytics": {"tier": "A", "title": "Classical Carnage"}},
+      "gu-feng-xayah": {"academy": {"tier": "X", "title": "BEAST Gu Feng", "url": "https://tftacademy.com/tierlist/comps/set-19-gu-feng"}, "pivot": {"tier": "B", "title": "Gu Feng Xayah", "url": "https://www.pivottft.com/comps/gu-feng-xayah/"}},
+      "heartsteel-ahri": {"academy": {"tier": "B", "title": "Ahri Alune", "url": "https://tftacademy.com/tierlist/comps/set-19-ahri-alune"}, "pivot": {"tier": "C", "title": "Heartsteel Ahri", "url": "https://www.pivottft.com/comps/heartsteel-ahri/"}, "mobalytics": {"tier": "B", "title": "Fox in the Spotlight"}},
+      "heartsteel-aphelios": {"academy": {"tier": "B", "title": "Heartsteel", "url": "https://tftacademy.com/tierlist/comps/set-19-heartsteel"}, "pivot": {"tier": "C", "title": "Heartsteel Aphelios", "url": "https://www.pivottft.com/comps/heartsteel-aphelios/"}, "mobalytics": {"tier": "B", "title": "Heartsteel Fan Club"}},
+      "hyperpop-ziggs": {"academy": {"tier": "B", "title": "Hyperpop Reroll", "url": "https://tftacademy.com/tierlist/comps/set-19-hyperpop-reroll"}, "pivot": {"tier": "B", "title": "Hyperpop Ziggs Reroll", "url": "https://www.pivottft.com/comps/hyperpop-ziggs-reroll/"}},
+      "ionic-spark-gwen": {"academy": {"tier": "B", "title": "Ionic Spark", "url": "https://tftacademy.com/tierlist/comps/set-19-ionic-spark"}, "pivot": {"tier": "C", "title": "Ionic Spark Gwen", "url": "https://www.pivottft.com/comps/ionic-spark-gwen/"}, "mobalytics": {"tier": "B", "title": "Ionic Icons"}},
+      "jazz-fusion": {"academy": {"tier": "B", "title": "Jazz Jinx Yuumi", "url": "https://tftacademy.com/tierlist/comps/set-19-ionic-spazz"}, "pivot": {"tier": "C", "title": "Ionic Spark Jinx", "url": "https://www.pivottft.com/comps/ionic-spark-jinx/"}, "mobalytics": {"tier": "A", "title": "Jazz Fusion"}},
+      "juggernaut-annie": {"pivot": {"tier": "C", "title": "Juggernaut Annie", "url": "https://www.pivottft.com/comps/juggernaut-annie/"}},
+      "juggernaut-vayne": {"academy": {"tier": "A", "title": "Vayne Graves", "url": "https://tftacademy.com/tierlist/comps/set-19-vayne-graves"}, "pivot": {"tier": "B", "title": "Juggernaut Vayne", "url": "https://www.pivottft.com/comps/juggernaut-vayne/"}, "mobalytics": {"tier": "S", "title": "Wall of Sound"}},
+      "k-da-ahri": {"pivot": {"tier": "B", "title": "K/DA Ahri", "url": "https://www.pivottft.com/comps/k-da-ahri/"}, "mobalytics": {"tier": "A", "title": "Ahri’s Groove"}},
+      "kda-reroll": {"academy": {"tier": "B", "title": "K/DA RE/ROLL", "url": "https://tftacademy.com/tierlist/comps/set-19-kda-reroll"}, "pivot": {"tier": "C", "title": "K/DA Akali Reroll", "url": "https://www.pivottft.com/comps/k-da-akali-reroll/"}, "mobalytics": {"tier": "A", "title": "K/DA Rising Stars"}},
+      "mobalytics-backline-bangers": {"mobalytics": {"tier": "S", "title": "Backline Bangers"}},
+      "mobalytics-gu-feng-groove": {"mobalytics": {"tier": "A", "title": "Gu Feng Groove"}},
+      "mobalytics-hype-train": {"mobalytics": {"tier": "B", "title": "Hype Train"}},
       "mobalytics-k-da-world-tour": {"mobalytics": {"tier": "C", "title": "K/DA World Tour"}},
-      "mobalytics-smeech-operator": {"mobalytics": {"tier": "B", "title": "Smeech Operator"}},
+      "mobalytics-smeech-operator": {"mobalytics": {"tier": "S", "title": "Smeech Operator"}},
       "mobalytics-two-much-draven": {"mobalytics": {"tier": "B", "title": "Two Much Draven"}},
-      "pentakill-kayle": {"academy": {"tier": "B", "title": "PentaKayle", "url": "https://tftacademy.com/tierlist/comps/set-19-pentakayle"}, "pivot": {"tier": "B", "title": "Pentakill Kayle", "url": "https://www.pivottft.com/comps/pentakill-kayle/"}, "mobalytics": {"tier": "B", "title": "Mosh Pit Mayhem"}},
-      "prodigy-malzahar": {"academy": {"tier": "B", "title": "Malzahar Prodigy", "url": "https://tftacademy.com/tierlist/comps/set-19-malzahar-prodigy"}, "pivot": {"tier": "B", "title": "Prodigy Malzahar", "url": "https://www.pivottft.com/comps/prodigy-malzahar/"}, "mobalytics": {"tier": "A", "title": "Malzart"}},
-      "punch-line": {"academy": {"tier": "X", "title": "Punch Line Sett", "url": "https://tftacademy.com/tierlist/comps/set-19-punch-line-sett"}, "mobalytics": {"tier": "A", "title": "Punch Line"}},
-      "rock": {"academy": {"tier": "C", "title": "Rock Idol", "url": "https://tftacademy.com/tierlist/comps/set-19-rock-idol"}, "pivot": {"tier": "C", "title": "Rock Vayne", "url": "https://www.pivottft.com/comps/rock-vayne/"}, "mobalytics": {"tier": "B", "title": "We Will Rock You"}},
-      "rock-aurora": {"academy": {"tier": "B", "title": "Backstage Access", "url": "https://tftacademy.com/tierlist/comps/set-19-backstage-access"}, "pivot": {"tier": "A", "title": "Rock Aurora", "url": "https://www.pivottft.com/comps/rock-aurora/"}},
-      "slayer-briar-reroll": {"academy": {"tier": "A", "title": "Slayer Viego", "url": "https://tftacademy.com/tierlist/comps/set-19-slayer-viego"}, "pivot": {"tier": "A", "title": "Slayer Briar Reroll", "url": "https://www.pivottft.com/comps/slayer-briar-reroll/"}, "mobalytics": {"tier": "A", "title": "Slayin Alive"}},
-      "swiftstriker-zeri": {"academy": {"tier": "A", "title": "Goth Baddie", "url": "https://tftacademy.com/tierlist/comps/set-19-goth-baddie"}, "pivot": {"tier": "S", "title": "Swiftstriker Zeri", "url": "https://www.pivottft.com/comps/swiftstriker-zeri/"}, "mobalytics": {"tier": "A", "title": "Nine at the Disco"}},
-      "trickshot-draven-reroll": {"academy": {"tier": "B", "title": "DIEGO", "url": "https://tftacademy.com/tierlist/comps/set-19-draven-viego"}, "pivot": {"tier": "A", "title": "Trickshot Draven Reroll", "url": "https://www.pivottft.com/comps/trickshot-draven-reroll/"}, "mobalytics": {"tier": "A", "title": "The Axe Factor"}}
+      "pentakill-kayle": {"academy": {"tier": "B", "title": "PentaKayle", "url": "https://tftacademy.com/tierlist/comps/set-19-pentakayle"}, "pivot": {"tier": "C", "title": "Pentakill Kayle", "url": "https://www.pivottft.com/comps/pentakill-kayle/"}},
+      "prodigy-malzahar": {"academy": {"tier": "B", "title": "Malzahar Prodigy", "url": "https://tftacademy.com/tierlist/comps/set-19-malzahar-prodigy"}, "pivot": {"tier": "C", "title": "Prodigy Malzahar", "url": "https://www.pivottft.com/comps/prodigy-malzahar/"}, "mobalytics": {"tier": "A", "title": "Malzart"}},
+      "punch-line": {"academy": {"tier": "X", "title": "Punch Line Sett", "url": "https://tftacademy.com/tierlist/comps/set-19-punch-line-sett"}, "mobalytics": {"tier": "B", "title": "Punch Line"}},
+      "rock": {"academy": {"tier": "C", "title": "Rock Idol", "url": "https://tftacademy.com/tierlist/comps/set-19-rock-idol"}, "pivot": {"tier": "C", "title": "Rock Vayne", "url": "https://www.pivottft.com/comps/rock-vayne/"}, "mobalytics": {"tier": "C", "title": "We Will Rock You"}},
+      "rock-aurora": {"academy": {"tier": "A", "title": "Backstage Access", "url": "https://tftacademy.com/tierlist/comps/set-19-backstage-access"}, "pivot": {"tier": "B", "title": "Rock Aurora", "url": "https://www.pivottft.com/comps/rock-aurora/"}},
+      "rock-pyke": {"pivot": {"tier": "C", "title": "Rock Pyke", "url": "https://www.pivottft.com/comps/rock-pyke/"}},
+      "slayer-briar-reroll": {"academy": {"tier": "B", "title": "Slayer Viego", "url": "https://tftacademy.com/tierlist/comps/set-19-slayer-viego"}, "pivot": {"tier": "C", "title": "Slayer Briar Reroll", "url": "https://www.pivottft.com/comps/slayer-briar-reroll/"}, "mobalytics": {"tier": "A", "title": "Slayin Alive"}},
+      "swiftstriker-zeri": {"academy": {"tier": "B", "title": "Goth Baddie", "url": "https://tftacademy.com/tierlist/comps/set-19-goth-baddie"}, "pivot": {"tier": "C", "title": "Swiftstriker Zeri", "url": "https://www.pivottft.com/comps/swiftstriker-zeri/"}, "mobalytics": {"tier": "A", "title": "Nine at the Disco"}},
+      "trickshot-draven-reroll": {"academy": {"tier": "B", "title": "DIEGO", "url": "https://tftacademy.com/tierlist/comps/set-19-draven-viego"}, "pivot": {"tier": "S", "title": "Trickshot Draven Reroll", "url": "https://www.pivottft.com/comps/trickshot-draven-reroll/"}, "mobalytics": {"tier": "A", "title": "The Axe Factor"}},
+      "true-damage-akali": {"pivot": {"tier": "A", "title": "True Damage Akali", "url": "https://www.pivottft.com/comps/true-damage-akali/"}}
     }
   }
 }

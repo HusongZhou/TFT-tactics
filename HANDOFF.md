@@ -4,19 +4,19 @@
 
 - Refresh item ratings when the owner asks for a check before playing. Compare the two item tier lists with the bundled snapshot by Data Dragon item ID and write confirmed changes. [TFTAcademy](https://tftacademy.com/tierlist/items) · [PivotTFT](https://www.pivottft.com/items/)
 - Item ratings live in `ratingSnapshot.items`. Store each refreshed source's patch and capture date under `ratingSnapshot.sources.<source>.items`. The page recalculates scores, ordering, and minimum-score filters on reload. When Data Dragon changes versions, verify the new lookup data and publish the matching catalog and guide data together. [Rating snapshot](public/data/guides.json) · [Lookup code](public/app.js)
-- The December 6, 2026 manual replay matched 125 TFTAcademy ratings on patch 19.1b and 138 PivotTFT ratings on patch 19.1. All matched tiers agreed with the bundled snapshot. Both sites listed Hyperpop Emblem at B tier, and the bundled catalog had no corresponding entry. A temporary copy of `guides.json` verified that two stale ratings and their source metadata were corrected and that a second pass made no writes.
+- On December 17, 2026, 124 TFTAcademy item ratings (patch 19.2) and 137 PivotTFT ratings (patch 19.1) matched the catalog. TFTAcademy changed 39 of those tiers. Data Dragon 16.24.1 omits both Hyperpop Emblem and Manager Emblem. Match PivotTFT’s Prismatic Crownguard to Radiant Crownguard and distinguish both Spirit Visage variants by their full names.
 
 ## Lookup session handoff
 
-- Set 19 lookup uses the bundled Data Dragon `16.23.1` catalog and version-matched guide data. Augment rarity covers all 345 entries. The bundled ratings include 345 augments, 138 items and 53 comps. Comp cards link to the available TFTAcademy, PivotTFT and Mobalytics ratings. Ranked board snapshots use patch 19.1 across all regions and ranks. [Guide data](public/data/guides.json)
+- Set 19 lookup uses the bundled Data Dragon `16.24.1` catalog and version-matched guide data. Augment rarity covers all 346 entries. The bundled ratings include 344 augments, 137 items and 57 comps. [100% Chance of Slay](https://tft.ninja/sets/19/augments/100-chance-of-slay) has no rating yet. Check [Riot’s patch notes](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/) before restoring Star Power in a later patch. Comp cards link to the available TFTAcademy, PivotTFT and Mobalytics ratings. The December 17 ranked snapshot covers 28 comps across all regions and ranks. PivotTFT labels the sample 19.1. [Guide data](public/data/guides.json)
 - **Units** combines name search, 1–5 gold and trait filters. **All** includes the four 7-cost units. Trait membership is keyed by champion ID for all 94 units, including both Akali variants. **Traits** cards show the roster, effects and 116 activation requirements across all 50 traits. [Lookup code](public/app.js)
 - Portraits in trait rosters open the exact unit card. Trait buttons in unit cards open the filtered list. **Back to** in either direction restores the previous search, filters and expanded card. The trait panel above filtered units starts open and can be collapsed on mobile. Its compact labels and the expanded trait rows share the same positional colors, with bronze, silver and gold for ordinary thresholds and purple for the five Prismatic quest tiers.
 - Lookup tabs, Augment rarity buttons and item type buttons stay visible while scrolling. The browser restores the selected view, search query, scroll position, expanded cards, rating sort and minimum score. Search and scroll positions are stored separately for each tab, Augment rarity and item type, including each **All** view. Preferences are local to the browser and site address. [Lookup documentation](README.md#lookup-and-sources)
 
 ## Lookup item rankings
 
-- The bundled lookup pairs Set 19 patch 19.1b guides with Data Dragon 16.23.1. The app classifies items from catalog IDs and identifies standard completed items by their matching Radiant IDs. Item ratings come from the version-matched guide snapshot. [Item classification](public/app.js) · [Rating snapshot](public/data/guides.json)
-- **Items → All** groups search results by equipment type and sorts each group by descending Tier score. Ties use name order and unrated items go at the end. The default minimum is **3+**. Select **Min. score → Any** to see all 171 items across seven groups. A group appears when at least one item matches the current filters.
+- The bundled lookup pairs Set 19 patch 19.2 guides with Data Dragon 16.24.1. The app classifies items from catalog IDs and identifies standard completed items by their matching Radiant IDs. Item ratings come from the version-matched guide snapshot. [Item classification](public/app.js) · [Rating snapshot](public/data/guides.json)
+- **Items → All** groups search results by equipment type and sorts each group by descending Tier score. Ties use name order and unrated items go at the end. The default minimum is **3+**. Select **Min. score → Any** to see all 170 items across seven groups. A group appears when at least one item matches the current filters.
 - Individual item types start with **Min. score → Any** and remember their own sort and minimum score. Their search and scroll preferences use the `items:<type>` scope. Existing shared Items search and scroll preferences migrate to the last selected item type. **Spatula & Pan** includes Spatula, Frying Pan, and Tactician's Cape, Crown, and Shield.
 
 ## GitHub Pages
@@ -27,10 +27,10 @@
 ## Verification
 
 - The session's Lookup checks covered the versioned data, unit cost and trait filtering, both Akali variants, two-way navigation, restored filters, and the expanded and collapsed display of all 116 breakpoints. The owner checked the augment filters on phone and desktop and confirmed the unit cost filter.
-- Start with `node server.mjs` from the repository root and open the printed local address. In Chrome, the item checks covered all 171 items, group ordering, score ties, search, minimum score, refresh behavior, and card expansion. The grouped layout fit a 360px viewport.
+- Start with `node server.mjs` from the repository root and open the printed local address. In the previous 16.23.1 build, Chrome checks covered all 171 items, group ordering, score ties, search, minimum score, refresh behavior, and card expansion. The grouped layout fit a 360px viewport.
 - Chrome verified independent search and scroll positions in **Completed**, **Artifacts** and **All**, refresh restoration, migration from shared Items preferences, and clickable item type controls at 320px and 390px. The Augments rarity checks also passed at both widths.
 - The hosted site returned HTTP 200 for the page and all six local assets. At 390px in Chrome, the live site passed unit cost filtering, all four Economy outcomes and review note persistence across reload. The hosted status endpoint disables match import. Both local status routes responded with the server's API key status.
-- All five `node --test` tests passed. `node --check public/app.js` and `git diff --check` passed.
+- All eight `node --test` tests passed on December 17, including checks for catalog coverage, source ratings, comp references and stats. `node --check public/app.js` and `git diff --check` passed.
 
 ## How to use it
 
